@@ -6874,10 +6874,37 @@ const PREMIUM_PRICE_MONTH = 6.70, PREMIUM_PRICE_YEAR = 69;
 const PREMIUM_AVAILABLE = false;
 const PREMIUM_TRIAL_DAYS = 0;       // 0 = keine Testphase (Texte passen sich an). Testnutzer kosten KI-Geld, daher stattdessen das Testpaket.
 // Skala: 1 Geld = ca. 1 Cent. Ein Rewarded-Video bringt ca. 1 Cent Werbeeinnahmen und gibt 1 Geld, ein Gratisnutzer deckt seine KI-Kosten also selbst.
-// Testpaket: einmalig, kein Abo. 1 EUR brutto = ca. 0,84 EUR netto (19 % MwSt) minus Zahlungsgebuehr (ca. 0,27 EUR) = ca. 0,57 EUR = ca. 1,1 Cent pro Geld bei 50 Geld.
 // Die Preise der KI-Funktionen (PREM_GROUPS.cost) liegen bei ca. dem 2-fachen der typischen KI-Kosten in Cent (Stand Gemini-Preise Okt. 2026, 3.8 Flash verdoppelt sich 1.1.2027).
-// Vor dem Start mit echten Zahlen aus "KI-Verbrauch" gegenpruefen.
-const GELD_PACK_PRICE = 1, GELD_PACK_AMOUNT = 50;
+// Vor dem Start mit echten Zahlen aus "KI-Verbrauch" gegenpruefen (Denk-Tokens zaehlen mit, Preise fuer Gemini eintragen).
+//
+// PAKETE ZUM SELBST ZUSAMMENSTELLEN: Statt Geld kauft man eine feste Zahl an Nutzungen je Funktion (Schluessel = PREM_GROUPS.id).
+// Der Nutzer stellt sie per Schieberegler zusammen (openPackConfig), der Preis richtet sich nach dem Aufwand der gewaehlten Funktionen:
+//   Warenwert = Summe aus Preis (Geld, siehe PREM_GROUPS.cost) mal Anzahl. Preis in Cent = Warenwert * PACK_CENT_PER_GELD, aufgerundet auf PACK_ROUND_CENT,
+//   mindestens PACK_MIN_CENT. Man kann also auch nur eine Funktion kaufen, z.B. nur Rezeptideen.
+// Kostencheck (Preisliste / 2 = typische KI-Kosten in Cent; Netto = Preis / 1,19 minus Zahlungsgebuehr ca. 1,5 % + 0,25 EUR):
+//   Mindestbestellung 1 EUR: netto ca. 0,57 EUR, Warenwert bis 50 = KI-Kosten bis 25 Cent -> Marge mind. ca. 55 %, wenn ALLES genutzt wird (in der Praxis mehr).
+//   Ab Warenwert 50 gilt 2 Cent je Geld = ca. das 4-Fache der geschaetzten KI-Kosten: bei 3 EUR (Wert 150) netto ca. 2,22 EUR, Kosten ca. 0,75 EUR, Marge ca. 66 %.
+// Warum Mindestbestellung: Die Zahlungsgebuehr hat einen festen Anteil (ca. 0,25 EUR). Unter 1 EUR bliebe fast nichts uebrig.
+// Sinken die echten KI-Kosten (z.B. weniger Denken bei Rezeptideen), kann PACK_CENT_PER_GELD sinken oder PREM_GROUPS.cost.
+// Verwendet wird zuerst verdientes Video-Geld (sonst stoesst es an die Grenze), dann eine Paket-Nutzung der Funktion, dann gekauftes Geld.
+// Hinweis: Der Stand liegt lokal im Browser. Fuer echtes Geschaeft serverseitig fuehren, Preis dort neu berechnen und pruefen, sonst ist alles manipulierbar.
+const PACK_CENT_PER_GELD = 2;
+const PACK_MIN_CENT = 100;
+const PACK_ROUND_CENT = 10;
+// Obergrenze je Regler (0 = nicht kaeuflich). Begrenzt auch den Einzelkauf.
+const PACK_MAX = { ideas: 10, recipe: 15, scan: 20, nutriphoto: 10, video: 5, live: 4, shelf: 40, nutrition: 40 };
+// Vorschlaege zum Antippen im Konfigurator (Preis wird berechnet, steht hier nicht).
+const PACK_PRESETS = [
+    { id: "start", name: "Starter", content: { ideas: 2, scan: 3, recipe: 3, shelf: 5 } },
+    { id: "big",   name: "Groß",    content: { ideas: 5, scan: 10, recipe: 8, nutriphoto: 4, shelf: 15 } }
+];
+// Anzeigenamen der Nutzungen im Paket: [Einzahl, Mehrzahl]. Reihenfolge der Anzeige = Reihenfolge in PACK_ORDER.
+const PACK_LABEL = {
+    ideas: ["Rezeptideen-Suche", "Rezeptideen-Suchen"], scan: ["Foto-Scan", "Foto-Scans"], recipe: ["Rezept-Scan", "Rezept-Scans"],
+    nutriphoto: ["Nährwert-Foto", "Nährwert-Fotos"], shelf: ["Haltbarkeits-Schätzung", "Haltbarkeits-Schätzungen"], video: ["Video-Rezept", "Video-Rezepte"],
+    live: ["Live-Scan", "Live-Scans"], nutrition: ["Nährwert-Schätzung", "Nährwert-Schätzungen"], other: ["KI-Hilfe", "KI-Hilfen"]
+};
+const PACK_ORDER = ["ideas", "recipe", "scan", "nutriphoto", "video", "live", "shelf", "nutrition", "other"];
 const CRUMB_NAME = "Geld";          // Anzeigename der Spielwaehrung (intern heissen die Funktionen noch crumb...)
 const CRUMB_PER_VIDEO = 1;          // Ertrag pro angesehenem Video
 const CRUMB_VIDEO_SECONDS = 15;     // Laenge des Platzhalter-Videos
@@ -6944,10 +6971,17 @@ function _crumbLoad() {
         if (w && typeof w.bal === "number" && isFinite(w.bal)) {
             w.bal = Math.max(0, Math.min(CRUMB_MAX, Math.floor(w.bal)));
             w.paid = Math.max(0, Math.floor(+w.paid || 0)); w.bought = +w.bought || 0; w.earned = +w.earned || 0; w.spent = +w.spent || 0; w.vids = +w.vids || 0; w.day = w.day || "";
+            // Pakete: uses = uebrige Nutzungen je Funktionsgruppe, packs = Anzahl gekaufter Pakete je Art, usedPack = bisher verbrauchte Paket-Nutzungen
+            let u = (w.uses && typeof w.uses === "object") ? w.uses : {}, u2 = {};
+            Object.keys(u).forEach(k => { let n = Math.max(0, Math.floor(+u[k] || 0)); if (n > 0) u2[k] = n; });
+            w.uses = u2;
+            let pk = (w.packs && typeof w.packs === "object") ? w.packs : {}, pk2 = {};
+            Object.keys(pk).forEach(k => { let n = Math.max(0, Math.floor(+pk[k] || 0)); if (n > 0) pk2[k] = n; });
+            w.packs = pk2; w.usedPack = Math.max(0, Math.floor(+w.usedPack || 0)); w.eurCent = Math.max(0, Math.floor(+w.eurCent || 0));
             return w;
         }
     } catch (e) {}
-    let w0 = { bal: CRUMB_WELCOME, paid: 0, bought: 0, day: "", vids: 0, earned: 0, spent: 0 }; _crumbSave(w0); return w0;
+    let w0 = { bal: CRUMB_WELCOME, paid: 0, bought: 0, day: "", vids: 0, earned: 0, spent: 0, uses: {}, packs: {}, usedPack: 0, eurCent: 0 }; _crumbSave(w0); return w0;
 }
 function _crumbSave(w) { try { localStorage.setItem("nowaCrumbs", JSON.stringify(w)); } catch (e) {} }
 function crumbBalance() { let w = _crumbLoad(); return w.bal + w.paid; }
@@ -6957,7 +6991,54 @@ function _crumbSpend(n) {   // zuerst das verdiente Geld ausgeben, dann das geka
     let w = _crumbLoad(); n = Math.min(n, w.bal + w.paid);
     let a = Math.min(n, w.bal); w.bal -= a; w.paid -= (n - a); w.spent += n; _crumbSave(w);
 }
-function _crumbBuyPack() { let w = _crumbLoad(); w.paid += GELD_PACK_AMOUNT; w.bought += GELD_PACK_AMOUNT; _crumbSave(w); }
+// ---------- Pakete: Nutzungen je Funktion ----------
+function packUses(gid) { return _crumbLoad().uses[gid] || 0; }
+function _packUsesTotal() { let u = _crumbLoad().uses, n = 0; Object.keys(u).forEach(k => { n += u[k]; }); return n; }
+function _packName(gid, n) { let l = PACK_LABEL[gid] || [gid, gid]; return n === 1 ? l[0] : l[1]; }
+function _packItems(content) {   // [{id, n}] in fester Anzeigereihenfolge
+    return PACK_ORDER.filter(id => content[id] > 0).map(id => ({ id: id, n: content[id] }));
+}
+function _packContentTxt(content) { return _packItems(content).map(x => x.n + " " + _packName(x.id, x.n)).join(" · "); }
+// Warenwert einer Auswahl in Geld laut Preisliste (Basis fuer den Preis und die Kostenkontrolle, siehe Kommentar oben)
+function _packValue(content) {
+    let v = 0;
+    Object.keys(content || {}).forEach(id => { let g = PREM_GROUPS.find(x => x.id === id); if (g && content[id] > 0) v += g.cost * content[id]; });
+    return v;
+}
+// Preis in Cent: Warenwert * Cent je Geld, aufgerundet, mindestens Mindestbestellung. 0 = nichts gewaehlt.
+function _packPriceCent(value) {
+    if (!(value > 0)) return 0;
+    return Math.max(PACK_MIN_CENT, Math.ceil(value * PACK_CENT_PER_GELD / PACK_ROUND_CENT) * PACK_ROUND_CENT);
+}
+function _eurCent(c) { return _eurTxt(c / 100); }
+function _packSellable() { return PACK_ORDER.filter(id => PACK_MAX[id] > 0 && PREM_GROUPS.some(g => g.id === id)); }
+// Auswahl bereinigen: nur kaeufliche Funktionen, ganze Zahlen, innerhalb der Obergrenze
+function _packClean(sel) {
+    let out = {};
+    _packSellable().forEach(id => { let n = Math.max(0, Math.min(PACK_MAX[id], Math.floor(+(sel || {})[id] || 0))); if (n > 0) out[id] = n; });
+    return out;
+}
+// Vorbelegung des Konfigurators: kam man von einer gesperrten Funktion, ist genau diese vorgewaehlt (soviel, wie in die Mindestbestellung passt)
+function _packDefaultSel(gid) {
+    let g = PREM_GROUPS.find(x => x.id === gid);
+    if (g && PACK_MAX[gid] > 0) {
+        let n = Math.max(1, Math.min(PACK_MAX[gid], Math.floor((PACK_MIN_CENT / PACK_CENT_PER_GELD) / g.cost)));
+        let o = {}; o[gid] = n; return o;
+    }
+    return _packClean(PACK_PRESETS[0].content);
+}
+function _crumbBuyPack(content, cent) {
+    let w = _crumbLoad();
+    Object.keys(content).forEach(k => { w.uses[k] = (w.uses[k] || 0) + content[k]; });
+    w.packs.custom = (w.packs.custom || 0) + 1;
+    w.eurCent += cent;
+    _crumbSave(w);
+}
+function _packConsume(gid) {
+    let w = _crumbLoad(); if (!(w.uses[gid] > 0)) return false;
+    w.uses[gid]--; if (w.uses[gid] <= 0) delete w.uses[gid];
+    w.usedPack++; _crumbSave(w); return true;
+}
 function _crumbVideoDone() {
     let w = _crumbLoad(), d = _crumbDay();
     if (w.day !== d) { w.day = d; w.vids = 0; }
@@ -6976,9 +7057,25 @@ function _crumbTryAuth(ctx) {
     let g = _premGroup(ctx);
     // Dieselbe Funktion nochmal antippen, solange noch nichts abgebucht wurde (Abbruch, Kamera, Auswahl-Dialog): kostenlos weiter
     if (_crumbAuthValid() && _crumbAuth.paid === 0 && _crumbAuth.gid === g.id) return true;
-    if (crumbBalance() < g.cost) return false;
+    if (!(packUses(g.id) > 0 || crumbBalance() >= g.cost)) return false;   // Paket-Nutzung oder genug Geld
     _crumbAuth = { gid: g.id, cost: g.cost, paid: 0, calls: 0, until: Date.now() + CRUMB_AUTH_TTL };
     return true;
+}
+// Gruppe, nach der abgerechnet wird: die teurere aus Knopf (Ticket) und KI-Stufe (task), damit ein billiger Knopf kein teures Ergebnis freischaltet
+function _crumbEffGroup(task) {
+    let kg = _premGroup("task:" + task);
+    let tg = _crumbAuth && PREM_GROUPS.find(x => x.id === _crumbAuth.gid);
+    return (tg && tg.cost >= kg.cost) ? tg : kg;
+}
+// Womit wird bezahlt? "geld" = verdientes oder gekauftes Geld, "use" = eine Paket-Nutzung (nur als Erstzahlung des Tickets), null = reicht nicht.
+// Reihenfolge: verdientes Video-Geld zuerst (es liegt sonst an der Grenze fest), dann Paket-Nutzung, dann gekauftes Geld.
+function _crumbPayMode(g, owed, first) {
+    if (owed <= 0) return "none";
+    let w = _crumbLoad();
+    if (w.bal >= owed) return "geld";
+    if (first && (w.uses[g.id] || 0) > 0) return "use";
+    if (w.bal + w.paid >= owed) return "geld";
+    return null;
 }
 // Pruefung unmittelbar vor einem KI-Aufruf (aiGenerate). Legt bei Bedarf ein Ticket an. true = Aufruf erlaubt.
 function _crumbCallOk(task) {
@@ -6986,11 +7083,12 @@ function _crumbCallOk(task) {
     let min = _taskMinCost(task);
     if (!_crumbAuthValid()) {
         let g = _premGroup("task:" + task);
-        if (crumbBalance() < Math.max(g.cost, min)) return false;
+        if (!(packUses(g.id) > 0 || crumbBalance() >= Math.max(g.cost, min))) return false;
         _crumbAuth = { gid: g.id, cost: g.cost, paid: 0, calls: 0, until: Date.now() + CRUMB_AUTH_TTL };
     }
     let target = Math.max(_crumbAuth.cost, min), owed = target - _crumbAuth.paid;
-    if (owed > crumbBalance()) return false;   // z.B. billiger Knopf, aber teure KI-Stufe: das Geld muss trotzdem reichen
+    // z.B. billiger Knopf, aber teure KI-Stufe: Geld bzw. eine Paket-Nutzung der teureren Funktion muss trotzdem reichen
+    if (owed > 0 && _crumbPayMode(_crumbEffGroup(task), owed, _crumbAuth.paid === 0) === null) return false;
     _crumbAuth.calls++;
     return true;
 }
@@ -7000,14 +7098,22 @@ function _crumbCharge(task) {
     let target = Math.max(_crumbAuth.cost, _taskMinCost(task)), owed = Math.max(0, target - _crumbAuth.paid);
     _crumbAuth.until = Date.now() + CRUMB_AUTH_AFTER_CHARGE;   // gleitend: jeder erfolgreiche Schritt haelt die laufende Nutzung kurz offen, danach ist Schluss
     if (owed <= 0) return;
-    _crumbAuth.paid += owed;
-    _crumbSpend(owed);
-    showToast("−" + _geldTxt(owed) + " · Guthaben: " + crumbBalance());
+    let g = _crumbEffGroup(task);
+    if (_crumbPayMode(g, owed, _crumbAuth.paid === 0) === "use" && _packConsume(g.id)) {
+        _crumbAuth.paid += owed;   // diese Nutzung ist damit vollstaendig bezahlt, Folgeschritte kosten nichts mehr
+        let left = packUses(g.id);
+        showToast("Paket: 1 " + _packName(g.id, 1) + " genutzt · " + (left > 0 ? "noch " + left : "das war die letzte"));
+    } else {
+        _crumbAuth.paid += owed;
+        _crumbSpend(owed);
+        showToast("−" + _geldTxt(owed) + " · Guthaben: " + crumbBalance());
+    }
     _crumbChanged();
 }
 function _crumbChanged() {
     _premWalletRefresh();
     _crumbCardsRefresh();
+    _refreshAiLocks();   // Muenzen auf gesperrten Knoepfen zeigen die Paket-Nutzungen
 }
 // Geld-Karten in den Einstellungen gezielt austauschen (statt das ganze Menue neu zu zeichnen: kein Flackern, kein Scroll-Sprung)
 function _crumbCardsRefresh() {
@@ -7062,29 +7168,89 @@ function watchRewardedVideo() {
         return true;
     }).catch(() => { _videoBusy = false; return false; });
 }
-function _packLabel() { return GELD_PACK_AMOUNT + " " + CRUMB_NAME + " für " + _eurTxt(GELD_PACK_PRICE); }
-function _premBuyPack() {
-    // Testmodus: noch keine echte Bezahlung. Bucht das Paket lokal gut, damit sich der Ablauf durchspielen laesst.
-    _crumbBuyPack();
-    let g = _premGroup(window._premCtx);
-    if (document.getElementById("premSheet") && crumbBalance() >= g.cost) {
-        _premClose();
-        showToast("Testmodus: +" + _geldTxt(GELD_PACK_AMOUNT) + " gutgeschrieben. Tippe die Funktion noch einmal an.");
-    } else {
-        showToast("Testmodus: +" + _geldTxt(GELD_PACK_AMOUNT) + " gutgeschrieben. Guthaben: " + crumbBalance());
+function _packNote() { return "Einmal bezahlen, kein Abo. Verfällt nie."; }
+// ---------- Paket-Konfigurator: Schieberegler je Funktion ----------
+function openPackConfig(gid) {
+    _premiumEnsureStyle();
+    _premClose();
+    window._packCtxGid = gid || "";
+    let sel = window._packSel = _packDefaultSel(gid || "");
+    let rows = _packSellable().map(id => {
+        let g = PREM_GROUPS.find(x => x.id === id), have = packUses(id), v = sel[id] || 0, nm = g.list || g.short;
+        return `<div class="pc-row"><div class="pc-top"><span class="pc-n">${nm}</span><span class="pc-c" id="pcN_${id}">${v}</span></div>
+            <input type="range" class="pc-r" id="pcR_${id}" min="0" max="${PACK_MAX[id]}" step="1" value="${v}" oninput="_packSlide('${id}', this.value)" aria-label="${nm}">
+            <small class="pc-s">ca. ${_eurCent(g.cost * PACK_CENT_PER_GELD)} je Nutzung${have > 0 ? " · du hast noch " + have : ""}</small></div>`;
+    }).join("");
+    let chips = PACK_PRESETS.map((p, i) => `<button type="button" class="pc-chip" onclick="_packPreset(${i})">${p.name} · ${_eurCent(_packPriceCent(_packValue(_packClean(p.content))))}</button>`).join("");
+    createModal(`
+        <div class="custom-modal-box ci-box pc-box">
+            <h2 class="ci-h">Paket zusammenstellen</h2>
+            <p class="ci-p">Stell mit den Reglern ein, wie viel du von welcher KI-Funktion willst, auch nur eine einzige. ${_packNote()}</p>
+            <div class="pc-chips">${chips}</div>
+            ${rows}
+            <div class="pc-sum"><span>Summe</span><b id="pcPrice">–</b></div>
+            <p class="pc-have" id="pcSum"></p>
+            <p class="pc-hint" id="pcHint"></p>
+            <button type="button" class="pc-buy" id="pcBuy" onclick="_packBuyConf()">Kaufen</button>
+            <button type="button" class="ci-close pc-cancel" onclick="this.closest('.custom-modal-overlay').remove()">Abbrechen</button>
+        </div>`, { closeOnBackdrop: true });
+    _packConfRefresh();
+}
+function _packSlide(id, v) {
+    let sel = window._packSel = window._packSel || {}, n = Math.max(0, Math.min(PACK_MAX[id] || 0, Math.floor(+v || 0)));
+    if (n > 0) sel[id] = n; else delete sel[id];
+    let c = document.getElementById("pcN_" + id); if (c) c.textContent = n;
+    _packConfRefresh();
+}
+function _packPreset(i) {
+    let p = PACK_PRESETS[i]; if (!p) return;
+    let sel = window._packSel = _packClean(p.content);
+    _packSellable().forEach(id => {
+        let r = document.getElementById("pcR_" + id), c = document.getElementById("pcN_" + id);
+        if (r) r.value = sel[id] || 0; if (c) c.textContent = sel[id] || 0;
+    });
+    _packConfRefresh();
+}
+function _packConfRefresh() {
+    let sel = _packClean(window._packSel), value = _packValue(sel), cent = _packPriceCent(value);
+    let pr = document.getElementById("pcPrice"), sm = document.getElementById("pcSum"), ht = document.getElementById("pcHint"), bt = document.getElementById("pcBuy");
+    if (pr) pr.textContent = cent > 0 ? _eurCent(cent) : "–";
+    if (sm) sm.textContent = cent > 0 ? _packContentTxt(sel) : "Noch nichts gewählt.";
+    if (bt) { bt.disabled = cent <= 0; bt.textContent = cent > 0 ? "Kaufen für " + _eurCent(cent) : "Wähle mindestens eine Nutzung"; }
+    let hint = "", room = PACK_MIN_CENT / PACK_CENT_PER_GELD - value;
+    if (cent === PACK_MIN_CENT && room > 0) {   // Mindestbestellung: es passt noch etwas dazu, ohne dass es teurer wird
+        let id = _packSellable().find(k => { let g = PREM_GROUPS.find(x => x.id === k); return g && g.cost <= room && (sel[k] || 0) < PACK_MAX[k]; });
+        if (id) {
+            let g = PREM_GROUPS.find(x => x.id === id), n = Math.min(Math.floor(room / g.cost), PACK_MAX[id] - (sel[id] || 0));
+            hint = "Mindestbestellung " + _eurCent(PACK_MIN_CENT) + ". Für denselben Preis geht noch +" + n + " " + _packName(id, n) + ".";
+        }
     }
+    if (ht) ht.textContent = hint;
+}
+function _packBuyConf() {
+    // Testmodus: noch keine echte Bezahlung. Der Preis wird hier aus der bereinigten Auswahl NEU berechnet (nicht aus der Anzeige uebernommen) und lokal gutgeschrieben.
+    let sel = _packClean(window._packSel), cent = _packPriceCent(_packValue(sel));
+    if (cent <= 0) return;
+    _crumbBuyPack(sel, cent);
+    let box = document.querySelector(".pc-box"), ov = box && box.closest ? box.closest(".custom-modal-overlay") : null;
+    if (ov) ov.remove();
+    let gid = window._packCtxGid || "";
+    if (gid && packUses(gid) > 0) showToast("Testmodus: Paket für " + _eurCent(cent) + " gutgeschrieben. Tippe die Funktion noch einmal an.");
+    else showToast("Testmodus: Paket für " + _eurCent(cent) + " gutgeschrieben: " + _packContentTxt(sel));
     _crumbChanged();
 }
 function openCrumbInfo() {
     _premiumEnsureStyle();
     let w = _crumbLoad();
-    let rows = PREM_GROUPS.filter(g => g.list).map(g => `<div class="ci-row"><span>${g.list}</span><b>${g.cost}</b></div>`).join("");
+    let rows = PREM_GROUPS.filter(g => g.list).map(g => { let pu = w.uses[g.id] || 0; return `<div class="ci-row"><span>${g.list}${pu > 0 ? ` <em class="ci-pk">${pu}× im Paket</em>` : ""}${PACK_MAX[g.id] > 0 ? `<small class="ci-pc">im Paket ca. ${_eurCent(g.cost * PACK_CENT_PER_GELD)}</small>` : ""}</span><b>${g.cost}</b></div>`; }).join("");
     createModal(`
         <div class="custom-modal-box ci-box">
             <h2 class="ci-h">${CRUMB_NAME}</h2>
-            <p class="ci-p">In Basic B und Freemium bezahlst du KI-Funktionen ohne eigenen Key mit ${CRUMB_NAME}. Ein kurzes Video bringt ${_geldTxt(CRUMB_PER_VIDEO)}, bis zu ${CRUMB_DAILY_VIDEOS} Videos pro Tag. Das Guthaben ist auf ${_geldTxt(CRUMB_MAX)} begrenzt. Abgebucht wird nur, wenn die KI ein Ergebnis liefert. Zusätzlich gibt es das Testpaket: ${_packLabel()}, einmalig und ohne Abo. Gekauftes Geld verfällt nicht und zählt nicht zur Grenze.</p>
+            <p class="ci-p">In Basic B und Freemium bezahlst du KI-Funktionen ohne eigenen Key mit ${CRUMB_NAME} oder mit Nutzungen aus einem Paket. Ein kurzes Video bringt ${_geldTxt(CRUMB_PER_VIDEO)}, bis zu ${CRUMB_DAILY_VIDEOS} Videos pro Tag. Das Guthaben ist auf ${_geldTxt(CRUMB_MAX)} begrenzt. Abgebucht wird nur, wenn die KI ein Ergebnis liefert. Zuerst wird dein Video-${CRUMB_NAME} verbraucht, danach eine Paket-Nutzung der jeweiligen Funktion.</p>
             <div class="ci-list">${rows}</div>
-            <p class="ci-s">Verdient: ${_geldTxt(w.earned)} · gekauft: ${_geldTxt(w.bought)} · ausgegeben: ${_geldTxt(w.spent)} · jetzt: ${_geldTxt(w.bal + w.paid)}</p>
+            <p class="ci-p" style="margin-top:14px;">Pakete stellst du selbst zusammen, ab ${_eurCent(PACK_MIN_CENT)}: per Regler, auch nur eine Funktion. ${_packNote()}</p>
+            <button type="button" class="ci-close" style="margin-top:0;" onclick="this.closest('.custom-modal-overlay').remove(); openPackConfig()">Paket zusammenstellen</button>
+            <p class="ci-s">Verdient: ${_geldTxt(w.earned)} · ausgegeben: ${_geldTxt(w.spent)} · jetzt: ${_geldTxt(w.bal + w.paid)} · Paket-Nutzungen übrig: ${_packUsesTotal()}, schon verbraucht: ${w.usedPack} · Pakete gekauft für ${_eurCent(w.eurCent)}</p>
             <p class="ci-s">Premium (noch nicht verfügbar) bringt ein großzügiges KI-Kontingent ohne ${CRUMB_NAME} und ohne eigene Keys.</p>
             <button type="button" class="ci-close" onclick="this.closest('.custom-modal-overlay').remove()">Schließen</button>
         </div>`, { closeOnBackdrop: true });
@@ -7097,7 +7263,8 @@ function _crumbSettingsRow(col) {
     return `<div class="crumb-card" data-col="${col || ""}">
         <div class="crumb-top"><span class="crumb-coin">${crumbBalance()}</span><div class="crumb-tx"><b>${CRUMB_NAME}</b><small>Für KI-Funktionen in Basic B und Freemium</small></div></div>
         <button type="button" class="crumb-vid" onclick="watchRewardedVideo()"${off ? " disabled" : ""}>${label}</button>
-        <button type="button" class="crumb-pack" onclick="_premBuyPack()">Testpaket: ${_packLabel()}</button>
+        ${_packUsesTotal() > 0 ? `<div class="crumb-have">Im Paket: ${_packContentTxt(_crumbLoad().uses)}</div>` : ""}
+        <button type="button" class="crumb-pack" onclick="openPackConfig()"><b>Paket zusammenstellen · ab ${_eurCent(PACK_MIN_CENT)}</b><small>Per Regler, auch nur Rezeptideen.<br>${_packNote()}</small></button>
         <div class="crumb-sub">${left <= 0 ? "Morgen sind wieder " + CRUMB_DAILY_VIDEOS + " Videos möglich" : "Heute noch " + left + " von " + CRUMB_DAILY_VIDEOS + " Videos"} · <button type="button" class="crumb-link" onclick="openCrumbInfo()">Preisliste</button></div>
     </div>`;
 }
@@ -7169,7 +7336,7 @@ function _refreshAiLocks() {
         if (!free) { document.querySelectorAll(".ai-locked").forEach(_aiCoinOff); return; }
         document.querySelectorAll("[onclick]").forEach(el => {
             if (el.tagName === "INPUT") return;
-            if (_aiLockedAttr(el)) _aiCoinOn(el, _premGroup(_aiAttrStr(el)).cost);
+            if (_aiLockedAttr(el)) { let lg = _premGroup(_aiAttrStr(el)), lu = packUses(lg.id); _aiCoinOn(el, lu > 0 ? lu + "×" : lg.cost); }
             else if (el.classList.contains("ai-locked")) _aiCoinOff(el);
         });
     }, 60);
@@ -7301,6 +7468,30 @@ function _premiumEnsureStyle() {
         .crumb-vid { display:block; width:100%; margin-top:12px; padding:12px; border:none; border-radius:14px; background:#fffff4; color:#2c5a62; font-size:14.5px; font-weight:800; cursor:pointer; font-family:inherit; }
         .crumb-vid:disabled { opacity:0.55; cursor:default; }
         .crumb-pack { display:block; width:100%; margin-top:8px; padding:11px; border:1.5px solid rgba(255,255,255,0.6); border-radius:14px; background:transparent; color:#fff; font-size:14px; font-weight:800; cursor:pointer; font-family:inherit; }
+        .crumb-pack b { display:block; font-size:14px; font-weight:800; }
+        .crumb-pack small { display:block; margin-top:3px; font-size:11.5px; line-height:1.4; font-weight:600; opacity:0.85; }
+        .crumb-have { margin-top:10px; padding:8px 10px; border-radius:12px; background:rgba(255,255,255,0.14); font-size:12px; line-height:1.4; font-weight:700; color:#fff; }
+        .ci-pk { font-style:normal; margin-left:4px; font-size:11px; font-weight:800; color:#5b8789; }
+        .ci-row u { text-decoration:none; font-weight:800; }
+        .ci-pc { display:block; margin-top:2px; font-size:11.5px; line-height:1.35; font-weight:600; opacity:0.75; }
+        .ci-row b.ci-eur { min-width:44px; }
+        .pc-box { max-width:360px; max-height:90vh; max-height:90dvh; overflow-y:auto; }
+        .pc-chips { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 10px; }
+        .pc-chip { border:1.5px solid #5b8789; background:transparent; color:#2c5a62; border-radius:12px; padding:7px 12px; font-size:12.5px; font-weight:800; cursor:pointer; font-family:inherit; }
+        .pc-row { padding:9px 0; border-bottom:1px solid rgba(44,90,98,0.12); }
+        .pc-top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+        .pc-n { font-size:13px; font-weight:700; color:#2c5a62; }
+        .pc-c { flex:none; min-width:26px; height:22px; padding:0 7px; display:flex; align-items:center; justify-content:center; background:#5b8789; color:#fff; border-radius:11px; font-size:12.5px; font-weight:800; }
+        .pc-r { width:100%; margin:8px 0 2px; accent-color:#5b8789; touch-action:pan-y; }
+        .pc-s { display:block; font-size:11.5px; font-weight:600; opacity:0.65; }
+        .pc-sum { display:flex; justify-content:space-between; align-items:baseline; margin-top:12px; font-size:14px; font-weight:800; color:#2c5a62; }
+        .pc-sum b { font-size:22px; }
+        .pc-have { margin:4px 0 0; font-size:12px; line-height:1.4; font-weight:600; opacity:0.75; }
+        .pc-hint { margin:6px 0 0; min-height:0; font-size:12px; line-height:1.4; font-weight:700; color:#5b8789; }
+        .pc-hint:empty { display:none; }
+        .pc-buy { width:100%; margin-top:12px; padding:13px; border:none; border-radius:14px; background:#5b8789; color:#fff; font-size:15px; font-weight:800; cursor:pointer; font-family:inherit; }
+        .pc-buy:disabled { opacity:0.5; cursor:default; }
+        .pc-cancel { background:transparent !important; color:#2c5a62 !important; margin-top:6px !important; }
         .crumb-sub { margin-top:10px; font-size:12px; font-weight:600; color:rgba(255,255,255,0.85); text-align:center; }
         .crumb-link { border:none; background:none; padding:0; color:#fff; font:inherit; font-weight:800; text-decoration:underline; cursor:pointer; }
         .ci-box { max-width:340px; --modal-accent:#5b8789; text-align:left; }
@@ -7321,8 +7512,9 @@ function _premClose() {
     document.getElementById("premSnack")?.remove();
 }
 function _premWalletHtml(g) {
-    let bal = crumbBalance(), need = Math.max(0, g.cost - bal);
-    return need > 0 ? `Kostet ${_geldTxt(g.cost)}. Du hast ${bal}, dir ${need === 1 ? "fehlt noch 1" : "fehlen noch " + need}.` : `Kostet ${_geldTxt(g.cost)}. Du hast ${bal}.`;
+    let bal = crumbBalance(), need = Math.max(0, g.cost - bal), pu = packUses(g.id);
+    let base = need > 0 ? `Kostet ${_geldTxt(g.cost)}. Du hast ${bal}, dir ${need === 1 ? "fehlt noch 1" : "fehlen noch " + need}.` : `Kostet ${_geldTxt(g.cost)}. Du hast ${bal}.`;
+    return pu > 0 ? `Im Paket: noch ${pu}× ${_packName(g.id, pu)}. ` + base : base;
 }
 function _premVideoLabel() {
     let left = crumbVideosLeft();
@@ -7379,7 +7571,7 @@ function openPremiumPopup(ctx, force) {
         </div>
         <button type="button" class="ps-cta" onclick="_premBuy()"${PREMIUM_AVAILABLE ? "" : ' disabled style="opacity:0.55;"'}>${!PREMIUM_AVAILABLE ? "Premium: bald verfügbar" : PREMIUM_TRIAL_DAYS > 0 ? PREMIUM_TRIAL_DAYS + " Tage kostenlos testen" : "Premium holen"}</button>
         <div class="ps-fine" id="premFine"></div>
-        <button type="button" class="ps-pack" onclick="_premBuyPack()"><span><b>Testpaket</b><small>Einmalig, kein Abo. Verfällt nie.</small></span><span class="ps-packp">${_packLabel()}</span></button>
+        ${PACK_MAX[g.id] > 0 ? `<button type="button" class="ps-pack" onclick="openPackConfig('${g.id}')"><span style="flex:1;min-width:0;"><b>Paket zusammenstellen</b><small>Per Regler, z. B. nur ${g.list || g.short}. ${_packNote()}</small></span><span class="ps-packp">ab ${_eurCent(PACK_MIN_CENT)}</span></button>` : ""}
         <button type="button" class="ps-vid" id="premVideoBtn" onclick="watchRewardedVideo()"${(crumbVideosLeft() <= 0 || crumbFreeBalance() >= CRUMB_MAX) ? " disabled" : ""}>${_premVideoLabel()}</button>
         <button type="button" class="ps-vid" onclick="_premClose(); openTarifKiSettings()">Eigenen API-Key nutzen, ohne ${CRUMB_NAME}</button>
         <button type="button" class="ps-later" onclick="_premClose()">Nicht jetzt</button>`;
