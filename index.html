@@ -3931,35 +3931,150 @@ input[type="number"]::-webkit-inner-spin-button {
     .w2-cv-snow { display: none; }
     .w2-cv-k, .w2-cv-tx, .w2-cv-m, .w2-cv-hint, .w2-cv-light, .w2-dg { opacity: 1; transform: none; filter: none; animation: none !important; transition: none !important; }
 }
-/* ---- Screen 3: Lieblingsprodukt ---- */
+/* ---- Screen 3: Das magst du besonders gerne (Siegertreppchen) ---- */
 .w2-fv { opacity: 0; filter: blur(8px); transform: translateY(12px); transition: opacity .8s ease, filter .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
 .w2-fv.show { opacity: 1; filter: none; transform: none; }
-.w2-fav-hero { display: flex; align-items: center; gap: 16px; margin-top: 4px; }
-.w2-ftile { flex: 0 0 auto; width: clamp(80px, 15cqh, 124px); aspect-ratio: 1/1; border-radius: 28px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,.18); }
-.w2-ftile img { width: 82%; height: 82%; object-fit: contain; display: block; }
-.w2-ftile.ini { font-size: 40px; font-weight: 800; }
-.w2-fname { min-width: 0; font-size: clamp(30px, 5.6cqh, 42px); font-weight: 800; line-height: 1.04; letter-spacing: -.03em; overflow-wrap: anywhere;
-    padding-right: .06em; background: linear-gradient(112deg, #ffffff 10%, #c9ffea 62%, #78d9bb 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.w2-fav-num { margin-top: clamp(18px, 4cqh, 36px); }
-.w2-ct.m { font-size: clamp(66px, 12cqh, 104px); }
-.w2-fav-num .w2-ct-u span { font-weight: 600; opacity: .8; font-size: .92em; }
-.w2-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.w2-chips .w2-chip.lg { font-size: 13px; padding: 6px 12px; }
-.w2-fav-rest { margin-top: clamp(20px, 4.5cqh, 40px); padding: 14px 16px 6px; border-radius: 20px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); }
-.w2-fr { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+/* Buttons, die nicht weiterblaettern (siehe pointerdown in openWrapped2) */
+.w2-tap { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.w2-tap:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 14px; }
+
+/* Produktkachel: Bild fuellt die Kachel, unscharfe Kopie dahinter */
+.w2-pt { position: relative; aspect-ratio: 1/1; border-radius: 22px; overflow: hidden; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.24); box-shadow: 0 10px 26px rgba(0,0,0,.22); display: flex; align-items: center; justify-content: center; }
+.w2-pt.ini { font-size: 38px; font-weight: 800; }
+.pic .bl { position: absolute; left: -15%; top: -15%; width: 130%; height: 130%; object-fit: cover; filter: blur(14px) saturate(1.25); opacity: .6; pointer-events: none; }
+.pic .fg { position: relative; width: 92%; height: 92%; object-fit: contain; display: block; }
+
+.w2-podium { display: flex; align-items: flex-end; justify-content: center; gap: clamp(6px, 2cqw, 10px); margin-top: clamp(4px, 1.6cqh, 14px); border-bottom: 2px solid rgba(255,255,255,.3); }
+.w2-pod { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; opacity: 0; transform: translateY(26px) scale(.96); transition: opacity .6s ease, transform .75s cubic-bezier(.2,1.2,.3,1); }
+.w2-pod.p1 { flex-grow: 1.2; }
+.w2-pod:only-child { flex: 0 1 54%; }
+.w2-pod.show { opacity: 1; transform: none; }
+.w2-pod-top { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; padding-bottom: 8px; transition: transform .15s ease; }
+.w2-pod:active .w2-pod-top { transform: scale(.97); }
+.w2-crown { width: 26px; height: 26px; color: #ffd76a; margin-bottom: -2px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.3)); }
+.w2-crown svg { width: 100%; height: 100%; display: block; }
+.w2-pod .w2-pt { width: clamp(64px, 11cqh, 96px); max-width: 100%; }
+.w2-pod.p1 .w2-pt { width: clamp(80px, 14.5cqh, 124px); max-width: 100%; border-radius: 26px; border-color: rgba(255,226,138,.7); box-shadow: 0 12px 32px rgba(0,0,0,.28), 0 0 0 3px rgba(255,226,138,.22); }
+.w2-pod-n { max-width: 100%; font-size: 12.5px; font-weight: 800; line-height: 1.18; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.w2-pod.p1 .w2-pod-n { font-size: 14px; }
+.w2-pod-c { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.w2-pod.p1 .w2-pod-c { font-size: 19px; color: #ffe9a6; }
+.w2-pod-step { display: flex; align-items: flex-start; justify-content: center; height: 0; overflow: hidden; border-radius: 12px 12px 0 0; border: 1px solid rgba(255,255,255,.22); border-bottom: 0; background: linear-gradient(to bottom, rgba(255,255,255,.3), rgba(255,255,255,.08)); transition: height .75s cubic-bezier(.3,.7,.2,1) .15s; }
+.w2-pod-step em { margin-top: 6px; font-style: normal; font-size: 22px; font-weight: 800; line-height: 1; }
+.w2-pod.p1 { --sh: clamp(42px, 7cqh, 60px); }
+.w2-pod.p2 { --sh: clamp(32px, 5cqh, 44px); }
+.w2-pod.p3 { --sh: clamp(24px, 3.6cqh, 34px); }
+.w2-pod.show .w2-pod-step { height: var(--sh); }
+.w2-pod.p1 .w2-pod-step { background: linear-gradient(to bottom, rgba(255,226,138,.5), rgba(255,226,138,.12)); border-color: rgba(255,226,138,.5); }
+.w2-pod.p1 em { color: #fff3c4; }
+.w2-pod.p2 em { color: #eef4f5; }
+.w2-pod.p3 em { color: #f6d2b4; }
+
+.w2-fav-win { margin-top: 14px; font-size: 14px; font-weight: 700; line-height: 1.35; opacity: .95; }
+.w2-fav-win b { font-weight: 800; }
+.w2-fav-rest { margin-top: clamp(14px, 3cqh, 26px); padding: 12px 14px 4px; border-radius: 20px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); }
+.w2-fav-rest .w2-pl { margin-bottom: 2px; }
+.w2-fr { width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 11px; padding: 9px 0; }
 .w2-fr + .w2-fr { border-top: 1px solid rgba(255,255,255,.12); }
-.w2-fr-n { width: 14px; text-align: center; font-size: 13px; font-weight: 800; opacity: .7; }
-.w2-fr-t { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 11px; background: rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 16px; font-weight: 800; }
-.w2-fr-t img { width: 82%; height: 82%; object-fit: contain; }
-.w2-fr-m { flex: 1; min-width: 0; }
+.w2-fr:active { opacity: .75; }
+.w2-fr-n { width: 14px; text-align: center; font-size: 13px; font-weight: 800; opacity: .7; flex: 0 0 auto; }
+.w2-fr-t { position: relative; flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 16px; font-weight: 800; }
+.w2-fr-m { flex: 1; min-width: 0; display: block; }
 .w2-fr-h { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; font-weight: 700; margin-bottom: 5px; }
 .w2-fr-h span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .w2-fr-h b { font-weight: 800; font-variant-numeric: tabular-nums; }
+.w2-fr-m .w2-rt { display: block; }
+.w2-fr-go { flex: 0 0 auto; font-size: 24px; line-height: 1; opacity: .55; margin-left: 2px; }
+
+/* Detail-Ansicht (Bottom-Sheet) */
+.w2-sheet { position: absolute; inset: 0; z-index: 5; visibility: hidden; pointer-events: none; transition: visibility 0s linear .45s; }
+.w2-sheet.open { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.w2-sheet-bd { position: absolute; inset: 0; background: rgba(4,18,20,.58); opacity: 0; transition: opacity .3s ease; }
+.w2-sheet.open .w2-sheet-bd { opacity: 1; }
+.w2-sheet-p { position: absolute; left: 0; right: 0; bottom: 0; max-height: 88%; overflow-y: auto; box-sizing: border-box; padding: 24px 22px calc(env(safe-area-inset-bottom, 0px) + 22px); border-radius: 26px 26px 0 0; background: linear-gradient(180deg, #17806f 0%, #0d4a4c 100%); border-top: 1px solid rgba(255,255,255,.28); box-shadow: 0 -14px 40px rgba(0,0,0,.35); transform: translateY(104%); transition: transform .42s cubic-bezier(.2,.85,.25,1); scrollbar-width: none; overscroll-behavior: contain; }
+.w2-sheet-p::-webkit-scrollbar { display: none; }
+.w2-sheet-p::before { content: ""; display: block; width: 38px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.35); margin: -12px auto 14px; }
+.w2-sheet.open .w2-sheet-p { transform: none; }
+.w2-sheet-x { position: absolute; top: 14px; right: 14px; }
+.w2-sheet-p .w2-btn { width: 100%; margin-top: 16px; }
+.w2-sh-head { display: flex; align-items: center; gap: 14px; padding-right: 36px; }
+.w2-sh-head .w2-pt { width: 78px; flex: 0 0 auto; border-radius: 20px; }
+.w2-sh-rk { font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; opacity: .75; }
+.w2-sh-n { margin-top: 2px; font-size: clamp(22px, 3.8cqh, 28px); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.w2-sh-s { margin-top: 4px; font-size: 13px; font-weight: 600; opacity: .85; }
+.w2-sh-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+.w2-sh-stats > div { background: rgba(255,255,255,.12); border-radius: 14px; padding: 10px 6px; text-align: center; }
+.w2-sh-stats b { display: block; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.w2-sh-stats span { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 700; opacity: .78; }
+.w2-sh-stats .t b { color: #ffd9cc; }
+.w2-sh-bar { height: 8px; border-radius: 4px; background: rgba(255,150,120,.55); overflow: hidden; margin-top: 10px; }
+.w2-sh-bar i { display: block; height: 100%; width: 0; border-radius: 4px; background: #fff; transition: width .8s cubic-bezier(.3,.7,.2,1) .15s; }
+.w2-sh-money { margin-top: 16px; padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); }
+.w2-sh-split { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.w2-sh-split span { display: block; font-size: 11px; font-weight: 700; opacity: .7; }
+.w2-sh-split b { display: block; margin-top: 1px; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.w2-sh-split .t { text-align: right; }
+.w2-sh-split .t b { color: #ffd9cc; }
+.w2-sh-tip { margin-top: 12px; font-size: 13.5px; font-weight: 600; line-height: 1.4; }
+.w2-sh-tip b { font-weight: 800; }
+
+/* Geldbetrag unter der Zahl (Screen 4) */
+.w2-pod-m { padding: 2px 9px; border-radius: 99px; background: rgba(0,0,0,.24); font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.w2-pod.p1 .w2-pod-m { font-size: 13px; }
+/* Warme Variante fuer "Das magst du wohl nicht so gerne" */
+.w2-slide[data-key="trash"] .w2-crown { color: #ffc4b0; }
+.w2-slide[data-key="trash"] .w2-pod.p1 .w2-pt { border-color: rgba(255,190,170,.75); box-shadow: 0 12px 32px rgba(0,0,0,.3), 0 0 0 3px rgba(255,190,170,.22); }
+.w2-slide[data-key="trash"] .w2-pod.p1 .w2-pod-c { color: #ffd2c4; }
+.w2-slide[data-key="trash"] .w2-pod.p1 .w2-pod-step { background: linear-gradient(to bottom, rgba(255,190,170,.5), rgba(255,190,170,.12)); border-color: rgba(255,190,170,.5); }
+.w2-slide[data-key="trash"] .w2-pod.p1 em { color: #ffe3da; }
+.w2-slide[data-key="trash"] .w2-sheet-p { background: linear-gradient(180deg, #a5472b 0%, #5a2318 100%); }
+.w2-sh-bar.inv { background: rgba(255,255,255,.22); }
+.w2-sh-bar.inv i { background: #ffb7a3; }
+
 @container w2f (max-height: 720px) {
-    .w2-fav-rest, .w2-chips { display: none; }
-    .w2-ct.m { font-size: 58px; }
+    .w2-fav-win { display: none; }
+    .w2-pod .w2-pt { width: 62px; }
+    .w2-pod.p1 .w2-pt { width: 78px; }
+    .w2-pod-top { padding-bottom: 6px; gap: 4px; }
+    .w2-fav-rest { padding: 10px 12px 2px; margin-top: 12px; }
+    .w2-fr { padding: 6px 0; }
+    .w2-fr-t { width: 34px; height: 34px; }
 }
-@media (prefers-reduced-motion: reduce) { .w2-fv { opacity: 1; filter: none; transform: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+    .w2-fv, .w2-pod { opacity: 1; filter: none; transform: none; transition: none; }
+    .w2-pod-step { height: var(--sh); transition: none; }
+    .w2-sheet-p, .w2-sheet-bd, .w2-sh-bar i { transition: none; }
+}
+
+/* ---- Screen 5: Wegwurfquote (100-Punkte-Feld) ---- */
+.w2-wr { display: flex; align-items: center; gap: 16px; margin-top: clamp(4px, 1.4cqh, 12px); }
+.w2-wfc { flex: 0 0 auto; }
+.w2-wf { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; width: clamp(124px, 21cqh, 152px); aspect-ratio: 1/1; }
+.w2-wf i { display: block; border-radius: 32%; background: rgba(255,255,255,.34); opacity: 0; transform: scale(.3); transition: opacity .35s ease, transform .45s cubic-bezier(.2,1.5,.4,1); transition-delay: calc(var(--k, 0) * 7ms); }
+.w2-wf.on i.e { opacity: 1; transform: none; }
+.w2-wf i.t { background: #ffd479; box-shadow: 0 0 9px rgba(255,212,121,.7); transform: translateY(-18px) scale(.6); transition-delay: calc(var(--j, 0) * 42ms); }
+.w2-wf.on2 i.t { opacity: 1; transform: none; }
+.w2-wf-lg { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 9px; font-size: 10.5px; max-width: 160px; font-weight: 700; opacity: .88; }
+.w2-wf-lg span { display: inline-flex; align-items: center; }
+.w2-wf-lg i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; background: rgba(255,255,255,.4); }
+.w2-wf-lg i.t { background: #ffd479; }
+.w2-wf-lg .d { opacity: .7; }
+.w2-wn { flex: 1; min-width: 0; }
+.w2-wn .w2-ct { font-size: clamp(54px, 9.6cqh, 80px); }
+.w2-wn .w2-ct small { font-size: .5em; margin-left: 3px; letter-spacing: 0; }
+.w2-wn .w2-ct-u { max-width: none; }
+.w2-wn .w2-ct-u span { font-weight: 600; opacity: .85; font-size: .92em; }
+.w2-wpan { margin-top: clamp(14px, 2.6cqh, 24px); }
+.w2-wpan .w2-pn { margin-top: 4px; }
+.w2-mbar { height: 7px; border-radius: 4px; background: rgba(255,255,255,.2); overflow: hidden; margin-top: 12px; }
+.w2-mbar i { display: block; height: 100%; width: 0; border-radius: 4px; background: #ffd479; transition: width .9s cubic-bezier(.3,.7,.2,1); }
+.w2-pf.tight { margin-top: 12px; }
+@container w2f (max-height: 720px) {
+    .w2-wf { width: 116px; }
+    .w2-wn .w2-ct { font-size: 50px; }
+    .w2-wpan .w2-pn, .w2-wf-lg .d { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .w2-wf i, .w2-wf i.t { opacity: 1; transform: none; transition: none; } .w2-mbar i { transition: none; } }
 /* ===================== Ende Wrapped (Neu) ===================== */
 
 
@@ -16374,17 +16489,21 @@ function _w2Data(year) {
     try { inPantry = pantry.filter(p => p && p.storedAt && new Date(p.storedAt).getFullYear() === year).length; } catch (e) {}
     d.added = d.total + inPantry;
     // Lieblingsprodukte: "gekauft" wird nicht gezaehlt, daher Verbrauch = gegessen + weggeworfen, pro Produkt zusammengefuehrt
-    d.fav = [];
+    d.fav = []; d.trash = []; d.eatSpent = 0;
     try {
         let m = {};
-        [["eaten", getTopProductsForYear(year, "eaten", 60)], ["trashed", getTopProductsForYear(year, "trashed", 60)]].forEach(pair => {
+        [["eaten", getTopProductsForYear(year, "eaten", 9999)], ["trashed", getTopProductsForYear(year, "trashed", 9999)]].forEach(pair => {
             pair[1].forEach(x => {
                 let k = String(x.displayName).toLowerCase();
-                if (!m[k]) m[k] = { name: x.displayName, eaten: 0, trashed: 0, spent: 0 };
+                if (!m[k]) m[k] = { name: x.displayName, eaten: 0, trashed: 0, spent: 0, spentE: 0, spentT: 0 };
                 m[k][pair[0]] += x.count; m[k].spent += x.spent || 0;
+                if (pair[0] === "eaten") m[k].spentE += x.spent || 0; else m[k].spentT += x.spent || 0;
             });
         });
-        d.fav = Object.values(m).map(x => { x.count = x.eaten + x.trashed; return x; }).sort((a, b) => b.count - a.count).slice(0, 3);
+        d.fav = Object.values(m).map(x => { x.count = x.eaten + x.trashed; return x; }).sort((a, b) => b.count - a.count).slice(0, W2_FAV_MAX);
+        d.eatSpent = Object.values(m).reduce((t, x) => t + (x.spentE || 0), 0);   // Warenwert der gegessenen Produkte (nur mit Preis)
+        // Wegwerf-Hitliste: meiste Wuerfe zuerst, bei Gleichstand der hoehere Euro-Betrag
+        d.trash = Object.values(m).filter(x => x.trashed > 0).sort((a, b) => (b.trashed - a.trashed) || (b.spentT - a.spentT)).slice(0, W2_FAV_MAX);
     } catch (e) {}
     // Ausgaben pro Monat (nur Produkte mit eingetragenem Preis, wird beim Hinzufuegen erfasst)
     d.spentM = new Array(12).fill(0);
@@ -16488,7 +16607,7 @@ function _w2Slide(o) {
 }
 
 // ---------- Schritt-fuer-Schritt-Aufbau: bis welcher Screen ist das neue Wrapped fertig? ----------
-const W2_BUILD_STEP = 3;
+const W2_BUILD_STEP = 5;
 
 function _w2Stop() { let st = window._w2; if (st) { st.tok = (st.tok || 0) + 1; } }
 // Zaehler, der hochlaeuft. Bricht ab, sobald der Screen verlassen oder neu gestartet wird.
@@ -16543,7 +16662,7 @@ function _w2AddedSlide(d) {
     let bars = d.spentM.map((v, m) => ({ v: v, label: WR_MONTHS_SHORT[m], hi: spent > 0 && m === topM, top: spent > 0 && m === topM ? String(Math.round(v)) : "" }));
     let fmtN = v => Math.round(v).toLocaleString("de-DE");
     let panel = spent > 0 ? `<div class="w2-panel" id="w2Sp">
-            <div class="w2-pl">Dafür hast du mindestens</div>
+            <div class="w2-pl">Dafür hast du mindestens ausgegeben:</div>
             <div class="w2-pv" id="w2Eur">${_w2EurD(0)}</div>
             ${_w2Bars(bars, "m12 sm", "data-h2")}
             <div class="w2-pf"><div><span>Stärkster Monat</span><b>${WR_MONTHS[topM]}</b></div><div><span>Ø pro Monat</span><b>${_w2EurD(avgM)}</b></div></div>
@@ -16583,33 +16702,206 @@ function _w2Tile(name, cls) {
     return `<span class="${cls}"><img src="${src}" alt="" onerror="this.parentNode.className='${cls} ini';this.parentNode.textContent='${ini}'"></span>`;
 }
 
-// Screen 3: Lieblingsprodukt
-function _w2FavSlide(d) {
-    let f = d.fav[0], days = Math.max(1, 365 * d.frac), every = Math.max(1, Math.round(days / f.count));
-    let rest = d.fav.slice(1).filter(x => x.count >= 2);
-    let chips = [every <= 1 ? "Praktisch täglich" : "Alle " + every + " Tage"];
-    if (f.spent > 0) chips.push(_w2EurD(f.spent) + " ausgegeben");
-    let detail = f.eaten + "× gegessen" + (f.trashed > 0 ? " · " + f.trashed + "× weggeworfen" : "");
-    let rows = rest.length ? `<div class="w2-fav-rest w2-fv"><div class="w2-pl">Dahinter</div>${rest.map((x, i) => `<div class="w2-fr">
-            <span class="w2-fr-n">${i + 2}</span>${_w2Tile(x.name, "w2-fr-t")}
-            <div class="w2-fr-m"><div class="w2-fr-h"><span>${_wrEsc(x.name)}</span><b>${x.count}×</b></div><div class="w2-rt"><i data-w2w="${Math.max(6, Math.round(x.count / f.count * 100))}"></i></div></div></div>`).join("")}</div>` : "";
-    return _w2Slide({ key: "fav", tone: _w2Tone("good"), noFace: true, kcls: "ln", bg: "linear-gradient(172deg, #0f5d52 0%, #0c474a 52%, #082e3a 100%)",
-        kicker: "<span>Lieblingsprodukt</span><em></em>",
-        head: `<span class="w2-lead2">Am häufigsten hast du verbraucht</span>`,
-        body: `<div class="w2-fav-hero w2-fv">${_w2Tile(f.name, "w2-ftile")}<div class="w2-fname">${_wrEsc(f.name)}</div></div>
-            <div class="w2-fav-num w2-fv"><div class="w2-ct m" id="w2Fn">0</div><div class="w2-ct-u"><b>Mal</b> bei dir verbraucht.<br><span>${detail}</span></div></div>
-            <div class="w2-chips w2-fv">${chips.map(c => `<span class="w2-chip lg">${c}</span>`).join("")}</div>${rows}`,
-        foot: d.fav.length < 2 ? "" : "Verbrauch = gegessen und weggeworfen, da die App Einkäufe nicht einzeln zählt.",
+// Screen 3 + 4: Ranglisten als Siegertreppchen (Top 3), weitere Zeilen darunter, alles antippbar (Detail-Fenster)
+const W2_FAV_MAX = 6;   // Podest (3) + weitere Zeilen; mehr Eintraege = Zahl erhoehen
+const W2_CROWN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.6 4.2L12 5l4.4 7.2L21 8l-1.8 11H4.8z" fill="currentColor"/></svg>`;
+const W2_BIN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9z" fill="currentColor"/></svg>`;
+const W2_SHEET_HTML = `<div class="w2-sheet" aria-hidden="true">
+    <div class="w2-sheet-bd" onclick="w2SheetClose()"></div>
+    <div class="w2-sheet-p" role="dialog" aria-modal="true">
+        <button type="button" class="w2-x w2-sheet-x" onclick="w2SheetClose()" aria-label="Schließen"><img src="data:image/png;base64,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" alt=""></button>
+        <div class="w2-sheet-c"></div>
+        <button type="button" class="w2-btn ghost" onclick="w2SheetClose()">Schließen</button>
+    </div></div>`;
+
+// Produktkachel: das Bild fuellt die ganze Kachel. Hinter dem Bild liegt eine unscharfe, vergroesserte Kopie,
+// damit keine leeren Raender entstehen, egal welches Seitenverhaeltnis das Foto hat.
+function _w2PTile(name, cls) {
+    let src = ""; try { src = _wrProductImg(name); } catch (e) {}
+    let ini = _wrEsc(String(name || "?").trim().charAt(0).toUpperCase()).replace(/'/g, "");
+    if (!src || src === WR_MASCOT_SRC) return `<span class="${cls} ini">${ini}</span>`;
+    return `<span class="${cls} pic"><img class="bl" src="${src}" alt=""><img class="fg" src="${src}" alt="" onerror="this.parentNode.className='${cls} ini';this.parentNode.textContent='${ini}'"></span>`;
+}
+function _w2Every(d, n) {
+    let days = Math.max(1, 365 * d.frac), every = Math.max(1, Math.round(days / Math.max(1, n)));
+    return every <= 1 ? "praktisch täglich" : "alle " + every + " Tage";
+}
+
+// Gemeinsamer Aufbau. o: key, list, val(x), sub(x), icon, tone, bg, kicker, head, win(x), rowVal(x), foot
+function _w2ListSlide(d, o) {
+    let list = o.list.slice(), val = o.val;
+    let pod = list.filter((x, i) => i === 0 || val(x) >= 2).slice(0, 3);          // Platz 1-3
+    let more = list.slice(pod.length).filter(x => val(x) >= 2).slice(0, Math.max(0, W2_FAV_MAX - 3));   // Platz 4+
+    let order = pod.length === 3 ? [1, 0, 2] : pod.length === 2 ? [1, 0] : [0];   // Treppchen: 2 - 1 - 3
+    let podHtml = order.map(i => {
+        let x = pod[i], sub = o.sub ? o.sub(x) : "";
+        return `<button type="button" class="w2-pod w2-tap p${i + 1}" data-rank="${i + 1}" onclick="w2ListOpen('${o.key}',${i})" aria-label="Platz ${i + 1}: ${_wrEsc(x.name)}. Details öffnen">
+            <span class="w2-pod-top">${i === 0 ? `<span class="w2-crown">${o.icon}</span>` : ""}${_w2PTile(x.name, "w2-pt")}
+                <span class="w2-pod-n">${_wrEsc(x.name)}</span>
+                <span class="w2-pod-c"><b data-cnt="${val(x)}">0</b>×</span>${sub ? `<span class="w2-pod-m">${sub}</span>` : ""}</span>
+            <span class="w2-pod-step"><em>${i + 1}</em></span></button>`;
+    }).join("");
+    let top = pod[0];
+    let win = `<div class="w2-fav-win w2-fv">${o.win(top)}</div>`;
+    let rows = more.length ? `<div class="w2-fav-rest w2-fv"><div class="w2-pl">Dahinter · tippen für Details</div>${more.map((x, j) => {
+        let i = pod.length + j;
+        return `<button type="button" class="w2-fr w2-tap" onclick="w2ListOpen('${o.key}',${i})" aria-label="Platz ${i + 1}: ${_wrEsc(x.name)}. Details öffnen">
+            <span class="w2-fr-n">${i + 1}</span>${_w2PTile(x.name, "w2-fr-t")}
+            <span class="w2-fr-m"><span class="w2-fr-h"><span>${_wrEsc(x.name)}</span><b>${o.rowVal(x)}</b></span><span class="w2-rt"><i data-w2w="${Math.max(6, Math.round(val(x) / val(top) * 100))}"></i></span></span>
+            <span class="w2-fr-go" aria-hidden="true">›</span></button>`;
+    }).join("")}</div>` : "";
+    return _w2Slide({ key: o.key, tone: o.tone, noFace: true, kcls: "ln", bg: o.bg,
+        kicker: `<span>${o.kicker}</span><em></em>`,
+        head: o.head,
+        body: `<div class="w2-podium">${podHtml}</div>${win}${rows}`,
+        foot: o.foot,
         enter: (sec) => {
             _w2Stop();
-            let fv = sec.querySelectorAll(".w2-fv"), hero = fv[0], num = fv[1], ch = fv[2], rs = sec.querySelector(".w2-fav-rest");
-            fv.forEach(el => el.classList.remove("show"));
+            w2SheetClose();
+            if (!sec.querySelector(".w2-sheet")) sec.insertAdjacentHTML("beforeend", W2_SHEET_HTML);
+            let pods = Array.from(sec.querySelectorAll(".w2-pod")), fvs = Array.from(sec.querySelectorAll(".w2-fv"));
+            pods.forEach(p => p.classList.remove("show"));
+            fvs.forEach(el => el.classList.remove("show"));
             sec.querySelectorAll("[data-w2w]").forEach(el => { el.style.width = "0"; });
-            _w2Later(() => hero.classList.add("show"), 450);
-            _w2Later(() => { num.classList.add("show"); _w2Count(sec.querySelector("#w2Fn"), f.count, f.count > 30 ? 1900 : 1300, 250, v => String(Math.round(v)), () => {
-                _w2Later(() => ch.classList.add("show"), 100);
-                _w2Later(() => { if (rs) { rs.classList.add("show"); rs.querySelectorAll("[data-w2w]").forEach(el => { el.style.width = el.dataset.w2w + "%"; }); } }, 450);
-            }); }, 1250);
+            sec.querySelectorAll(".w2-pod b[data-cnt]").forEach(b => { b.textContent = "0"; });
+            // Spannung: erst der letzte Platz, der Sieger kommt zuletzt
+            let seq = pods.slice().sort((a, b) => b.dataset.rank - a.dataset.rank), t = 450;
+            seq.forEach(p => {
+                let isWin = p.dataset.rank === "1", at = t + (isWin ? 150 : 0);
+                _w2Later(() => {
+                    p.classList.add("show");
+                    let b = p.querySelector("b[data-cnt]"), n = +b.dataset.cnt;
+                    _w2Count(b, n, n > 30 ? 1500 : 1000, 250, v => String(Math.round(v)));
+                }, at);
+                t += 550;
+            });
+            let end = t + 900;
+            _w2Later(() => { if (fvs[0]) fvs[0].classList.add("show"); }, end);
+            _w2Later(() => {
+                if (fvs[1]) { fvs[1].classList.add("show"); fvs[1].querySelectorAll("[data-w2w]").forEach(el => { el.style.width = el.dataset.w2w + "%"; }); }
+            }, end + 350);
+        } });
+}
+
+// Screen 3: Lieblingsprodukte
+function _w2FavSlide(d) {
+    return _w2ListSlide(d, { key: "fav", list: d.fav, val: x => x.count, icon: W2_CROWN, tone: _w2Tone("good"),
+        bg: "linear-gradient(172deg, #0f5d52 0%, #0c474a 52%, #082e3a 100%)",
+        kicker: "Lieblingsprodukte", head: "Das magst du besonders gerne",
+        win: x => `<b>${_wrEsc(x.name)}</b> war bei dir ${_w2Every(d, x.count)} dran.`,
+        rowVal: x => x.count + "×",
+        foot: "Tippe ein Produkt an und sieh, was es dich gekostet hat. Verbrauch = gegessen + weggeworfen." });
+}
+// Screen 4: Top weggeworfene Produkte mit Euro-Betrag
+function _w2TrashSlide(d) {
+    let eur = x => x.spentT > 0 ? _w2EurD(x.spentT) : "";
+    return _w2ListSlide(d, { key: "trash", list: d.trash, val: x => x.trashed, sub: eur, icon: W2_BIN, tone: _w2Tone("bad", 2),
+        bg: "linear-gradient(172deg, #8e3f22 0%, #70301f 52%, #431b1b 100%)",
+        kicker: "Sorgenkinder", head: "Das magst du wohl nicht so gerne",
+        win: x => x.spentT > 0 ? `<b>${_wrEsc(x.name)}</b> hat dich ${_w2EurD(x.spentT)} gekostet – ${x.trashed}× weggeworfen.` : `<b>${_wrEsc(x.name)}</b> ist ${x.trashed}× im Müll gelandet.`,
+        rowVal: x => x.trashed + "×" + (x.spentT > 0 ? " · " + _w2EurD(x.spentT) : ""),
+        foot: (d.wasted > 0 ? "Insgesamt landeten " + _w2Eur(d.wasted) + " im Müll. " : "") + "Tippe ein Produkt an für Details." });
+}
+
+// Detail-Fenster Lieblingsprodukt: Verbrauch, Ausgaben, Tipp
+function _w2FavDetail(d, i) {
+    let x = d.fav[i], name = _wrEsc(x.name), pe = x.count ? x.eaten / x.count * 100 : 0;
+    let money = x.spent > 0
+        ? `<div class="w2-sh-money"><div class="w2-pl">Ausgaben</div><div class="w2-pv">${_w2EurD(x.spent)}</div>
+            <div class="w2-sh-split"><div><span>Gegessen</span><b>${_w2EurD(x.spentE)}</b></div><div class="t"><span>Weggeworfen</span><b>${_w2EurD(x.spentT)}</b></div></div>
+            <div class="w2-pn">Gezählt sind nur Einträge, bei denen du einen Preis angegeben hast.</div></div>`
+        : `<div class="w2-sh-money"><div class="w2-pl">Ausgaben</div><div class="w2-pn">Für „${name}“ hast du keinen Preis eingetragen. Trage ihn beim Hinzufügen ein, dann siehst du hier, was dich das Produkt kostet.</div></div>`;
+    let tip = x.trashed > 0 ? `<div class="w2-sh-tip"><b>Tipp:</b> ${_wrEsc(_w2Tip(x.name))}</div>` : `<div class="w2-sh-tip"><b>Stark:</b> Davon ist bei dir nichts im Müll gelandet.</div>`;
+    return `<div class="w2-sh-head">${_w2PTile(x.name, "w2-pt w2-sh-tile")}
+            <div><div class="w2-sh-rk">Platz ${i + 1}</div><div class="w2-sh-n">${name}</div><div class="w2-sh-s">${_w2Every(d, x.count)} dran</div></div></div>
+        <div class="w2-sh-stats"><div><b>${x.count}×</b><span>verbraucht</span></div><div><b>${x.eaten}×</b><span>gegessen</span></div><div class="t"><b>${x.trashed}×</b><span>weggeworfen</span></div></div>
+        <div class="w2-sh-bar"><i data-sw="${pe.toFixed(1)}"></i></div>
+        ${money}${tip}`;
+}
+// Detail-Fenster Wegwerf-Produkt: was im Muell gelandet ist
+function _w2TrashDetail(d, i) {
+    let x = d.trash[i], name = _wrEsc(x.name), tot = x.eaten + x.trashed, q = tot ? x.trashed / tot * 100 : 0;
+    let money = x.spentT > 0
+        ? `<div class="w2-sh-money"><div class="w2-pl">Im Müll gelandet</div><div class="w2-pv">${_w2EurD(x.spentT)}</div>
+            <div class="w2-sh-split"><div><span>Davon gegessen</span><b>${_w2EurD(x.spentE)}</b></div><div class="t"><span>Gesamt für das Produkt</span><b>${_w2EurD(x.spent)}</b></div></div>
+            <div class="w2-pn">Gezählt sind nur Einträge, bei denen du einen Preis angegeben hast.</div></div>`
+        : `<div class="w2-sh-money"><div class="w2-pl">Im Müll gelandet</div><div class="w2-pn">Für „${name}“ hast du keinen Preis eingetragen, daher lässt sich nicht sagen, was das Weggeworfene gekostet hat. Trage ihn beim Hinzufügen ein.</div></div>`;
+    return `<div class="w2-sh-head">${_w2PTile(x.name, "w2-pt w2-sh-tile")}
+            <div><div class="w2-sh-rk">Platz ${i + 1}</div><div class="w2-sh-n">${name}</div><div class="w2-sh-s">${x.trashed}× weggeworfen · ${_w2Every(d, x.trashed)}</div></div></div>
+        <div class="w2-sh-stats"><div class="t"><b>${x.trashed}×</b><span>weggeworfen</span></div><div><b>${x.eaten}×</b><span>gegessen</span></div><div><b>${Math.round(q)} %</b><span>Wegwurfquote</span></div></div>
+        <div class="w2-sh-bar inv"><i data-sw="${q.toFixed(1)}"></i></div>
+        ${money}<div class="w2-sh-tip"><b>Tipp:</b> ${_wrEsc(_w2Tip(x.name))}</div>`;
+}
+function w2ListOpen(key, i) {
+    let st = window._w2; if (!st || !st.d) return;
+    let list = key === "trash" ? st.d.trash : st.d.fav; if (!list || !list[i]) return;
+    let cur = st.slides[st.idx]; if (!cur || cur.key !== key) return;
+    let sh = document.querySelector('#wrappedOverlay .w2-slide[data-key="' + key + '"] .w2-sheet'); if (!sh) return;
+    sh.querySelector(".w2-sheet-c").innerHTML = key === "trash" ? _w2TrashDetail(st.d, i) : _w2FavDetail(st.d, i);
+    sh.querySelector(".w2-sheet-p").scrollTop = 0;
+    sh.classList.add("open"); sh.setAttribute("aria-hidden", "false");
+    requestAnimationFrame(() => requestAnimationFrame(() => { sh.querySelectorAll("[data-sw]").forEach(el => { el.style.width = el.dataset.sw + "%"; }); }));
+}
+function w2SheetClose() {
+    let sh = document.querySelector("#wrappedOverlay .w2-sheet.open"); if (!sh) return false;
+    sh.classList.remove("open"); sh.setAttribute("aria-hidden", "true");
+    return true;
+}
+
+// Screen 5: Wegwurfquote - 100-Punkte-Feld (1 Punkt = 1 %), grosse Prozentzahl, Geld im Muell, Vorjahr
+function _w2WasteSlide(d) {
+    let year = d.year, pct = d.pct, tone = _w2QuotaTone(d.saved);
+    let nT = Math.round(pct);
+    if (d.trashed > 0 && nT < 1) nT = 1;
+    if (d.eaten > 0 && nT > 99) nT = 99;
+    let cells = "";
+    for (let k = 0; k < 100; k++) {
+        let isT = k >= 100 - nT;
+        cells += isT ? `<i class="t" style="--j:${k - (100 - nT)};"></i>` : `<i class="e" style="--k:${k};"></i>`;
+    }
+    let whole = Math.abs(pct - Math.round(pct)) < 0.05;
+    let fmtP = v => (pct === 0 || whole || pct >= 10) ? String(Math.round(v)) : _wrDe(v, 1);
+    let head = d.trashed === 0 ? "Nichts landete im Müll" : pct <= 5 ? "Fast alles hast du gerettet" : pct <= 15 ? "Ein kleiner Teil ging verloren" : pct <= 30 ? "Da geht noch was" : "Hier liegt dein größtes Potenzial";
+    let say = d.trashed === 0 ? "Kein einziges Produkt im Müll. Das schaffen die wenigsten."
+        : pct <= 5 ? "Fast nichts geht verloren. Respekt."
+        : pct <= 50 ? "Etwa jedes " + Math.max(2, Math.round(100 / pct)) + ". Produkt landet bei dir im Müll."
+        : "Mehr als die Hälfte landet im Müll. Genau da setzen wir an.";
+    // Geld: Anteil am Warenwert = weggeworfener Wert / (weggeworfen + gegessen), nur Produkte mit Preis
+    let share = d.wasted > 0 && d.eatSpent > 0 ? d.wasted / (d.wasted + d.eatSpent) * 100 : null;
+    let perMonth = d.activeMonths.length ? d.wasted / d.activeMonths.length : d.wasted / 12;
+    let eq = d.wasted >= 7 ? `Das sind rund ${Math.round(d.wasted / 7)} Döner.` : d.wasted >= 3.5 ? `Das sind rund ${Math.round(d.wasted / 3.5)} Kaffee to go.` : "";
+    let panel = d.wasted > 0
+        ? `<div class="w2-panel w2-wpan" id="w2Wm"><div class="w2-pl">Geld im Müll</div><div class="w2-pv" id="w2WEur">${_w2EurD(0)}</div>
+            ${eq ? `<div class="w2-pn">${eq}</div>` : ""}
+            ${share !== null ? `<div class="w2-mbar"><i data-w2m="${Math.max(3, share).toFixed(1)}"></i></div>` : ""}
+            <div class="w2-pf tight"><div><span>Ø pro Monat</span><b>${_w2EurD(perMonth)}</b></div>${share !== null ? `<div><span>vom Warenwert</span><b>${_w2Pct(share)}</b></div>` : ""}</div></div>`
+        : `<div class="w2-panel w2-wpan" id="w2Wm"><div class="w2-pl">Geld im Müll</div><div class="w2-pn">Trage beim Hinzufügen den Preis ein. Dann siehst du hier, wie viel Geld im Müll gelandet ist.</div></div>`;
+    let foot = "";
+    if (d.prev) { let pp = 100 - d.prev.saved; foot = `Vorjahr ${year - 1}: ${_w2Pct(pp)} ${_w2Delta(pct, pp, " Prozentpunkte", true)}`; }
+    else foot = "Noch kein Vorjahr zum Vergleichen – nächstes Jahr siehst du hier deine Entwicklung.";
+    if (d.wasted > 0) { try { let a = _wrNatAvg(d); foot += `<br>Zum Vergleich: Ø Deutschland ${_w2Eur(a.waste)} pro ${a.who}${a.partial ? " (anteilig bis heute)" : ""}.`; } catch (e) {} }
+    return _w2Slide({ key: "waste", tone: tone, noFace: true, kcls: "ln",
+        kicker: "<span>Wegwurfquote</span><em></em>", head: head,
+        body: `<div class="w2-wr">
+                <div class="w2-wfc"><div class="w2-wf" id="w2Wf">${cells}</div>
+                    <div class="w2-wf-lg"><span><i class="e"></i>gegessen</span><span><i class="t"></i>weggeworfen</span><span class="d">1 Punkt = 1 %</span></div></div>
+                <div class="w2-wn"><div class="w2-ct"><span id="w2Wp">0</span><small>%</small></div>
+                    <div class="w2-ct-u"><b>weggeworfen</b><br><span>${d.trashed} von ${d.total} Produkten</span></div></div>
+            </div>${panel}`,
+        say: say, foot: foot,
+        enter: (sec) => {
+            _w2Stop();
+            let wf = sec.querySelector("#w2Wf"), pn = sec.querySelector("#w2Wp"), pan = sec.querySelector("#w2Wm"), eur = sec.querySelector("#w2WEur");
+            wf.classList.remove("on", "on2"); pan.classList.remove("show");
+            sec.querySelectorAll("[data-w2m]").forEach(el => { el.style.width = "0"; });
+            let showMoney = () => {
+                pan.classList.add("show");
+                if (eur) _w2Count(eur, d.wasted, 1400, 250, _w2EurD);
+                _w2Later(() => sec.querySelectorAll("[data-w2m]").forEach(el => { el.style.width = el.dataset.w2m + "%"; }), 200);
+            };
+            _w2Later(() => wf.classList.add("on"), 300);
+            _w2Later(() => wf.classList.add("on2"), 1250);
+            _w2Later(() => _w2Count(pn, pct, 1500, 0, fmtP, () => _w2Later(showMoney, 250)), 500);
         } });
 }
 
@@ -16633,6 +16925,12 @@ function _w2Slides(d) {
     // 3) Lieblingsprodukt
     if (d.fav && d.fav.length && d.fav[0].count >= 3) S.push(_w2FavSlide(d));
     if (W2_BUILD_STEP <= 3) return S;
+    // 4) Wegwerf-Hitliste
+    if (d.trash && d.trash.length && d.trash[0].trashed >= 2) S.push(_w2TrashSlide(d));
+    if (W2_BUILD_STEP <= 4) return S;
+    // 5) Wegwurfquote (Prozent, Geld, Vorjahr)
+    if (d.total >= 5 && d.pct !== null) S.push(_w2WasteSlide(d));
+    if (W2_BUILD_STEP <= 5) return S;
 
     // 2) Rettungsquote (mit Vorjahr)
     {
@@ -16909,13 +17207,15 @@ function openWrapped2(year) {
         }).join("")}</div></div>`;
     document.body.appendChild(ov);
     let fr = ov.querySelector("#w2Frame");
-    let interactive = t => t && t.closest && t.closest("button, a, input, .w2-x");
-    fr.addEventListener("pointerdown", e => { if (interactive(e.target)) { st.down = null; return; } st.down = { x: e.clientX, y: e.clientY, t: Date.now() }; });
+    let tapBtn = t => t && t.closest && t.closest(".w2-tap");
+    let interactive = t => t && t.closest && (t.closest(".w2-sheet, a, input, .w2-x") || (t.closest("button") && !tapBtn(t)));
+    fr.addEventListener("pointerdown", e => { if (interactive(e.target)) { st.down = null; return; } st.down = { x: e.clientX, y: e.clientY, t: Date.now(), tap: !!tapBtn(e.target) }; });
     fr.addEventListener("pointerup", e => {
         let s = st.down; st.down = null; if (!s) return;
         let dx = e.clientX - s.x, dy = e.clientY - s.y;
         if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) { w2Go(st.idx + (dx < 0 ? 1 : -1)); return; }
         if (Math.abs(dx) < 12 && Math.abs(dy) < 12) {
+            if (s.tap) return;   // Tipp auf Podest/Zeile: der Button oeffnet die Details, kein Weiterblaettern
             let r = fr.getBoundingClientRect();
             w2Go(st.idx + ((e.clientX - r.left) < r.width * 0.33 ? -1 : 1));
         }
@@ -16924,7 +17224,7 @@ function openWrapped2(year) {
     st.onKey = function (e) {
         if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === " " || e.key === "PageDown") { e.preventDefault(); w2Go(st.idx + 1); }
         else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); w2Go(st.idx - 1); }
-        else if (e.key === "Escape") closeWrapped();
+        else if (e.key === "Escape") { if (!w2SheetClose()) closeWrapped(); }
     };
     document.addEventListener("keydown", st.onKey);
     w2Go(0);
@@ -16933,6 +17233,7 @@ function w2Go(i) {
     let st = window._w2; if (!st || !st.alive) return;
     i = Math.max(0, Math.min(st.slides.length - 1, i));
     if (i === st.idx) return;
+    try { w2SheetClose(); } catch (e) {}
     let ov = document.getElementById("wrappedOverlay"); if (!ov) return;
     let track = ov.querySelector("#w2Track"), secs = track.children;
     st.idx = i;
