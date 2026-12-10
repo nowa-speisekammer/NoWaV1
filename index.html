@@ -3738,9 +3738,10 @@ input[type="number"]::-webkit-inner-spin-button {
    Keine Effekte; Bewegung nur beim Blaettern und beim Aufbauen der Balken. */
 .w2 { position: fixed; inset: 0; z-index: 6500; color: #fff; background: rgba(8,20,22,.82);
     font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    -webkit-user-select: none; user-select: none; animation: w2Fade .25s ease; }
+    -webkit-user-select: none; user-select: none; animation: w2Fade .25s ease;
+    text-align: left; font-size: 16px; line-height: normal; letter-spacing: normal; font-weight: 400; text-transform: none; direction: ltr; }
 @keyframes w2Fade { from { opacity: 0; } to { opacity: 1; } }
-.w2-frame { position: relative; height: 100%; max-width: 480px; margin: 0 auto; overflow: hidden; touch-action: pan-y; }
+.w2-frame { container-type: size; container-name: w2f; position: relative; height: 100%; max-width: 480px; margin: 0 auto; overflow: hidden; touch-action: pan-y; }
 .w2-top { position: absolute; top: 0; left: 0; right: 0; z-index: 3; padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 0; pointer-events: none; }
 .w2-prog { display: flex; gap: 4px; }
 .w2-prog span { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.28); overflow: hidden; }
@@ -3751,21 +3752,21 @@ input[type="number"]::-webkit-inner-spin-button {
 .w2-track { display: flex; height: 100%; transition: transform .38s cubic-bezier(.3,.7,.2,1); will-change: transform; }
 .w2-slide { flex: 0 0 100%; width: 100%; height: 100%; position: relative; overflow: hidden; }
 .w2-in { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top, 0px) + 66px) 22px 0; }
-.w2-main { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: clamp(6px, 3vh, 30px) 0 8px; scrollbar-width: none; display: flex; flex-direction: column; justify-content: flex-start; }
+.w2-main { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: clamp(6px, 3cqh, 30px) 0 8px; scrollbar-width: none; display: flex; flex-direction: column; justify-content: flex-start; }
 .w2-main.c { justify-content: center; padding-top: 0; }
-.w2-main.c .w2-h { font-size: clamp(34px, 6.4vh, 50px); }
+.w2-main.c .w2-h { font-size: clamp(34px, 6.4cqh, 50px); }
 .w2-main::-webkit-scrollbar { display: none; }
 .w2-k { font-size: 12px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; opacity: .78; margin-bottom: 8px; }
-.w2-h { margin: 0; font-size: clamp(26px, 4.6vh, 38px); font-weight: 800; line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
-.w2-l { margin: 10px 0 0; font-size: clamp(14px, 2.1vh, 16px); font-weight: 600; line-height: 1.4; color: rgba(255,255,255,.92); }
+.w2-h { margin: 0; font-size: clamp(26px, 4.6cqh, 38px); font-weight: 800; line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
+.w2-l { margin: 10px 0 0; font-size: clamp(14px, 2.1cqh, 16px); font-weight: 600; line-height: 1.4; color: rgba(255,255,255,.92); }
 .w2-l b { font-weight: 800; color: #fff; }
-.w2-body { margin-top: clamp(14px, 2.6vh, 24px); }
-.w2-foot { position: relative; flex-shrink: 0; display: flex; align-items: flex-end; min-height: min(25vh, 168px); padding: 8px 0 calc(env(safe-area-inset-bottom, 0px) + 20px); }
-.w2-say { position: relative; z-index: 1; width: calc(100% - min(38vw, 150px)); }
-.w2-sl { font-size: clamp(14px, 2.1vh, 16px); font-weight: 800; line-height: 1.3; }
+.w2-body { margin-top: clamp(14px, 2.6cqh, 24px); }
+.w2-foot { position: relative; flex-shrink: 0; display: flex; align-items: flex-end; min-height: min(25cqh, 168px); padding: 8px 0 calc(env(safe-area-inset-bottom, 0px) + 20px); }
+.w2-say { position: relative; z-index: 1; width: calc(100% - min(38cqw, 150px)); }
+.w2-sl { font-size: clamp(14px, 2.1cqh, 16px); font-weight: 800; line-height: 1.3; }
 .w2-sf { font-size: 12.5px; font-weight: 700; line-height: 1.35; margin-top: 6px; color: rgba(255,255,255,.78); }
 .w2-sf b { color: #fff; }
-.w2-face { position: absolute; right: -18px; bottom: -6%; height: min(26vh, 176px); aspect-ratio: 1/1; width: auto; pointer-events: none; -webkit-user-drag: none; user-select: none; }
+.w2-face { position: absolute; right: -18px; bottom: -6%; height: min(26cqh, 176px); aspect-ratio: 1/1; width: auto; pointer-events: none; -webkit-user-drag: none; user-select: none; }
 .w2-r { opacity: 0; transform: translateY(10px); }
 .w2-slide.on .w2-r { opacity: 1; transform: none; transition: opacity .45s ease calc(.12s + var(--i, 0) * .07s), transform .45s ease calc(.12s + var(--i, 0) * .07s); }
 
@@ -3780,14 +3781,14 @@ input[type="number"]::-webkit-inner-spin-button {
 .w2 .pos { color: #d9ffd2; }
 .w2 .neg { color: #ffdcd2; }
 
-.w2-ring { position: relative; width: min(176px, 26vh); aspect-ratio: 1/1; margin: 0 auto 0 0; }
+.w2-ring { position: relative; width: min(176px, 26cqh); aspect-ratio: 1/1; margin: 0 auto 0 0; }
 .w2-ring svg { width: 100%; height: 100%; display: block; }
 .w2-ring-v { transition: stroke-dashoffset 1s cubic-bezier(.3,.7,.2,1) .3s; }
-.w2-ring-n { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(40px, 6.6vh, 56px); font-weight: 800; letter-spacing: -.02em; }
-.w2-ring-n.s3 { font-size: clamp(32px, 5.2vh, 44px); }
+.w2-ring-n { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(40px, 6.6cqh, 56px); font-weight: 800; letter-spacing: -.02em; }
+.w2-ring-n.s3 { font-size: clamp(32px, 5.2cqh, 44px); }
 .w2-ring-n small { font-size: .45em; margin: .35em 0 0 2px; opacity: .85; }
 
-.w2-bars { display: flex; align-items: stretch; gap: 6px; height: clamp(110px, 20vh, 160px); }
+.w2-bars { display: flex; align-items: stretch; gap: 6px; height: clamp(110px, 20cqh, 160px); }
 .w2-bars.m12 { gap: 4px; }
 .w2-bc { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .w2-bc b { font-size: 10px; font-weight: 800; min-height: 11px; line-height: 1; white-space: nowrap; }
@@ -3816,7 +3817,7 @@ input[type="number"]::-webkit-inner-spin-button {
 
 .w2-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .w2-tile { background: rgba(255,255,255,.14); border-radius: 14px; padding: 12px 14px; min-width: 0; }
-.w2-tile b { display: block; font-size: clamp(19px, 3.1vh, 24px); font-weight: 800; letter-spacing: -.01em; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w2-tile b { display: block; font-size: clamp(19px, 3.1cqh, 24px); font-weight: 800; letter-spacing: -.01em; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .w2-tile span { display: block; margin-top: 3px; font-size: 12px; font-weight: 600; opacity: .82; line-height: 1.25; }
 
 .w2-duel { display: flex; flex-direction: column; gap: 16px; }
@@ -3830,7 +3831,7 @@ input[type="number"]::-webkit-inner-spin-button {
 
 .w2-hero { display: flex; align-items: center; gap: 14px; }
 .w2-hero .w2-th { width: 64px; height: 64px; }
-.w2-hero b { font-size: clamp(34px, 5.8vh, 46px); font-weight: 800; letter-spacing: -.02em; }
+.w2-hero b { font-size: clamp(34px, 5.8cqh, 46px); font-weight: 800; letter-spacing: -.02em; }
 
 .w2-mgrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
 .w2-mo { border-radius: 10px; padding: 7px 0 6px; text-align: center; background: rgba(255,255,255,.14); }
@@ -3847,13 +3848,118 @@ input[type="number"]::-webkit-inner-spin-button {
 .w2-pi b { display: block; font-size: 15px; font-weight: 800; line-height: 1.25; }
 .w2-pi p { margin: 2px 0 0; font-size: 12.5px; font-weight: 600; line-height: 1.38; opacity: .86; }
 
-@media (max-height: 640px) {
-    .w2-face { height: 26vh; }
-    .w2-foot { min-height: 23vh; }
+@container w2f (max-height: 640px) {
+    .w2-face { height: 26cqh; }
+    .w2-foot { min-height: 23cqh; }
 }
 @media (prefers-reduced-motion: reduce) {
     .w2, .w2-track, .w2-prog i, .w2-bw i, .w2-rt i, .w2-ring-v, .w2-slide.on .w2-r { transition-duration: .01s !important; animation-duration: .01s !important; transition-delay: 0s !important; }
 }
+/* ---- Tiefe fuer alle Standard-Screens: leichtes Licht oben links, Boden unten ---- */
+.w2-slide:not(.raw)::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background: radial-gradient(90% 46% at 12% 0%, rgba(255,255,255,.10), rgba(255,255,255,0) 70%), linear-gradient(to top, rgba(0,0,0,.16), rgba(0,0,0,0) 38%); }
+.w2-in { position: relative; z-index: 1; }
+
+/* ---- Screen 1: Intro (Tiefsee, Blinkys Licht beleuchtet das Jahr) ---- */
+.w2-slide.raw { color: #fff; }
+.w2-cv { position: absolute; inset: 0; overflow: hidden; }
+.w2-cv-snow i { position: absolute; bottom: -10px; border-radius: 50%; background: #d9fff0; animation: w2Snow linear infinite; }
+@keyframes w2Snow { from { transform: translateY(0); } to { transform: translateY(-110cqh); } }
+.w2-cv-light { position: absolute; left: 85%; top: 14%; width: 190%; aspect-ratio: 1/1; transform: translate(-50%, -50%); pointer-events: none;
+    background: radial-gradient(closest-side, rgba(150,255,214,.42), rgba(150,255,214,.15) 42%, rgba(150,255,214,0) 100%); mix-blend-mode: screen; opacity: 0; }
+.w2-cv-k { position: absolute; left: 22px; right: 22px; top: calc(env(safe-area-inset-top, 0px) + 84px); display: flex; align-items: center; gap: 12px; font-size: 12.5px; font-weight: 800; letter-spacing: .26em; text-transform: uppercase; opacity: 0; }
+.w2-cv-k em { flex: 0 0 34px; height: 1px; background: rgba(255,255,255,.5); }
+.w2-cv-year { position: absolute; left: 18px; top: calc(env(safe-area-inset-top, 0px) + 112px); display: flex; font-size: clamp(100px, 34cqw, 164px); font-weight: 800; line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.w2-dg { display: block; padding: .04em .07em .02em 0; margin-right: -.01em; background: linear-gradient(112deg, #ffffff 10%, #c9ffea 62%, #78d9bb 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    opacity: 0; filter: blur(14px); transform: translateY(16px); }
+.w2-cv-tx { position: absolute; left: 22px; right: 22px; top: calc(env(safe-area-inset-top, 0px) + 112px + clamp(100px, 34cqw, 164px) + 14px); opacity: 0; transform: translateY(12px); }
+.w2-cv-tx h2 { margin: 0; font-size: clamp(26px, 4.4cqh, 34px); font-weight: 800; letter-spacing: -.015em; line-height: 1.1; }
+.w2-cv-tx p { margin: 8px 0 0; max-width: 250px; font-size: 15px; font-weight: 600; line-height: 1.4; opacity: .78; }
+.w2-cv-m { position: absolute; right: -3cqw; bottom: -4cqh; width: min(92cqw, 52cqh, 440px); aspect-ratio: 1/1; opacity: 0; transform: translateY(26px); }
+.w2-cv-m img { position: relative; display: block; width: 100%; height: 100%; -webkit-user-drag: none; }
+.w2-cv-vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 38%, rgba(0,0,0,0) 55%, rgba(0,12,18,.42) 100%); }
+.w2-cv-hint { position: absolute; left: 22px; bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: 0; }
+.w2-slide.go .w2-cv-light { animation: w2Lamp 1.7s ease-out .15s forwards; }
+.w2-slide.go .w2-cv-k { opacity: .9; transition: opacity .8s ease .3s; }
+.w2-slide.go .w2-dg { opacity: 1; filter: blur(0); transform: none; transition: opacity 1.1s ease calc(.55s + var(--n) * .13s), filter 1.2s ease calc(.55s + var(--n) * .13s), transform 1.2s cubic-bezier(.2,.8,.2,1) calc(.55s + var(--n) * .13s); }
+.w2-slide.go .w2-cv-tx { opacity: 1; transform: none; transition: opacity .9s ease 1.5s, transform .9s ease 1.5s; }
+.w2-slide.go .w2-cv-m { opacity: 1; transform: none; transition: opacity 1.4s ease .2s, transform 1.6s cubic-bezier(.2,.8,.2,1) .2s; }
+.w2-slide.go .w2-cv-m img { animation: w2Drift 7s ease-in-out 1.8s infinite; }
+.w2-slide.go .w2-cv-hint { opacity: .6; transition: opacity 1s ease 2.4s; }
+@keyframes w2Lamp { 0% { opacity: 0; } 14% { opacity: .55; } 24% { opacity: .12; } 40% { opacity: .85; } 52% { opacity: .5; } 100% { opacity: 1; } }
+@keyframes w2Drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+/* ---- Screen 2: Speisekammer ---- */
+.w2-k.ln { display: flex; align-items: center; gap: 12px; font-size: 12.5px; letter-spacing: .26em; opacity: .9; }
+.w2-k.ln em { flex: 0 0 34px; height: 1px; background: rgba(255,255,255,.5); }
+.w2-foot.nf { min-height: 0; padding-top: 0; }
+.w2-foot.nf .w2-say { width: 100%; }
+.w2-lead2 { display: block; font-size: clamp(18px, 2.8cqh, 22px); font-weight: 700; letter-spacing: 0; opacity: .92; }
+.w2-ct-wrap { margin-top: -4px; }
+.w2-ct { display: inline-block; padding: .03em .07em .03em 0; font-size: clamp(76px, 14.5cqh, 128px); font-weight: 800; line-height: .98; letter-spacing: -.045em; font-variant-numeric: tabular-nums; transform-origin: left center; background: linear-gradient(112deg, #ffffff 10%, #c9ffea 62%, #78d9bb 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.w2-ct.pop { animation: w2CtPop .5s cubic-bezier(.2,1.5,.4,1); }
+@keyframes w2CtPop { 0% { transform: scale(1); } 40% { transform: scale(1.05); } 100% { transform: scale(1); } }
+.w2-ct-u { margin-top: 8px; font-size: clamp(15px, 2.3cqh, 18px); font-weight: 700; line-height: 1.3; max-width: 290px; }
+.w2-ct-c { display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 99px; background: rgba(255,255,255,.14); font-size: 12px; font-weight: 800; letter-spacing: .02em; }
+.w2-panel { margin-top: clamp(16px, 3cqh, 26px); padding: 16px 16px 14px; border-radius: 20px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); box-shadow: 0 10px 30px rgba(0,0,0,.12); opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.w2-panel.show { opacity: 1; transform: none; }
+.w2-pl { font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; opacity: .7; }
+.w2-pv { margin-top: 4px; font-size: clamp(32px, 5.8cqh, 44px); font-weight: 800; letter-spacing: -.025em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.w2-pn { margin-top: 8px; font-size: 14px; font-weight: 600; line-height: 1.45; opacity: .9; }
+.w2-panel .w2-bars { height: clamp(58px, 10cqh, 92px); margin-top: 14px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.22); gap: 5px; box-sizing: content-box; }
+.w2-panel .w2-bw { justify-content: center; }
+.w2-panel .w2-bw i { width: 100%; max-width: 15px; margin: 0 auto; align-self: flex-end; border-radius: 4px 4px 1px 1px; background: rgba(255,255,255,.34); }
+.w2-panel .w2-bc.hi .w2-bw i { background: #fff; }
+.w2-panel .w2-bc b { display: block; font-size: 10px; font-weight: 800; min-height: 12px; }
+.w2-bars.sm .w2-bc { position: relative; }
+.w2-bars.sm .w2-bc small { position: absolute; top: calc(100% + 8px); font-size: 10px; opacity: .72; }
+.w2-pf { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; }
+.w2-pf span { display: block; font-size: 11px; font-weight: 700; opacity: .65; }
+.w2-pf b { display: block; margin-top: 1px; font-size: 14.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.w2-pf > div:last-child { text-align: right; }
+@container w2f (max-height: 720px) {
+    .w2-ct { font-size: 64px; }
+    .w2-ct-c, .w2-pf { display: none; }
+    .w2-ct-u { font-size: 14.5px; }
+    .w2-panel { padding: 12px 14px 12px; margin-top: 12px; }
+    .w2-panel .w2-bars { height: 46px; margin-bottom: 14px; }
+    .w2-pv { font-size: 30px; }
+    .w2-cv-year { top: calc(env(safe-area-inset-top, 0px) + 100px); }
+    .w2-cv-tx { top: calc(env(safe-area-inset-top, 0px) + 100px + clamp(100px, 34cqw, 164px) + 8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .w2-cv-snow { display: none; }
+    .w2-cv-k, .w2-cv-tx, .w2-cv-m, .w2-cv-hint, .w2-cv-light, .w2-dg { opacity: 1; transform: none; filter: none; animation: none !important; transition: none !important; }
+}
+/* ---- Screen 3: Lieblingsprodukt ---- */
+.w2-fv { opacity: 0; filter: blur(8px); transform: translateY(12px); transition: opacity .8s ease, filter .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+.w2-fv.show { opacity: 1; filter: none; transform: none; }
+.w2-fav-hero { display: flex; align-items: center; gap: 16px; margin-top: 4px; }
+.w2-ftile { flex: 0 0 auto; width: clamp(80px, 15cqh, 124px); aspect-ratio: 1/1; border-radius: 28px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,.18); }
+.w2-ftile img { width: 82%; height: 82%; object-fit: contain; display: block; }
+.w2-ftile.ini { font-size: 40px; font-weight: 800; }
+.w2-fname { min-width: 0; font-size: clamp(30px, 5.6cqh, 42px); font-weight: 800; line-height: 1.04; letter-spacing: -.03em; overflow-wrap: anywhere;
+    padding-right: .06em; background: linear-gradient(112deg, #ffffff 10%, #c9ffea 62%, #78d9bb 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.w2-fav-num { margin-top: clamp(18px, 4cqh, 36px); }
+.w2-ct.m { font-size: clamp(66px, 12cqh, 104px); }
+.w2-fav-num .w2-ct-u span { font-weight: 600; opacity: .8; font-size: .92em; }
+.w2-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.w2-chips .w2-chip.lg { font-size: 13px; padding: 6px 12px; }
+.w2-fav-rest { margin-top: clamp(20px, 4.5cqh, 40px); padding: 14px 16px 6px; border-radius: 20px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); }
+.w2-fr { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.w2-fr + .w2-fr { border-top: 1px solid rgba(255,255,255,.12); }
+.w2-fr-n { width: 14px; text-align: center; font-size: 13px; font-weight: 800; opacity: .7; }
+.w2-fr-t { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 11px; background: rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 16px; font-weight: 800; }
+.w2-fr-t img { width: 82%; height: 82%; object-fit: contain; }
+.w2-fr-m { flex: 1; min-width: 0; }
+.w2-fr-h { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; font-weight: 700; margin-bottom: 5px; }
+.w2-fr-h span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w2-fr-h b { font-weight: 800; font-variant-numeric: tabular-nums; }
+@container w2f (max-height: 720px) {
+    .w2-fav-rest, .w2-chips { display: none; }
+    .w2-ct.m { font-size: 58px; }
+}
+@media (prefers-reduced-motion: reduce) { .w2-fv { opacity: 1; filter: none; transform: none; transition: none; } }
 /* ===================== Ende Wrapped (Neu) ===================== */
 
 
@@ -16262,6 +16368,27 @@ function _w2Data(year) {
     d.frac = year === cur ? Math.min(1, Math.max(0.03, (now - new Date(year, 0, 1)) / (365 * 864e5))) : 1;
     let pc = getYearActionCounts(year - 1), pt = pc.eaten + pc.trashed;
     d.prev = pt >= 8 ? { total: pt, eaten: pc.eaten, trashed: pc.trashed, saved: 100 - pc.trashed / pt * 100, wasted: getWasteMoneyForYear(year - 1) } : null;
+    // Hinzugefuegte Produkte: es gibt keinen eigenen Zaehler, daher geschaetzt = in dem Jahr verbrauchte Produkte
+    // (gegessen + weggeworfen) plus alles, was aktuell noch in der Speisekammer liegt und in dem Jahr eingelagert wurde.
+    let inPantry = 0;
+    try { inPantry = pantry.filter(p => p && p.storedAt && new Date(p.storedAt).getFullYear() === year).length; } catch (e) {}
+    d.added = d.total + inPantry;
+    // Lieblingsprodukte: "gekauft" wird nicht gezaehlt, daher Verbrauch = gegessen + weggeworfen, pro Produkt zusammengefuehrt
+    d.fav = [];
+    try {
+        let m = {};
+        [["eaten", getTopProductsForYear(year, "eaten", 60)], ["trashed", getTopProductsForYear(year, "trashed", 60)]].forEach(pair => {
+            pair[1].forEach(x => {
+                let k = String(x.displayName).toLowerCase();
+                if (!m[k]) m[k] = { name: x.displayName, eaten: 0, trashed: 0, spent: 0 };
+                m[k][pair[0]] += x.count; m[k].spent += x.spent || 0;
+            });
+        });
+        d.fav = Object.values(m).map(x => { x.count = x.eaten + x.trashed; return x; }).sort((a, b) => b.count - a.count).slice(0, 3);
+    } catch (e) {}
+    // Ausgaben pro Monat (nur Produkte mit eingetragenem Preis, wird beim Hinzufuegen erfasst)
+    d.spentM = new Array(12).fill(0);
+    try { for (let m = 0; m < 12; m++) d.spentM[m] = (historyStats.spentByMonth && historyStats.spentByMonth[year + "-" + m]) || 0; } catch (e) {}
     // Monate mit Aktivitaet (Wegwurf-Euro oder gezaehlte Aktionen im Verlauf)
     let rh = d.rhythm || { mEat: [], mTrash: [] };
     d.activeMonths = [];
@@ -16320,9 +16447,10 @@ function _w2Ring(pct) {
         <div class="w2-ring-n${Math.round(pct) >= 100 ? " s3" : ""}">${Math.round(pct)}<small>%</small></div></div>`;
 }
 // bars: [{ v, label, top, hi }] - Hoehe relativ zum Maximum
-function _w2Bars(bars, cls) {
+function _w2Bars(bars, cls, attr) {
+    attr = attr || "data-h";
     let max = Math.max.apply(null, bars.map(b => b.v).concat([0.0001]));
-    return `<div class="w2-bars ${cls || ""}">${bars.map((b, i) => `<div class="w2-bc${b.hi ? " hi" : ""}${b.lo ? " lo" : ""}"><b>${b.top || ""}</b><div class="w2-bw"><i data-h="${b.v > 0 ? Math.max(5, Math.round(b.v / max * 100)) : 2}" style="transition-delay:${(0.25 + i * 0.04).toFixed(2)}s;"></i></div><small>${b.label}</small></div>`).join("")}</div>`;
+    return `<div class="w2-bars ${cls || ""}">${bars.map((b, i) => `<div class="w2-bc${b.hi ? " hi" : ""}${b.lo ? " lo" : ""}"><b>${b.top || ""}</b><div class="w2-bw"><i ${attr}="${b.v > 0 ? Math.max(5, Math.round(b.v / max * 100)) : 2}" style="transition-delay:${(0.25 + i * 0.04).toFixed(2)}s;"></i></div><small>${b.label}</small></div>`).join("")}</div>`;
 }
 // rows: [{ name, val, share (0..1), img }]
 function _w2Rank(rows) {
@@ -16345,17 +16473,144 @@ function _w2Duel(rows) {
 }
 function _w2Slide(o) {
     let tone = o.tone || _w2Tone("calm");
-    return { key: o.key, tone: tone, enter: o.enter, html: () => `
+    if (o.raw) return { key: o.key, tone: tone, enter: o.enter, bg: o.bg, raw: true, html: o.raw };
+    return { key: o.key, tone: tone, enter: o.enter, bg: o.bg, html: () => `
         <div class="w2-main${o.center ? " c" : ""}">
-            <div class="w2-k w2-r" style="--i:0">${o.kicker || ""}</div>
+            <div class="w2-k w2-r${o.kcls ? " " + o.kcls : ""}" style="--i:0">${o.kicker || ""}</div>
             <h2 class="w2-h w2-r" style="--i:1">${o.head || ""}</h2>
             ${o.lead ? `<p class="w2-l w2-r" style="--i:2">${o.lead}</p>` : ""}
             ${o.body ? `<div class="w2-body w2-r" style="--i:3">${o.body}</div>` : ""}
         </div>
-        <div class="w2-foot">
+        <div class="w2-foot${o.noFace ? " nf" : ""}">
             <div class="w2-say w2-r" style="--i:5">${o.say ? `<div class="w2-sl">${o.say}</div>` : ""}${o.foot ? `<div class="w2-sf">${o.foot}</div>` : ""}${o.btns || ""}</div>
-            <img class="w2-face" src="${_w2Face(tone)}" alt=""${tone.rot ? ` style="filter:hue-rotate(${tone.rot.toFixed(1)}deg);"` : ""}>
+            ${o.noFace ? "" : `<img class="w2-face" src="${_w2Face(tone)}" alt=""${tone.rot ? ` style="filter:hue-rotate(${tone.rot.toFixed(1)}deg);"` : ""}>`}
         </div>` };
+}
+
+// ---------- Schritt-fuer-Schritt-Aufbau: bis welcher Screen ist das neue Wrapped fertig? ----------
+const W2_BUILD_STEP = 3;
+
+function _w2Stop() { let st = window._w2; if (st) { st.tok = (st.tok || 0) + 1; } }
+// Zaehler, der hochlaeuft. Bricht ab, sobald der Screen verlassen oder neu gestartet wird.
+function _w2Count(el, to, ms, delay, fmt, done) {
+    let st = window._w2; if (!st || !el) return;
+    let tok = st.tok, reduce = false;
+    try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    if (reduce || to <= 0) { el.textContent = fmt(to); if (done) done(); return; }
+    el.textContent = fmt(0);
+    let t0 = null;
+    function step(ts) {
+        if (!window._w2 || window._w2.tok !== tok) return;
+        if (t0 === null) t0 = ts + delay;
+        let p = Math.max(0, Math.min(1, (ts - t0) / ms)), e = 1 - Math.pow(1 - p, 4);   // langsam auslaufend
+        el.textContent = fmt(to * e);
+        if (p < 1) requestAnimationFrame(step); else { el.textContent = fmt(to); if (done) done(); }
+    }
+    requestAnimationFrame(step);
+}
+function _w2Replay(sec, cls) { sec.classList.remove(cls); void sec.offsetWidth; sec.classList.add(cls); }
+
+function _w2EurD(v) { return v.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; }
+
+// Screen 1: Blinky der Tiefsee-Anglerfisch. Sein Licht (die Lampe am Kopf) beleuchtet die Szene und das Jahr.
+function _w2CoverSlide(d) {
+    let digits = String(d.year).split("").map((c, i) => `<span class="w2-dg" style="--n:${i};">${c}</span>`).join("");
+    let tone = _w2Tone("good"), snow = "";
+    for (let k = 0; k < 16; k++) {
+        let x = (k * 61 + 13) % 100, sz = 2 + (k % 3), dur = 14 + (k * 7) % 11, dl = -((k * 5) % 14);
+        snow += `<i style="left:${x}%; width:${sz}px; height:${sz}px; animation-duration:${dur}s; animation-delay:${dl}s; opacity:${(0.16 + (k % 4) * 0.07).toFixed(2)};"></i>`;
+    }
+    return _w2Slide({ key: "cover", tone: tone,
+        bg: "linear-gradient(172deg, #0f5d52 0%, #0c474a 52%, #082e3a 100%)",
+        enter: (sec) => { _w2Replay(sec, "go"); },
+        raw: () => `<div class="w2-cv">
+            <div class="w2-cv-snow">${snow}</div>
+            <div class="w2-cv-k"><span>NoWa Wrapped</span><em></em></div>
+            <div class="w2-cv-year" aria-label="${d.year}">${digits}</div>
+            <div class="w2-cv-tx"><h2>Dein Küchenjahr.</h2><p>Was in deiner Küche wirklich passiert ist.</p></div>
+            <div class="w2-cv-m"><div class="w2-cv-light"></div><img src="${_w2Face(tone)}" alt=""></div>
+            <div class="w2-cv-vig"></div>
+            <div class="w2-cv-hint">Tippen zum Starten</div>
+        </div>` });
+}
+
+// Screen 2: hinzugefuegte Produkte (Zaehler) + Ausgaben
+function _w2AddedSlide(d) {
+    let year = d.year, n = d.added, spent = d.spent, tone = _w2Tone("good");
+    let mx = Math.max.apply(null, d.spentM.concat([0.0001])), topM = d.spentM.indexOf(Math.max.apply(null, d.spentM));
+    let actM = d.spentM.filter(v => v > 0).length, avgM = actM ? spent / actM : 0;
+    let weeks = Math.max(1, 52.14 * d.frac), perWeek = n / weeks;
+    let bars = d.spentM.map((v, m) => ({ v: v, label: WR_MONTHS_SHORT[m], hi: spent > 0 && m === topM, top: spent > 0 && m === topM ? String(Math.round(v)) : "" }));
+    let fmtN = v => Math.round(v).toLocaleString("de-DE");
+    let panel = spent > 0 ? `<div class="w2-panel" id="w2Sp">
+            <div class="w2-pl">Dafür hast du mindestens</div>
+            <div class="w2-pv" id="w2Eur">${_w2EurD(0)}</div>
+            ${_w2Bars(bars, "m12 sm", "data-h2")}
+            <div class="w2-pf"><div><span>Stärkster Monat</span><b>${WR_MONTHS[topM]}</b></div><div><span>Ø pro Monat</span><b>${_w2EurD(avgM)}</b></div></div>
+        </div>` : `<div class="w2-panel" id="w2Sp"><div class="w2-pl">Preise</div><div class="w2-pn">Trage beim Hinzufügen den Preis ein. Dann zeigt dir das Wrapped nächstes Jahr, was du ausgibst.</div></div>`;
+    return _w2Slide({ key: "added", tone: tone, noFace: true, kcls: "ln", bg: "linear-gradient(172deg, #0f5d52 0%, #0c474a 52%, #082e3a 100%)",
+        kicker: "<span>Speisekammer</span><em></em>",
+        head: `<span class="w2-lead2">${year} hast du</span>`,
+        body: `<div class="w2-ct-wrap"><div class="w2-ct" id="w2Ct">0</div>
+            <div class="w2-ct-u">Lebensmittel zur Speisekammer hinzugefügt.</div>
+            ${perWeek >= 1 ? `<div class="w2-ct-c">Im Schnitt ${_wrDe(perWeek, perWeek < 10 ? 1 : 0)} pro Woche</div>` : ""}</div>${panel}`,
+        foot: spent > 0 ? "Gezählt sind nur Produkte mit eingetragenem Preis, daher „mindestens“." : "",
+        enter: (sec) => {
+            _w2Stop();
+            let ct = sec.querySelector("#w2Ct"), sp = sec.querySelector("#w2Sp"), eur = sec.querySelector("#w2Eur");
+            sp.classList.remove("show"); ct.classList.remove("pop");
+            sec.querySelectorAll("[data-h2]").forEach(el => { el.style.height = "0"; });
+            let revealSpend = () => {
+                sp.classList.add("show");
+                if (spent > 0) {
+                    _w2Count(eur, spent, 1600, 300, _w2EurD);
+                    setTimeout(() => sec.querySelectorAll("[data-h2]").forEach(el => { el.style.height = el.dataset.h2 + "%"; }), 150);
+                }
+            };
+            _w2Count(ct, n, n > 150 ? 2400 : 1600, 600, fmtN, () => { ct.classList.add("pop"); setTimeout(revealSpend, 200); });
+        } });
+}
+
+// Verzoegert ausfuehren, aber nur solange der Screen nicht verlassen/neu gestartet wurde
+function _w2Later(fn, ms) {
+    let st = window._w2; if (!st) return; let tok = st.tok;
+    setTimeout(() => { if (window._w2 && window._w2.tok === tok) fn(); }, ms);
+}
+function _w2Tile(name, cls) {
+    let src = ""; try { src = _wrProductImg(name); } catch (e) {}
+    let ini = _wrEsc(String(name || "?").trim().charAt(0).toUpperCase()).replace(/'/g, "");
+    if (!src || src === WR_MASCOT_SRC) return `<span class="${cls} ini">${ini}</span>`;
+    return `<span class="${cls}"><img src="${src}" alt="" onerror="this.parentNode.className='${cls} ini';this.parentNode.textContent='${ini}'"></span>`;
+}
+
+// Screen 3: Lieblingsprodukt
+function _w2FavSlide(d) {
+    let f = d.fav[0], days = Math.max(1, 365 * d.frac), every = Math.max(1, Math.round(days / f.count));
+    let rest = d.fav.slice(1).filter(x => x.count >= 2);
+    let chips = [every <= 1 ? "Praktisch täglich" : "Alle " + every + " Tage"];
+    if (f.spent > 0) chips.push(_w2EurD(f.spent) + " ausgegeben");
+    let detail = f.eaten + "× gegessen" + (f.trashed > 0 ? " · " + f.trashed + "× weggeworfen" : "");
+    let rows = rest.length ? `<div class="w2-fav-rest w2-fv"><div class="w2-pl">Dahinter</div>${rest.map((x, i) => `<div class="w2-fr">
+            <span class="w2-fr-n">${i + 2}</span>${_w2Tile(x.name, "w2-fr-t")}
+            <div class="w2-fr-m"><div class="w2-fr-h"><span>${_wrEsc(x.name)}</span><b>${x.count}×</b></div><div class="w2-rt"><i data-w2w="${Math.max(6, Math.round(x.count / f.count * 100))}"></i></div></div></div>`).join("")}</div>` : "";
+    return _w2Slide({ key: "fav", tone: _w2Tone("good"), noFace: true, kcls: "ln", bg: "linear-gradient(172deg, #0f5d52 0%, #0c474a 52%, #082e3a 100%)",
+        kicker: "<span>Lieblingsprodukt</span><em></em>",
+        head: `<span class="w2-lead2">Am häufigsten hast du verbraucht</span>`,
+        body: `<div class="w2-fav-hero w2-fv">${_w2Tile(f.name, "w2-ftile")}<div class="w2-fname">${_wrEsc(f.name)}</div></div>
+            <div class="w2-fav-num w2-fv"><div class="w2-ct m" id="w2Fn">0</div><div class="w2-ct-u"><b>Mal</b> bei dir verbraucht.<br><span>${detail}</span></div></div>
+            <div class="w2-chips w2-fv">${chips.map(c => `<span class="w2-chip lg">${c}</span>`).join("")}</div>${rows}`,
+        foot: d.fav.length < 2 ? "" : "Verbrauch = gegessen und weggeworfen, da die App Einkäufe nicht einzeln zählt.",
+        enter: (sec) => {
+            _w2Stop();
+            let fv = sec.querySelectorAll(".w2-fv"), hero = fv[0], num = fv[1], ch = fv[2], rs = sec.querySelector(".w2-fav-rest");
+            fv.forEach(el => el.classList.remove("show"));
+            sec.querySelectorAll("[data-w2w]").forEach(el => { el.style.width = "0"; });
+            _w2Later(() => hero.classList.add("show"), 450);
+            _w2Later(() => { num.classList.add("show"); _w2Count(sec.querySelector("#w2Fn"), f.count, f.count > 30 ? 1900 : 1300, 250, v => String(Math.round(v)), () => {
+                _w2Later(() => ch.classList.add("show"), 100);
+                _w2Later(() => { if (rs) { rs.classList.add("show"); rs.querySelectorAll("[data-w2w]").forEach(el => { el.style.width = el.dataset.w2w + "%"; }); } }, 450);
+            }); }, 1250);
+        } });
 }
 
 // ---------- Folien ----------
@@ -16363,19 +16618,21 @@ function _w2Slides(d) {
     let S = [], year = d.year, persona = _wrPersona(d), saved = d.saved;
     let qTone = _w2QuotaTone(saved);
 
-    if (d.total === 0) {
+    if (d.total === 0 && d.added === 0) {
         S.push(_w2Slide({ key: "empty", center: true, tone: _w2Tone("calm"), kicker: "Wrapped " + year, head: "Noch zu wenig Daten",
             lead: "Sobald du Produkte isst oder entfernst, entstehen hier deine Zahlen, Trends und ein Plan fürs nächste Jahr.",
             btns: `<button class="w2-btn" onclick="closeWrapped()">Okay</button>` }));
         return S;
     }
 
-    // 1) Titel
-    S.push(_w2Slide({ key: "cover", center: true, tone: qTone, kicker: "NoWa · Wrapped " + year,
-        head: "Dein Küchenjahr " + year,
-        lead: `<b>${d.total}</b> Produkte erfasst, davon <b>${Math.round(saved)}&nbsp;%</b> gerettet.`,
-        body: `<div class="w2-chip lg">${_wrEsc(persona.name)}</div>`,
-        say: _wrEsc(persona.line), foot: "Tippe rechts, um weiterzublättern." }));
+    // 1) Intro: nur Stimmung, keine Zahlen
+    S.push(_w2CoverSlide(d));
+    // 2) Hinzugefuegte Produkte + Ausgaben
+    if (d.added > 0) S.push(_w2AddedSlide(d));
+    if (W2_BUILD_STEP <= 2) return S;
+    // 3) Lieblingsprodukt
+    if (d.fav && d.fav.length && d.fav[0].count >= 3) S.push(_w2FavSlide(d));
+    if (W2_BUILD_STEP <= 3) return S;
 
     // 2) Rettungsquote (mit Vorjahr)
     {
@@ -16648,7 +16905,7 @@ function openWrapped2(year) {
             <div class="w2-head"><span>Wrapped ${year}</span><button type="button" class="w2-x" onclick="closeWrapped()" aria-label="Schließen"><img src="data:image/png;base64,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" alt=""></button></div></div>
         <div class="w2-track" id="w2Track">${slides.map((sl, i) => {
             let hs = sl.tone.hsv;
-            return `<section class="w2-slide" data-i="${i}" style="--w2c:${_w2Css(hs[0], hs[1], hs[2])}; background:linear-gradient(to bottom right,${_w2Css(hs[0], hs[1], hs[2])},${_w2Css(hs[0], hs[1], hs[2] * 0.82)});"><div class="w2-in">${sl.html()}</div></section>`;
+            return `<section class="w2-slide${sl.raw ? " raw" : ""}" data-key="${sl.key}" data-i="${i}" style="--w2c:${_w2Css(hs[0], hs[1], hs[2])}; background:${sl.bg || `linear-gradient(to bottom right,${_w2Css(hs[0], hs[1], hs[2])},${_w2Css(hs[0], hs[1], hs[2] * 0.82)})`};">${sl.raw ? sl.html() : `<div class="w2-in">${sl.html()}</div>`}</section>`;
         }).join("")}</div></div>`;
     document.body.appendChild(ov);
     let fr = ov.querySelector("#w2Frame");
@@ -16694,6 +16951,7 @@ function w2Go(i) {
     if (sl.enter) { try { sl.enter(sec, st, i); } catch (e) {} }
 }
 function closeWrapped2() {
+    _w2Stop();
     let st = window._w2;
     if (st) { st.alive = false; if (st.onKey) document.removeEventListener("keydown", st.onKey); }
     window._w2 = null;
