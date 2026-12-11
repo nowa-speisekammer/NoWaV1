@@ -3732,8 +3732,8 @@ input[type="number"]::-webkit-inner-spin-button {
 .wr-t5.simple .wr-t5-row.first.on { background: rgba(255,217,131,.22); border-color: #ffd983; box-shadow: 0 0 22px rgba(255,217,131,.45); }
 @keyframes wrRowPop { 0% { opacity: 0; transform: translateX(-18px) scale(.94); } 100% { opacity: 1; transform: none; } }
 /* Zeugnis-Folie (Share-Karte am Ende): Vorschau des gerenderten PNG, Breite richtet sich nach der Bildschirmhoehe */
-.wr-zwrap { position: relative; margin: 12px auto 0; width: max(170px, min(78vw, 300px, calc((100vh - 370px) * .6667))); }
-.wr-zph { aspect-ratio: 2 / 3; border-radius: 16px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px; box-sizing: border-box; font-size: 13px; font-weight: 800; opacity: .85; }
+.wr-zwrap { position: relative; margin: 12px auto 0; width: max(150px, min(66vw, 250px, calc((100vh - 370px) * .5625))); }
+.wr-zph { aspect-ratio: 9 / 16; border-radius: 16px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px; box-sizing: border-box; font-size: 13px; font-weight: 800; opacity: .85; }
 .wr-zimg { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 12px; box-shadow: 0 18px 40px -14px rgba(6,26,28,.6); opacity: 0; transform: rotate(-2.5deg) scale(.94); transition: opacity .45s ease, transform .8s cubic-bezier(.2,1.3,.3,1); }
 .wr-zimg.on { opacity: 1; transform: rotate(-1.2deg) scale(1); }
 @media (prefers-reduced-motion: reduce) { .wr-zimg { transition: none; transform: none; } .wr-zimg.on { transform: none; } }
@@ -15425,11 +15425,11 @@ function _wrYearFrac(year) {
     if (year !== now.getFullYear()) return 1;
     return Math.min(1, Math.max(0.35, (now - new Date(year, 0, 1)) / (365 * 864e5)));
 }
-// Note 1 bis 6 in Drittelschritten: 1, 1-, 2+, 2, 2-, 3+ ... (v = gerundeter Zahlenwert, l = Anzeige, c = Stiftfarbe)
+// Note 1 bis 6 in Drittelschritten: 1, 1-, 2+, 2, 2-, 3+ ... (v = gerundeter Zahlenwert, l = Anzeige, c = Pastellfarbe der App)
 function _wrGradeInfo(x) {
     let v = Math.round(Math.min(6, Math.max(1, x)) * 3) / 3, b = Math.round(v), df = v - b, l = String(b);
     if (b < 6 && df < -0.1) l += "+"; else if (b < 6 && df > 0.1) l += "-";
-    return { v: v, l: l, c: v <= 2.34 ? "#3f7a48" : v <= 3.67 ? "#b87a1a" : "#b34b4b" };
+    return { v: v, l: l, c: v <= 2.34 ? WR_MINT : v <= 3.67 ? WR_SUN : WR_CORAL };
 }
 function _wrGrades(d) {
     if (!d || d.total < 8 || d.pct === null) return null;
@@ -15506,108 +15506,96 @@ function _wrGrades(d) {
 }
 
 async function _wrZeugnisCard(d, p, zg) {
-    let W = 1080, H = 1620, cv = document.createElement("canvas");
+    // Gleiche Bildsprache wie die Typ-Karte: Teal-Verlauf, Milchglas-Karten, Nunito, Pastellfarben, 1080 x 1920
+    let W = 1080, H = 1920, cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
     let ctx = cv.getContext("2d");
-    let FF = "Nunito, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
-    let SF = "Georgia, 'Times New Roman', Times, serif";
+    let FF = "Nunito, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif", INK = "#274c4e";
     try { if (document.fonts && document.fonts.load) { await Promise.all([document.fonts.load("900 40px Nunito"), document.fonts.load("800 30px Nunito"), document.fonts.load("700 30px Nunito")]); } } catch (e) {}
-    let tones = { good: "#3f7a48", warn: "#b0701a", bad: "#b34b4b" }, tone = tones[zg.verdict.tone] || tones.warn;
-    // Hintergrund wie die Typ-Karte
+    let tone = { good: WR_MINT, warn: WR_SUN, bad: WR_CORAL }[zg.verdict.tone] || WR_SUN;
     let g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#5b8789"); g.addColorStop(1, "#3d6567");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     let blob = (x, y, r, c, a) => { let rg = ctx.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, c); rg.addColorStop(1, "rgba(255,255,255,0)"); ctx.globalAlpha = a; ctx.fillStyle = rg; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.globalAlpha = 1; };
-    blob(160, 200, 640, p.c, 0.30); blob(980, 1450, 700, "#ffd983", 0.18); blob(540, 900, 520, "#ffffff", 0.06);
-    ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.font = "800 34px " + FF; ctx.globalAlpha = 0.9;
-    ctx.fillText("NOWA  ·  WRAPPED " + d.year, W / 2, 96); ctx.globalAlpha = 1;
-
-    // Papier
-    let px = 54, py = 150, pw = W - 108, ph = 1330, X0 = 112, X1 = W - 112;
-    ctx.save();
-    ctx.shadowColor = "rgba(6,26,28,.42)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 22;
-    _wrRR(ctx, px, py, pw, ph, 30);
-    let pg = ctx.createLinearGradient(0, py, 0, py + ph); pg.addColorStop(0, "#fffaf0"); pg.addColorStop(1, "#f6efd8");
-    ctx.fillStyle = pg; ctx.fill();
-    ctx.restore();
-    _wrRR(ctx, px + 16, py + 16, pw - 32, ph - 32, 20); ctx.strokeStyle = "rgba(120,108,70,.28)"; ctx.lineWidth = 3; ctx.stroke();
-
-    // Kopf
-    ctx.textAlign = "left"; ctx.fillStyle = "#2b2d22"; ctx.font = "700 104px " + SF;
-    try { ctx.letterSpacing = "5px"; } catch (e) {}
-    ctx.fillText("ZEUGNIS", X0, 276);
-    try { ctx.letterSpacing = "0px"; } catch (e) {}
-    ctx.fillStyle = "#7a755c"; ctx.font = "800 30px " + FF;
-    ctx.fillText(_wrFit(ctx, "Küchenjahr " + d.year + "  ·  Klasse Kühlschrank", 600), X0, 326);
-    ctx.fillStyle = "#2b2d22"; ctx.font = "900 34px " + FF;
-    ctx.fillText(_wrFit(ctx, "Schüler: " + p.name, 600), X0, 372);
-    ctx.strokeStyle = "#cfc7a8"; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(X0, 408); ctx.lineTo(X1, 408); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(X0, 415); ctx.lineTo(X1, 415); ctx.stroke();
-
-    // Noten
-    let n = zg.rows.length, area = 600, rh = Math.min(150, area / n), y0 = 432 + (area - n * rh) / 2;
-    zg.rows.forEach((r, i) => {
-        let cy = y0 + rh * i + rh / 2;
-        if (i > 0) {
-            ctx.save(); ctx.setLineDash([2, 11]); ctx.lineCap = "round"; ctx.strokeStyle = "rgba(120,108,70,.4)"; ctx.lineWidth = 4;
-            ctx.beginPath(); ctx.moveTo(X0, y0 + rh * i); ctx.lineTo(X1, y0 + rh * i); ctx.stroke(); ctx.restore();
-        }
-        ctx.textAlign = "left"; ctx.fillStyle = "#2b2d22"; ctx.font = "900 38px " + FF;
-        ctx.fillText(_wrFit(ctx, r.s, 690), X0, cy - 2);
-        ctx.fillStyle = "#6f6a52"; ctx.font = "italic 700 25px " + FF;
-        ctx.fillText(_wrFit(ctx, r.note, 690), X0, cy + 32);
-        let gx = X1 - 52;
-        ctx.beginPath(); ctx.arc(gx, cy, 42, 0, Math.PI * 2); ctx.fillStyle = "#fffdf4"; ctx.fill();
-        ctx.strokeStyle = r.c; ctx.lineWidth = 7; ctx.stroke();
-        ctx.textAlign = "center"; ctx.fillStyle = r.c; ctx.font = "900 46px " + FF;
-        ctx.fillText(r.l, gx, cy + 16);
+    blob(160, 220, 640, p.c, 0.34); blob(960, 1500, 720, "#ffd983", 0.20); blob(540, 1000, 520, "#ffffff", 0.07);
+    // Blasen wie im Wrapped
+    [[70, 520, 30], [990, 470, 44], [1010, 1010, 20], [55, 1240, 34], [960, 1840, 38], [110, 1800, 22], [545, 1318, 14]].forEach(b => {
+        ctx.beginPath(); ctx.arc(b[0], b[1], b[2], 0, Math.PI * 2); ctx.fillStyle = "rgba(255,255,255,.06)"; ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,.16)"; ctx.lineWidth = 2; ctx.stroke();
     });
-    ctx.strokeStyle = "#cfc7a8"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(X0, 1040); ctx.lineTo(X1, 1040); ctx.stroke();
+    let glass = (x, y, w, h, r, a) => { _wrRR(ctx, x, y, w, h, r); ctx.fillStyle = "rgba(255,255,255," + (a || 0.14) + ")"; ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,.32)"; ctx.lineWidth = 2; ctx.stroke(); };
+    ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.font = "800 34px " + FF; ctx.globalAlpha = 0.9;
+    ctx.fillText("NOWA  ·  WRAPPED " + d.year, W / 2, 104); ctx.globalAlpha = 1;
 
-    // Gesamtnote + Stempel
-    ctx.textAlign = "left"; ctx.fillStyle = "#7a755c"; ctx.font = "800 26px " + FF; ctx.fillText("GESAMTNOTE", X0, 1090);
-    ctx.fillStyle = tone; ctx.font = "700 100px " + SF; ctx.fillText("Ø " + _wrDe(zg.avg, 1), X0, 1180);
-    let lines = zg.verdict.lines, fs = lines.length === 1 ? 62 : 40, sw;
-    for (;;) {
-        ctx.font = "900 " + fs + "px " + FF;
-        sw = Math.max.apply(null, lines.map(t => ctx.measureText(t).width));
-        if (sw <= (lines.length === 1 ? 420 : 390) || fs <= 26) break;
-        fs -= 2;
+    // Konfetti bei guten Noten
+    if (zg.avg <= 2.5) {
+        [[420, 168, WR_SUN, 0.5], [560, 150, WR_MINT, -0.4], [700, 176, WR_CORAL, 0.9], [850, 150, WR_SKY, -0.7], [980, 190, WR_LILAC, 0.3], [380, 470, WR_MINT, 0.6], [1000, 330, WR_SUN, -0.5]].forEach(c => {
+            ctx.save(); ctx.translate(c[0], c[1]); ctx.rotate(c[3]); ctx.fillStyle = c[2]; _wrRR(ctx, -9, -16, 18, 32, 5); ctx.fill(); ctx.restore();
+        });
     }
-    let bw = sw + 60, bh = lines.length * (fs + 10) + 36, sx = 745, sy = 1140;
-    ctx.save(); ctx.translate(sx, sy); ctx.rotate(-0.13); ctx.globalAlpha = 0.92;
-    ctx.strokeStyle = tone; ctx.lineWidth = 8; _wrRR(ctx, -bw / 2, -bh / 2, bw, bh, 16); ctx.stroke();
-    ctx.lineWidth = 3; _wrRR(ctx, -bw / 2 + 12, -bh / 2 + 12, bw - 24, bh - 24, 9); ctx.stroke();
-    ctx.fillStyle = tone; ctx.textAlign = "center";
-    lines.forEach((t, i) => ctx.fillText(t, 0, -bh / 2 + 18 + (fs + 10) * (i + 1) - 4));
-    ctx.restore(); ctx.globalAlpha = 1;
-
-    // Bemerkung
-    ctx.textAlign = "left"; ctx.fillStyle = "#7a755c"; ctx.font = "800 24px " + FF; ctx.fillText("BEMERKUNG DES KLASSENLEHRERS", X0, 1252);
-    ctx.fillStyle = "#2b2d22"; ctx.font = "italic 700 34px " + SF;
-    _wrWrapLines(ctx, zg.remark, X1 - X0, 3).forEach((ln, i) => ctx.fillText(ln, X0, 1304 + i * 46));
-
-    // Unterschrift
-    ctx.save(); ctx.strokeStyle = "#2a4f8a"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.lineJoin = "round";
-    ctx.beginPath(); ctx.moveTo(700, 1428); ctx.bezierCurveTo(730, 1380, 745, 1450, 775, 1405); ctx.bezierCurveTo(800, 1370, 815, 1440, 850, 1410); ctx.bezierCurveTo(880, 1385, 900, 1425, 955, 1395); ctx.stroke();
-    ctx.restore();
-    ctx.fillStyle = "#7a755c"; ctx.font = "italic 700 24px " + FF;
-    ctx.textAlign = "left"; ctx.fillText("Bitte vom Kühlschrank gegenzeichnen.", X0, 1448);
-    ctx.textAlign = "right"; ctx.fillText("Blinky, Klassenlehrer", X1, 1448);
-
-    // Maskottchen als Aufkleber an der Papierkante
+    // Kopf: Blinky links, Titel rechts
     try {
         let img = new Image(); img.src = WR_MASCOT_SRC;
         await new Promise((res, rej) => { img.onload = res; img.onerror = rej; setTimeout(rej, 2500); });
-        let s = 230, ratio = img.naturalWidth / (img.naturalHeight || 1), w = ratio >= 1 ? s : s * ratio, h = ratio >= 1 ? s / ratio : s;
-        ctx.save(); ctx.translate(880, 215); ctx.rotate(0.12);
-        ctx.shadowColor = "rgba(6,26,28,.4)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12;
-        ctx.drawImage(img, -w / 2, -h / 2, w, h);
-        ctx.restore();
+        let s = 340, ratio = img.naturalWidth / (img.naturalHeight || 1), w = ratio >= 1 ? s : s * ratio, h = ratio >= 1 ? s / ratio : s;
+        ctx.shadowColor = "rgba(6,26,28,.35)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16;
+        ctx.drawImage(img, 50, 150 + (s - h) / 2, w, h);
+        ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
     } catch (e) {}
+    ctx.textAlign = "left"; ctx.fillStyle = "#fff"; ctx.font = "800 32px " + FF; ctx.globalAlpha = 0.85;
+    ctx.fillText("KÜCHENJAHR " + d.year, 420, 262); ctx.globalAlpha = 1;
+    ctx.fillStyle = p.c; ctx.font = "900 112px " + FF; ctx.fillText(_wrFit(ctx, "Zeugnis", 600), 420, 370);
+    ctx.font = "800 32px " + FF; let nm = _wrFit(ctx, "Schüler: " + p.name, 520), nw = ctx.measureText(nm).width + 56;
+    glass(420, 406, nw, 62, 31, 0.14);
+    ctx.fillStyle = "#fff"; ctx.fillText(nm, 448, 447);
 
-    ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.globalAlpha = 0.85; ctx.font = "800 32px " + FF;
-    ctx.fillText("Wie sieht dein Zeugnis aus?  ·  NoWa", W / 2, 1566); ctx.globalAlpha = 1;
+    // Fächer als Milchglas-Karten
+    let n = zg.rows.length, gap = 16, rh = Math.min(160, (800 - gap * (n - 1)) / n), rowsH = n * rh + gap * (n - 1);
+    // Abschnitte gleichmaessig auf 500..1830 verteilen (bei wenigen Faechern gleichmaessig mehr Luft)
+    let pad = Math.max(0, 1330 - (rowsH + 30 + 210 + 30 + 210)) / 4;
+    let y0 = 500 + pad, x0 = 60, cw = 960;
+    zg.rows.forEach((r, i) => {
+        let y = y0 + i * (rh + gap), cy = y + rh / 2;
+        glass(x0, y, cw, rh, 40, 0.14);
+        _wrRR(ctx, x0 + 24, cy - 30, 10, 60, 5); ctx.fillStyle = r.c; ctx.fill();
+        ctx.textAlign = "left"; ctx.fillStyle = "#fff"; ctx.font = "900 40px " + FF; ctx.fillText(_wrFit(ctx, r.s, 650), x0 + 58, cy - 4);
+        ctx.globalAlpha = 0.78; ctx.font = "700 27px " + FF; ctx.fillText(_wrFit(ctx, r.note, 650), x0 + 58, cy + 34); ctx.globalAlpha = 1;
+        let gx = x0 + cw - 82;
+        ctx.beginPath(); ctx.arc(gx, cy, 50, 0, Math.PI * 2); ctx.fillStyle = r.c; ctx.fill();
+        ctx.lineWidth = 4; ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.stroke();
+        ctx.textAlign = "center"; ctx.fillStyle = INK; ctx.font = "900 54px " + FF; ctx.fillText(r.l, gx, cy + 19);
+    });
+
+    // Gesamtnote + Urteil als Sticker
+    let gy = y0 + rowsH + 30 + pad;
+    glass(60, gy, 470, 210, 44, 0.14);
+    ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.font = "800 28px " + FF; ctx.globalAlpha = 0.8; ctx.fillText("GESAMTNOTE", 60 + 235, gy + 62); ctx.globalAlpha = 1;
+    ctx.fillStyle = tone; ctx.font = "900 112px " + FF; ctx.fillText("Ø " + _wrDe(zg.avg, 1), 60 + 235, gy + 170);
+    let lines = zg.verdict.lines, fs = lines.length === 1 ? 56 : 42, sw;
+    for (;;) {
+        ctx.font = "900 " + fs + "px " + FF;
+        sw = Math.max.apply(null, lines.map(t => ctx.measureText(t).width));
+        if (sw <= 360 || fs <= 24) break;
+        fs -= 2;
+    }
+    let bw = Math.min(450, sw + 80), bh = lines.length * (fs + 12) + 50;
+    ctx.save(); ctx.translate(795, gy + 105); ctx.rotate(-0.06);
+    ctx.shadowColor = "rgba(6,26,28,.32)"; ctx.shadowBlur = 26; ctx.shadowOffsetY = 12;
+    _wrRR(ctx, -bw / 2, -bh / 2, bw, bh, 40); ctx.fillStyle = tone; ctx.fill();
+    ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.setLineDash([14, 10]); ctx.lineWidth = 3; ctx.strokeStyle = "rgba(39,76,78,.45)"; _wrRR(ctx, -bw / 2 + 12, -bh / 2 + 12, bw - 24, bh - 24, 29); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = INK; ctx.textAlign = "center";
+    lines.forEach((t, i) => ctx.fillText(t, 0, -bh / 2 + 25 + (fs + 12) * (i + 1) - 6));
+    ctx.restore();
+
+    // Blinkys Bemerkung
+    let by = gy + 210 + 30 + pad;
+    glass(60, by, 960, 210, 44, 0.12);
+    ctx.textAlign = "left"; ctx.fillStyle = "#fff"; ctx.globalAlpha = 0.75; ctx.font = "800 26px " + FF; ctx.fillText("BLINKYS BEMERKUNG", 100, by + 56); ctx.globalAlpha = 1;
+    ctx.font = "700 34px " + FF;
+    _wrWrapLines(ctx, zg.remark, 880, 3).forEach((ln, i) => ctx.fillText(ln, 100, by + 106 + i * 46));
+
+    ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.globalAlpha = 0.8; ctx.font = "800 32px " + FF;
+    ctx.fillText("Wie sieht dein Zeugnis aus?", W / 2, 1866); ctx.globalAlpha = 1;
     return await new Promise(res => { try { cv.toBlob(b => res(b), "image/png"); } catch (e) { res(null); } });
 }
 
