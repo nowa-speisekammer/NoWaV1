@@ -3731,6 +3731,12 @@ input[type="number"]::-webkit-inner-spin-button {
 .wr-t5.simple .wr-t5-row.drum { opacity: 1; animation: wrTense .08s linear infinite; border-color: #ffd983; box-shadow: 0 0 18px rgba(255,217,131,.5); }
 .wr-t5.simple .wr-t5-row.first.on { background: rgba(255,217,131,.22); border-color: #ffd983; box-shadow: 0 0 22px rgba(255,217,131,.45); }
 @keyframes wrRowPop { 0% { opacity: 0; transform: translateX(-18px) scale(.94); } 100% { opacity: 1; transform: none; } }
+/* Zeugnis-Folie (Share-Karte am Ende): Vorschau des gerenderten PNG, Breite richtet sich nach der Bildschirmhoehe */
+.wr-zwrap { position: relative; margin: 12px auto 0; width: max(170px, min(78vw, 300px, calc((100vh - 370px) * .6667))); }
+.wr-zph { aspect-ratio: 2 / 3; border-radius: 16px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px; box-sizing: border-box; font-size: 13px; font-weight: 800; opacity: .85; }
+.wr-zimg { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 12px; box-shadow: 0 18px 40px -14px rgba(6,26,28,.6); opacity: 0; transform: rotate(-2.5deg) scale(.94); transition: opacity .45s ease, transform .8s cubic-bezier(.2,1.3,.3,1); }
+.wr-zimg.on { opacity: 1; transform: rotate(-1.2deg) scale(1); }
+@media (prefers-reduced-motion: reduce) { .wr-zimg { transition: none; transform: none; } .wr-zimg.on { transform: none; } }
 /* ===================== Ende Wrapped v2 ===================== */
 
 /* ===================== Wrapped (Neu): Karten im Stil der Hinweis-Karte =====================
@@ -4069,12 +4075,293 @@ input[type="number"]::-webkit-inner-spin-button {
 .w2-mbar { height: 7px; border-radius: 4px; background: rgba(255,255,255,.2); overflow: hidden; margin-top: 12px; }
 .w2-mbar i { display: block; height: 100%; width: 0; border-radius: 4px; background: #ffd479; transition: width .9s cubic-bezier(.3,.7,.2,1); }
 .w2-pf.tight { margin-top: 12px; }
+.w2-vj { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 8px 10px; width: 100%; font-size: 13px; font-weight: 700; }
+.w2-vj .y { opacity: .75; font-variant-numeric: tabular-nums; }
+.w2-vj .tr { height: 8px; border-radius: 4px; background: rgba(255,255,255,.16); overflow: hidden; }
+.w2-vj .tr i { display: block; height: 100%; width: 0; border-radius: 4px; transition: width .9s cubic-bezier(.3,.7,.2,1); }
+.w2-vj .tr i.p { background: rgba(255,255,255,.5); }
+.w2-vj .tr i.c { background: #ffd479; }
+.w2-vj .v { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+.w2-vj-d { font-size: 12px; font-weight: 800; white-space: nowrap; }
+.w2-vj-d.g { color: #a5f3d3; }
+.w2-vj-d.b { color: #ffd479; }
 @container w2f (max-height: 720px) {
     .w2-wf { width: 116px; }
     .w2-wn .w2-ct { font-size: 50px; }
     .w2-wpan .w2-pn, .w2-wf-lg .d { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .w2-wf i, .w2-wf i.t { opacity: 1; transform: none; transition: none; } .w2-mbar i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .w2-wf i, .w2-wf i.t { opacity: 1; transform: none; transition: none; } .w2-mbar i, .w2-vj .tr i { transition: none; } }
+
+/* ---- Screen 6: Gewicht (Wasser-Vergleich) ---- */
+.w2-wgn { margin-top: clamp(4px, 1.4cqh, 12px); }
+.w2-wgn .w2-ct { font-size: clamp(64px, 12cqh, 104px); }
+.w2-ves-row { display: flex; align-items: flex-end; justify-content: center; flex-wrap: wrap; gap: 10px 14px; margin-top: clamp(14px, 2.6cqh, 26px); min-height: 120px; }
+.w2-ves { display: block; height: auto; flex: 0 0 auto; opacity: 0; transform: translateY(14px) scale(.9); transition: opacity .5s ease, transform .6s cubic-bezier(.2,1.3,.4,1); transition-delay: calc(var(--i, 0) * 130ms); }
+.w2-ves-row.on .w2-ves { opacity: 1; transform: none; }
+.w2-wv { fill: #8fd8ff; fill-opacity: .92; transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform 1.5s cubic-bezier(.3,.7,.2,1); }
+.w2-ves-row.on .w2-ves .w2-wv { transform: scaleY(var(--f)); transition-delay: calc(var(--i, 0) * 130ms + 350ms); }
+.w2-ves-more { align-self: center; font-size: 20px; font-weight: 800; opacity: .9; }
+.w2-ves-say { margin-top: 14px; font-size: 15px; font-weight: 800; line-height: 1.35; text-align: center; }
+.w2-wgn + .w2-ves-row + .w2-ves-say + .w2-wpan { margin-top: clamp(12px, 2.2cqh, 20px); }
+.w2-wpan .w2-pf.tight b { font-size: 14.5px; }
+@container w2f (max-height: 720px) {
+    .w2-ves-row ~ .w2-wpan .w2-pf { display: flex; }
+    .w2-ves-row { min-height: 80px; margin-top: 10px; }
+    .w2-ves.tub { width: 150px !important; }
+    .w2-ves.bucket { width: 84px !important; }
+    .w2-ves.bottle { width: 34px !important; }
+    .w2-ves-row { gap: 8px; }
+    .w2-wgn .w2-ct { font-size: 60px; }
+}
+@media (prefers-reduced-motion: reduce) { .w2-ves { opacity: 1; transform: none; transition: none; } .w2-wv { transform: scaleY(var(--f)); transition: none; } }
+
+/* ---- Screen 7: Serie + muellfreie Monate ---- */
+.w2-sgn { margin-top: clamp(4px, 1.4cqh, 12px); display: flex; align-items: center; gap: 14px; }
+.w2-sgn .w2-ct { font-size: clamp(56px, 10.5cqh, 88px); }
+.w2-sgn .w2-ct small { font-size: .32em; margin-left: 6px; letter-spacing: 0; }
+.w2-sg { --gap: 4px; display: flex; flex-wrap: wrap; gap: var(--gap); margin-top: clamp(12px, 2.4cqh, 22px); align-content: flex-start; min-height: calc(var(--cell) * 2 + var(--gap)); }
+.w2-sg i { display: flex; align-items: center; justify-content: center; width: var(--cell); height: var(--cell); border-radius: 28%; background: rgba(255,255,255,.12); font-style: normal; font-weight: 800; transition: background .25s ease, transform .35s cubic-bezier(.2,1.6,.4,1), box-shadow .25s ease; transform: scale(.55); }
+.w2-sg i.on { background: #7ef0c0; box-shadow: 0 0 9px rgba(126,240,192,.55); transform: none; }
+.w2-sg i.x { color: #fff; font-size: calc(var(--cell) * .7); background: transparent; transform: scale(.4); opacity: 0; }
+.w2-sg i.x.on { transform: none; background: #ff8f6b; box-shadow: 0 0 14px rgba(255,143,107,.8); opacity: 1; animation: w2shake .5s ease; }
+@keyframes w2shake { 0% { transform: scale(1.6) rotate(-12deg); } 40% { transform: scale(1) rotate(8deg); } 70% { transform: rotate(-4deg); } 100% { transform: none; } }
+.w2-sg-end { margin-top: 12px; font-size: 14.5px; font-weight: 800; line-height: 1.3; }
+.w2-mm { margin-top: clamp(14px, 2.8cqh, 26px); }
+.w2-mm .w2-pl b { font-weight: 800; color: #7ef0c0; }
+.w2-mrow { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin-top: 8px; }
+.w2-mc { aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; border-radius: 30%; font-size: 12px; font-weight: 800; background: rgba(255,255,255,.1); color: rgba(255,255,255,.55); border: 1.5px solid transparent; }
+.w2-mc.free { background: #7ef0c0; color: #0b3d38; box-shadow: 0 0 10px rgba(126,240,192,.55); }
+.w2-mc.trash { background: rgba(0,0,0,.22); color: rgba(255,255,255,.7); }
+.w2-mc.run { background: transparent; border: 1.5px dashed rgba(255,255,255,.6); color: #fff; }
+.w2-mc.off { background: transparent; border: 1.5px solid rgba(255,255,255,.14); color: rgba(255,255,255,.35); }
+.w2-mm.show .w2-mc.free { animation: w2pop .6s cubic-bezier(.2,1.6,.4,1) both; animation-delay: calc(var(--i) * 70ms); }
+@keyframes w2pop { 0% { transform: scale(.4); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .w2-sg i { transform: none; transition: none; } .w2-sg i.x.on { animation: none; } .w2-mm.show .w2-mc.free { animation: none; } }
+
+
+/* ---- Screen 8: Rezepte (Punkte-Feld, leuchten nach Kochhaeufigkeit) ---- */
+.w2-rg { --gap: 5px; display: flex; flex-wrap: wrap; gap: var(--gap); margin-top: clamp(12px, 2.4cqh, 22px); align-content: flex-start; min-height: calc(var(--cell) * 2 + var(--gap)); }
+.w2-rg i { display: block; width: var(--cell); height: var(--cell); border-radius: 50%; background: rgba(255,255,255,.16); opacity: 0; transform: scale(.3); transition: opacity .3s ease, transform .5s cubic-bezier(.2,1.7,.4,1), background .35s ease, box-shadow .35s ease; }
+.w2-rg i.on { opacity: 1; transform: none; }
+.w2-rg i.lit.l1 { background: #ffe9a8; }
+.w2-rg i.lit.l2 { background: #ffc94d; box-shadow: 0 0 9px rgba(255,201,77,.65); }
+.w2-rg i.lit.l3 { background: #fff; box-shadow: 0 0 15px rgba(255,236,170,.95); transform: scale(1.14); }
+.w2-pv small { font-size: .42em; font-weight: 700; letter-spacing: 0; opacity: .85; margin-left: 4px; }
+.w2-rleg { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; font-size: 12.5px; font-weight: 700; }
+.w2-rleg span { display: inline-flex; align-items: center; gap: 6px; }
+.w2-rleg i { display: block; width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.2); }
+.w2-rleg i.l1 { background: #ffe9a8; }
+.w2-rleg i.l2 { background: #ffc94d; box-shadow: 0 0 6px rgba(255,201,77,.6); }
+.w2-rleg i.l3 { background: #fff; box-shadow: 0 0 8px rgba(255,236,170,.9); }
+.w2-rleg b { font-weight: 800; }
+.w2-slide[data-key="recipes"] .w2-ct { font-size: clamp(64px, 12cqh, 104px); }
+
+/* ---- Screen 9: Kochzeit (Uhr zaehlt hoch, Stundenbalken, Durchschnitts-Pin, Wochentage) ---- */
+.w2-slide[data-key="cooktime"] .w2-ct { font-size: clamp(54px, 10.4cqh, 86px); }
+.w2-slide[data-key="cooktime"] .w2-sgn { flex-direction: column; align-items: flex-start; gap: 0; }
+.w2-hr { position: relative; margin-top: 40px; }
+.w2-hrb { display: flex; align-items: flex-end; gap: 3px; height: clamp(54px, 9cqh, 80px); }
+.w2-hrb i { display: block; flex: 1; height: 0; min-height: 3px; border-radius: 3px 3px 1px 1px; background: rgba(255,255,255,.32); transition: height .7s cubic-bezier(.3,.7,.2,1); transition-delay: calc(var(--n) * 22ms); }
+.w2-hrb i.pk { background: #fff; }
+.w2-hrax { display: flex; justify-content: space-between; margin-top: 6px; font-size: 10px; font-weight: 800; opacity: .72; }
+.w2-hrpin { position: absolute; left: var(--x); top: -8px; height: calc(clamp(54px, 9cqh, 80px) + 8px); width: 2px; margin-left: -1px; background: #ffd479; border-radius: 2px; box-shadow: 0 0 10px rgba(255,212,121,.7); opacity: 0; transform: scaleY(.2); transform-origin: bottom; transition: opacity .35s ease, transform .55s cubic-bezier(.2,1.5,.4,1); }
+.w2-hrpin.on { opacity: 1; transform: none; }
+.w2-hrpin span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 4px; padding: 3px 8px; border-radius: 99px; background: #ffd479; color: #4a2a10; font-size: 11px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.w2-hrpin.l span { left: -1px; transform: none; }
+.w2-hrpin.r span { left: auto; right: -1px; transform: none; }
+.w2-wdr { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.w2-wdc { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.w2-wdc .t { width: 100%; height: clamp(34px, 6cqh, 50px); display: flex; align-items: flex-end; }
+.w2-wdc .t i { display: block; width: 100%; height: 0; min-height: 3px; border-radius: 5px 5px 2px 2px; background: rgba(255,255,255,.32); transition: height .7s cubic-bezier(.3,.7,.2,1) .15s; }
+.w2-wdc.hi .t i { background: #fff; }
+.w2-wdc small { font-size: 11px; font-weight: 800; opacity: .75; }
+.w2-wdc.hi small { opacity: 1; }
+@container w2f (max-height: 720px) { .w2-hr { margin-top: 36px; } .w2-slide[data-key="cooktime"] .w2-pf { display: none; } }
+@media (prefers-reduced-motion: reduce) { .w2-rg i, .w2-hrb i, .w2-wdc .t i, .w2-hrpin { transition: none; } }
+
+
+/* ---- Screen 10: Lieblingsrezepte (Foto-Karten) ---- */
+.w2-rf { display: flex; flex-direction: column; gap: 10px; }
+.w2-rfc { position: relative; overflow: hidden; border-radius: 22px; background: linear-gradient(150deg, #c9577a, #7a2a52); box-shadow: 0 10px 28px rgba(0,0,0,.28); opacity: 0; transform: translateY(18px) scale(.95); transition: opacity .55s ease, transform .6s cubic-bezier(.2,1.25,.4,1); }
+.w2-rfc.show { opacity: 1; transform: none; }
+.w2-rfc.p1 { aspect-ratio: 4 / 3; }
+.w2-rfc.p1.show { box-shadow: 0 0 0 3px rgba(255,217,131,.9), 0 16px 40px rgba(0,0,0,.4), 0 0 34px rgba(255,217,131,.35); }
+.w2-rfr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.w2-rfr.one { grid-template-columns: 1fr; }
+.w2-rfr .w2-rfc { aspect-ratio: 1 / 1; }
+.w2-rfr.one .w2-rfc { aspect-ratio: 16 / 8; }
+.w2-rfp { position: absolute; inset: 0; }
+.w2-rfp img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; }
+.w2-rfi { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 72px; font-weight: 800; color: rgba(255,255,255,.55); }
+.w2-rfc::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(20,6,22,.82) 0%, rgba(20,6,22,.38) 36%, rgba(20,6,22,0) 62%); }
+.w2-rfm { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.w2-rfn { min-width: 0; font-size: 15px; font-weight: 800; line-height: 1.2; text-shadow: 0 1px 6px rgba(0,0,0,.45); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.w2-rfc.p1 .w2-rfn { font-size: 19px; }
+.w2-rfr .w2-rfm { flex-direction: column; align-items: flex-start; gap: 6px; }
+.w2-rfx { flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; font-size: 22px; font-weight: 800; line-height: 1; color: #ffd983; font-variant-numeric: tabular-nums; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.w2-rfx svg { width: .8em; height: .8em; }
+.w2-rfc.p1 .w2-rfx { font-size: 34px; }
+.w2-rfcr, .w2-rfno { position: absolute; top: 10px; left: 10px; z-index: 2; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(20,6,22,.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: 15px; font-weight: 800; }
+.w2-rfcr { color: #ffd983; }
+.w2-rfcr svg { width: 20px; height: 20px; }
+.w2-rfs { display: flex; flex-direction: column; gap: 8px; opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+.w2-rfs.show { opacity: 1; transform: none; }
+.w2-rfl { display: flex; align-items: center; gap: 10px; padding: 7px 12px 7px 10px; border-radius: 16px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14); }
+.w2-rfl-n { width: 16px; text-align: center; font-size: 13px; font-weight: 800; opacity: .75; }
+.w2-rfl-p { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: rgba(255,255,255,.18); }
+.w2-rfl-p img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.w2-rfl-p .w2-rfi { font-size: 18px; }
+.w2-rfl-t { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w2-rfl-c { font-size: 15px; font-weight: 800; color: #ffd983; font-variant-numeric: tabular-nums; }
+@container w2f (max-height: 720px) { .w2-rfc.p1 { aspect-ratio: 2 / 1; } .w2-rfl { padding: 4px 10px 4px 8px; } .w2-rfl-p { width: 32px; height: 32px; } .w2-rfr .w2-rfc { aspect-ratio: 4 / 3; } .w2-rfr.one .w2-rfc { aspect-ratio: 2 / 1; } }
+@media (prefers-reduced-motion: reduce) { .w2-rfc { transition: none; opacity: 1; transform: none; } }
+
+
+/* ---- Screen 11: Community-Rang ---- */
+.w2-pc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.w2-pcn { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 14px 14px 12px; border-radius: 20px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.16); }
+.w2-pcn .ic { width: 22px; height: 22px; color: #ffd479; }
+.w2-pcn .ic svg { width: 100%; height: 100%; display: block; }
+.w2-pcn b { margin-top: 6px; font-size: clamp(44px, 8.4cqh, 66px); line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.w2-pcn b.sm { font-size: clamp(34px, 6.4cqh, 46px); margin-top: 10px; }
+.w2-pcn em { margin-top: 4px; font-style: normal; font-size: 12.5px; font-weight: 700; opacity: .85; }
+.w2-ptt { margin-top: clamp(14px, 3cqh, 28px); text-align: center; opacity: 0; transform: scale(.7); transition: opacity .35s ease, transform .7s cubic-bezier(.2,1.6,.4,1); }
+.w2-ptt.show { opacity: 1; transform: none; }
+.w2-ptt b { display: block; white-space: nowrap; line-height: 1.05; font-weight: 800; letter-spacing: -.01em; background: linear-gradient(100deg, #fff 0%, #ffe6a3 40%, #fff 60%, #ffd479 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; text-shadow: none; }
+.w2-ptt.show b { animation: w2Shine 2.4s ease .3s 1 both; }
+.w2-ptt span { display: block; margin-top: 8px; font-size: 15px; font-weight: 700; opacity: .92; }
+@keyframes w2Shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.w2-trk { position: relative; height: 44px; margin: clamp(18px, 3.4cqh, 30px) 34px 0; opacity: 0; transition: opacity .4s ease; }
+.w2-trk.show { opacity: 1; }
+.w2-trk-l { position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 6px; background: rgba(255,255,255,.2); overflow: hidden; }
+.w2-trk-l i { display: block; height: 100%; width: 0; border-radius: 6px; background: linear-gradient(90deg, #ffd479, #fff3c4); transition: width 1s cubic-bezier(.3,.7,.2,1); }
+.w2-trk > i[data-i] { position: absolute; top: 50%; left: var(--x); width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #2d3a99; border: 2px solid rgba(255,255,255,.4); transition: background .3s ease, border-color .3s ease, transform .5s cubic-bezier(.2,1.8,.4,1), box-shadow .4s ease; }
+.w2-trk > i.lit { background: #ffd479; border-color: #fff3c4; }
+.w2-trk > i.cur.lit { transform: scale(1.9); box-shadow: 0 0 0 4px rgba(255,212,121,.3), 0 0 18px rgba(255,212,121,.9); }
+.w2-hint { margin-top: 6px; text-align: center; font-size: 14px; font-weight: 600; opacity: 0; transition: opacity .5s ease; }
+.w2-hint.show { opacity: .92; }
+.w2-hint b { font-weight: 800; }
+
+/* ---- Screen 12: Sterne ---- */
+.w2-sa { display: flex; flex-direction: column; align-items: flex-start; }
+.w2-sa-n { font-size: clamp(64px, 12cqh, 104px); line-height: 1; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.w2-sa-s { position: relative; height: 34px; margin-top: 8px; }
+.w2-sa-b, .w2-sa-f > div { display: flex; gap: 6px; width: 194px; }
+.w2-sa-b svg, .w2-sa-f svg { flex: 0 0 34px; width: 34px; height: 34px; }
+.w2-sa-b svg { color: rgba(255,255,255,.25); }
+.w2-sa-f { position: absolute; left: 0; top: 0; height: 34px; width: 0; overflow: hidden; transition: width 1.5s cubic-bezier(.3,.7,.2,1) .2s; }
+.w2-sa-f.go { width: var(--px); }
+.w2-sa-f svg { color: #ffe08a; filter: drop-shadow(0 0 6px rgba(255,224,138,.6)); }
+.w2-sa-c { margin-top: 8px; font-size: 13.5px; font-weight: 600; opacity: .9; }
+.w2-hist { margin-top: clamp(14px, 3cqh, 26px); display: flex; flex-direction: column; gap: 8px; }
+.w2-hrow { display: flex; align-items: center; gap: 10px; opacity: 0; transform: translateX(-10px); transition: opacity .4s ease, transform .5s cubic-bezier(.2,.9,.3,1); }
+.w2-hrow.show { opacity: 1; transform: none; }
+.w2-hrow > span { width: 26px; display: inline-flex; align-items: center; gap: 2px; font-size: 14px; font-weight: 800; }
+.w2-hrow > span svg { width: 13px; height: 13px; color: #ffe08a; }
+.w2-htr { flex: 1; height: 14px; border-radius: 8px; background: rgba(255,255,255,.14); overflow: hidden; }
+.w2-htr i { display: block; height: 100%; width: 0; border-radius: 8px; background: rgba(255,255,255,.78); transition: width .9s cubic-bezier(.3,.7,.2,1); }
+.w2-hrow.top .w2-htr i { background: #ffe08a; box-shadow: 0 0 12px rgba(255,224,138,.7); }
+.w2-hrow.one.top .w2-htr i { background: #ff8a78; box-shadow: 0 0 12px rgba(255,138,120,.7); }
+.w2-hrow > b { width: 34px; text-align: right; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.w2-vd { margin-top: clamp(16px, 3.4cqh, 30px); padding: 16px 18px; border-radius: 20px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.2); opacity: 0; transform: scale(.88) translateY(10px); transition: opacity .4s ease, transform .7s cubic-bezier(.2,1.5,.4,1); }
+.w2-vd.show { opacity: 1; transform: none; }
+.w2-vd b { display: block; line-height: 1.1; font-weight: 800; }
+.w2-vd span { display: block; margin-top: 6px; font-size: 14.5px; font-weight: 600; opacity: .92; }
+
+/* ---- Screen 13: Dein Hit ---- */
+.w2-rfmd { position: absolute; top: 8px; right: 10px; z-index: 2; display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 4px 8px rgba(0,0,0,.4)); }
+.w2-rfmd em { margin-top: 2px; font-style: normal; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: rgba(20,6,22,.55); }
+.w2-hcs { position: absolute; left: 14px; bottom: 12px; z-index: 2; display: flex; align-items: center; gap: 8px; }
+.w2-rfc.p1 .w2-rfm { bottom: 56px; }
+.w2-hc { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 99px; background: rgba(20,6,22,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.w2-hc svg { width: 15px; height: 15px; color: #ffd479; }
+.w2-hc.st svg { color: #ffe08a; }
+.w2-hc i { font-style: normal; font-size: 12px; font-weight: 700; opacity: .8; }
+.w2-hcs.r { position: static; margin-left: auto; gap: 6px; }
+.w2-hcs.r .w2-hc { padding: 3px 8px; font-size: 13px; background: rgba(255,255,255,.14); }
+.w2-hcs.r .w2-hc svg { width: 12px; height: 12px; }
+.w2-hcs.r .w2-hc i { display: none; }
+.w2-rfl.w2-rfc2 .w2-rfl-t { flex: 1 1 0; }
+@container w2f (max-height: 720px) { .w2-pcn b { font-size: 40px; } .w2-hist { gap: 6px; } .w2-hrow > span { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .w2-ptt, .w2-trk, .w2-hint, .w2-hrow, .w2-vd, .w2-sa-f, .w2-htr i, .w2-trk-l i { transition: none; } .w2-ptt.show b { animation: none; } }
+
+
+/* ---- Kategorien (Ring + Liste) ---- */
+.w2-cth { display: flex; align-items: center; gap: 16px; }
+.w2-dn { position: relative; flex: 0 0 auto; width: clamp(128px, 22cqh, 164px); aspect-ratio: 1; }
+.w2-dn svg { width: 100%; height: 100%; transform: rotate(-90deg); display: block; }
+.w2-dn circle { fill: none; stroke-width: 16; }
+.w2-dn-b { stroke: rgba(255,255,255,.1); }
+.w2-dn-s { transition: stroke-dasharray 1s cubic-bezier(.3,.7,.2,1); }
+.w2-dn-c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.w2-dn-c b { font-size: clamp(30px, 5.4cqh, 42px); line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.w2-dn-c span { margin-top: 3px; font-size: 11.5px; font-weight: 700; opacity: .8; }
+.w2-ctt { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; opacity: 0; transform: translateX(14px); transition: opacity .5s ease, transform .6s cubic-bezier(.2,1.3,.4,1); }
+.w2-ctt.show { opacity: 1; transform: none; }
+.w2-ctti { width: 54px; height: 54px; border-radius: 16px; object-fit: cover; border: 2px solid rgba(255,255,244,.8); box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+.w2-ctt b { margin-top: 10px; font-size: 21px; line-height: 1.15; font-weight: 800; }
+.w2-ctt span { margin-top: 2px; font-size: 28px; line-height: 1.1; font-weight: 800; color: #ffd479; font-variant-numeric: tabular-nums; }
+.w2-ctl-w { margin-top: clamp(14px, 2.8cqh, 24px); display: flex; flex-direction: column; gap: 7px; }
+.w2-ctr { display: flex; align-items: center; gap: 9px; opacity: 0; transform: translateX(-12px); transition: opacity .4s ease, transform .5s cubic-bezier(.2,.9,.3,1); }
+.w2-ctr.show { opacity: 1; transform: none; }
+.w2-cti { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 9px; object-fit: cover; border: 1.5px solid rgba(255,255,244,.7); background: var(--cc); }
+.w2-cti.ph { display: block; border-color: transparent; }
+.w2-ctl { flex: 0 0 124px; font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w2-ctb { flex: 1; height: 14px; border-radius: 8px; background: rgba(255,255,255,.1); overflow: hidden; }
+.w2-ctb i { display: block; height: 100%; width: 0; border-radius: 8px; background: var(--cc); position: relative; overflow: hidden; transition: width .9s cubic-bezier(.3,.7,.2,1); }
+.w2-ctb u { position: absolute; right: 0; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, #ff7b6b 0 4px, #e0564a 4px 8px); text-decoration: none; }
+.w2-ctr > b { flex: 0 0 34px; text-align: right; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.w2-ctlg { display: flex; gap: 16px; margin-top: 12px; font-size: 11.5px; font-weight: 700; opacity: 0; transition: opacity .5s ease; }
+.w2-ctlg.show { opacity: .8; }
+.w2-ctlg span { display: inline-flex; align-items: center; gap: 6px; }
+.w2-ctlg i { width: 12px; height: 12px; border-radius: 4px; background: rgba(255,255,255,.7); }
+.w2-ctlg i.t { background: repeating-linear-gradient(135deg, #ff7b6b 0 3px, #e0564a 3px 6px); }
+@container w2f (max-height: 720px) { .w2-ctl-w { gap: 5px; } .w2-cti { width: 26px; height: 26px; } .w2-dn { width: 120px; } }
+@media (prefers-reduced-motion: reduce) { .w2-dn-s, .w2-ctt, .w2-ctr, .w2-ctb i, .w2-ctlg { transition: none; } }
+
+
+/* ---- Naehrwerte ---- */
+.w2-slide[data-key="nut"] .w2-ct { font-size: clamp(54px, 10.4cqh, 86px); }
+.w2-slide[data-key="nut"] .w2-sgn { flex-direction: column; align-items: flex-start; gap: 0; }
+.w2-slide[data-key="nut"] .w2-pf > div:only-child { text-align: left; }
+.w2-mac { margin-top: clamp(14px, 3cqh, 26px); opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.9,.3,1); }
+.w2-mac.show { opacity: 1; transform: none; }
+.w2-mac-b { display: flex; height: 22px; gap: 3px; }
+.w2-mac-b i { display: block; height: 100%; width: 0; border-radius: 8px; transition: width 1.1s cubic-bezier(.3,.7,.2,1); }
+.w2-mac-l { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.w2-mac-l > div { position: relative; display: flex; flex-direction: column; opacity: 0; transform: translateY(8px); transition: opacity .4s ease, transform .5s cubic-bezier(.2,.9,.3,1); }
+.w2-mac-l > div.show { opacity: 1; transform: none; }
+.w2-mac-l .d { width: 10px; height: 10px; border-radius: 50%; margin-bottom: 6px; }
+.w2-mac-l b { font-size: 24px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.w2-mac-l em { margin-top: 3px; font-style: normal; font-size: 12px; font-weight: 700; opacity: .9; white-space: nowrap; }
+.w2-mac-l small { margin-top: 1px; font-size: 11.5px; font-weight: 600; opacity: .7; }
+
+/* ---- Kitchen Homies ---- */
+.w2-hm { display: flex; flex-direction: column; gap: 14px; }
+.w2-hm1 { position: relative; display: flex; flex-direction: column; align-items: center; padding: 26px 16px 18px; border-radius: 26px; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.2); box-shadow: 0 14px 36px rgba(0,0,0,.25); opacity: 0; transform: translateY(16px) scale(.94); transition: opacity .5s ease, transform .7s cubic-bezier(.2,1.4,.4,1); }
+.w2-hm1.show { opacity: 1; transform: none; }
+.w2-hm-cr { position: absolute; top: 10px; left: 50%; margin-left: -12px; width: 24px; height: 24px; color: #ffd479; filter: drop-shadow(0 2px 6px rgba(0,0,0,.35)); z-index: 2; }
+.w2-hm-cr svg { width: 100%; height: 100%; display: block; }
+.w2-hma { width: 92px; height: 92px; margin-top: 10px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 42px; font-weight: 800; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.3); border: 3px solid rgba(255,255,255,.9); box-shadow: 0 0 0 6px rgba(255,255,255,.14), 0 10px 24px rgba(0,0,0,.3); }
+.w2-hma.s { width: 46px; height: 46px; margin: 0; font-size: 21px; border-width: 2px; box-shadow: 0 4px 10px rgba(0,0,0,.25); flex: 0 0 auto; }
+.w2-hmn { margin-top: 14px; max-width: 100%; font-size: 24px; line-height: 1.15; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w2-hmr { margin-top: 6px; padding: 4px 12px; border-radius: 99px; background: #ffd479; color: #4a2a10; font-size: 12.5px; font-weight: 800; }
+.w2-hmcs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+.w2-hmc { display: inline-flex; align-items: baseline; gap: 6px; padding: 7px 13px; border-radius: 14px; background: rgba(20,6,30,.32); }
+.w2-hmc b { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.w2-hmc em { font-style: normal; font-size: 12px; font-weight: 700; opacity: .85; }
+.w2-hml { display: flex; flex-direction: column; gap: 8px; opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+.w2-hml.show { opacity: 1; transform: none; }
+.w2-hm2 { display: flex; align-items: center; gap: 11px; padding: 9px 14px 9px 12px; border-radius: 18px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.16); }
+.w2-hm2-n { width: 14px; text-align: center; font-size: 13px; font-weight: 800; opacity: .75; }
+.w2-hm2-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.w2-hm2-t b { font-size: 15px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w2-hm2-t em { font-style: normal; font-size: 12px; font-weight: 700; opacity: .8; }
+.w2-hm2-c { display: inline-flex; align-items: baseline; gap: 1px; }
+.w2-hm2-c b { font-size: 22px; font-weight: 800; color: #ffd479; font-variant-numeric: tabular-nums; }
+@container w2f (max-height: 720px) { .w2-hma { width: 72px; height: 72px; font-size: 32px; } .w2-hm1 { padding-top: 22px; } .w2-mac-l b { font-size: 20px; } }
+@media (prefers-reduced-motion: reduce) { .w2-mac, .w2-mac-b i, .w2-mac-l > div, .w2-hm1, .w2-hml { transition: none; } }
+
 /* ===================== Ende Wrapped (Neu) ===================== */
 
 
@@ -15129,6 +15416,248 @@ function _wrPrepareShare(st) {
     }).catch(() => { st.shareBusy = false; });
 }
 
+// ===================== Zeugnis: Share-Karte am Ende =====================
+// Blinky benotet das Kuechenjahr wie ein Klassenlehrer. Alle Noten kommen aus den vorhandenen Wrapped-Daten (d),
+// es wird nichts Neues erhoben. Faecher ohne Datenbasis fallen weg (mindestens 3, hoechstens 6 Zeilen).
+// Die Karte wird einmal als Bild gerendert: Vorschau in der Zeugnis-Folie und Teilen-Datei sind dasselbe PNG.
+function _wrYearFrac(year) {
+    let now = new Date();
+    if (year !== now.getFullYear()) return 1;
+    return Math.min(1, Math.max(0.35, (now - new Date(year, 0, 1)) / (365 * 864e5)));
+}
+// Note 1 bis 6 in Drittelschritten: 1, 1-, 2+, 2, 2-, 3+ ... (v = gerundeter Zahlenwert, l = Anzeige, c = Stiftfarbe)
+function _wrGradeInfo(x) {
+    let v = Math.round(Math.min(6, Math.max(1, x)) * 3) / 3, b = Math.round(v), df = v - b, l = String(b);
+    if (b < 6 && df < -0.1) l += "+"; else if (b < 6 && df > 0.1) l += "-";
+    return { v: v, l: l, c: v <= 2.34 ? "#3f7a48" : v <= 3.67 ? "#b87a1a" : "#b34b4b" };
+}
+function _wrGrades(d) {
+    if (!d || d.total < 8 || d.pct === null) return null;
+    let fr = _wrYearFrac(d.year), rows = {};
+    // notes = [gut, mittel, schlecht]; tip steht in der Bemerkung ("Nachholbedarf: ... - tip")
+    let add = (key, name, raw, notes, tip) => {
+        if (raw === null || raw === undefined || isNaN(raw)) return;
+        let gi = _wrGradeInfo(raw);
+        rows[key] = { key: key, s: name, v: gi.v, l: gi.l, c: gi.c, note: notes[gi.v <= 2.34 ? 0 : gi.v <= 3.67 ? 1 : 2], tip: tip };
+    };
+    // 1) Resteverwertung: Wegwurfquote, 8 % = eine Notenstufe (passt zu den Typ-Grenzen)
+    add("rest", "Resteverwertung", 1 + d.pct / 8,
+        ["Kaum etwas landet in der Tonne", "Das MHD schlägt ab und zu zu", "Die Tonne sagt danke"], "mehr Rotes zuerst essen");
+    // 2) Sparsamkeit: Anteil Müll am Einkauf, sonst Vergleich mit dem Durchschnitt (nur mit Preisen, sonst kein Fach)
+    if (!(d.trashed > 0 && d.wasted === 0)) {
+        let sp = null;
+        if (d.spent > 0) sp = 1 + (d.wasted / d.spent * 100) / 6;
+        else if (d.wasted > 0) { try { let a = _wrNatAvg(d); if (a.waste > 0) sp = 1 + d.wasted / a.waste * 2.5; } catch (e) {} }
+        else if (d.trashed === 0) sp = 1;
+        add("spar", "Sparsamkeit", sp, ["Dein Geldbeutel applaudiert", "Da ging mancher Euro baden", "Der Müll war teurer als nötig"], "kleinere Mengen kaufen");
+    }
+    // 3) Vielfalt: verschiedene Produkte gegessen (Ziel 40 pro Jahr, anteilig im laufenden Jahr)
+    if (d.variety && d.eaten > 0) add("viel", "Vielfalt", 1 + Math.max(0, 40 * fr - d.variety.kinds) / (8 * fr),
+        ["Ein buntes Sortiment", "Die Stammgäste dominieren", "Jeden Tag das Gleiche"], "öfter etwas Neues probieren");
+    // 4) Kochen: verschiedene Rezepte (Ziel 25 pro Jahr). Ohne Kochprotokoll gibt es kein Fach.
+    if (d.cooks && d.cooks.total > 0) add("koch", "Kochen", 1 + Math.max(0, 25 * fr - d.cooks.distinct) / (5 * fr),
+        ["Der Herd glüht", "Solide Hausmannskost", "Der Herd blieb oft kalt"], "mehr verschiedene Rezepte");
+    // 5) Vorsaetze: Ergebnis aus "Dein Ziel"
+    if (d.goal && d.goal.status && d.goal.status !== "none") add("ziel", "Vorsätze",
+        d.goal.status === "won" ? 1 : d.goal.status === "close" ? 2.7 : 4.5,
+        ["Vorsatz erreicht, Sternchen!", "Fast geschafft", "Gute Absicht, knapp daneben"], "den Vorsatz öfter im Blick behalten");
+    // 6) Durchhaltevermoegen: laengste Serie ohne Wegwurf
+    let rh = d.rhythm;
+    if (rh && rh.n >= 12) add("konst", "Durchhaltevermögen", 1 + Math.max(0, 30 - rh.bestStreak) / 6,
+        ["Lange Serien ohne Fehlgriff", "Ab und zu eine schöne Serie", "Die Serien rissen schnell ab"], "längere Serien ohne Wegwurf");
+    // 7) Betragen: Sorgenkind-Produkt (Wegwurfquote)
+    if (d.rates) {
+        let w = d.rates.worst, nm = w ? String(w.name || "Ein Produkt") : "";
+        add("betr", "Betragen", w ? 1 + w.tr * 8 : 1.3,
+            ["Keine Beschwerden", "Ein paar Auffälligkeiten", nm + " stört den Unterricht"], "dem Sorgenkind früher eine Chance geben");
+    }
+    // 8) Nachtruhe: Anteil der Kuechen-Aktionen zwischen 22 und 5 Uhr
+    if (d.hours && d.hours.length === 24) {
+        let tot = d.hours.reduce((a, b) => a + b, 0), night = 0;
+        d.hours.forEach((n, h) => { if (h >= 22 || h < 5) night += n; });
+        if (tot >= 20) add("nacht", "Nachtruhe", 1 + night / tot * 20,
+            ["Brav um 22 Uhr im Bett", "Gelegentlich Mitternachtssnack", "Der Kühlschrank hat Nachtdienst"], "früher zu Abend essen");
+    }
+    // 9) Teamarbeit: Rezepte getauscht und bewertet (nur mit Freunden)
+    if (d.social && d.social.friends > 0) add("team", "Teamarbeit", 1 + Math.max(0, 10 - (d.social.swapTotal + d.social.ratingN)) / 2.5,
+        ["Rezepte geteilt, Freunde froh", "Mitgemacht, aber leise", "Eher Einzelgänger"], "Rezepte mit Freunden tauschen");
+
+    // Hoechstens 6 Zeilen: Auswahl nach Prioritaet (die lustigen zuerst), angezeigt in fester Reihenfolge
+    let canon = ["rest", "spar", "viel", "koch", "ziel", "konst", "betr", "nacht", "team"];
+    let prio = ["rest", "spar", "viel", "koch", "ziel", "nacht", "betr", "konst", "team"];
+    let pick = prio.filter(k => rows[k]).slice(0, 6);
+    let list = canon.filter(k => pick.indexOf(k) >= 0).map(k => rows[k]);
+    if (list.length < 3) return null;
+
+    let avg = list.reduce((s, r) => s + r.v, 0) / list.length;
+    let best = list.reduce((a, b) => b.v < a.v ? b : a), worst = list.reduce((a, b) => b.v > a.v ? b : a);
+    let vd;
+    if (avg <= 1.5) vd = { lines: ["MIT AUSZEICHNUNG", "VERSETZT"], txt: "Mit Auszeichnung versetzt", tone: "good", mood: "heart>joy", act: "cheer", say: "Klassenbester! Ich bin sprachlos – und ziemlich stolz." };
+    else if (avg <= 2.5) vd = { lines: ["VERSETZT"], txt: "Versetzt", tone: "good", mood: "happy>content", act: "cheer", say: "Sehr ordentlich! Mit diesen Noten kannst du dich sehen lassen." };
+    else if (avg <= 3.5) vd = { lines: ["VERSETZT", "MIT ERMAHNUNG"], txt: "Versetzt mit Ermahnung", tone: "warn", mood: "curious>content", act: "idea", say: "Versetzt – aber ein paar rote Striche musste ich leider machen." };
+    else if (avg <= 4.5) vd = { lines: ["VERSETZUNG", "GEFÄHRDET"], txt: "Versetzung gefährdet", tone: "bad", mood: "serious>content", act: "idea", say: "Hm. Das üben wir nächstes Jahr zusammen." };
+    else vd = { lines: ["NACHPRÜFUNG", "IM SOMMER"], txt: "Nachprüfung im Sommer", tone: "bad", mood: "sad>content", act: "", say: "Keine Panik, ich gebe Nachhilfe. Rotes zuerst essen!" };
+    let remark;
+    if (worst.v <= 2.34) remark = "Ein Schüler, wie man ihn sich wünscht. " + best.s + " ist vorbildlich. Bitte genau so weitermachen!";
+    else if (best.v === worst.v) remark = "Gleichmäßige Leistung auf ganzer Linie. Tipp fürs neue Schuljahr: " + worst.tip + ".";
+    else if (best.v > 3.67) remark = "Noch glänzt kein Fach – aber alles lässt sich üben. Fang bei " + worst.s + " an: " + worst.tip + ".";
+    else remark = "Stärke: " + best.s + ". Nachholbedarf: " + worst.s + " – " + worst.tip + ".";
+    return { rows: list, avg: avg, best: best, worst: worst, verdict: vd, remark: remark, say: vd.say, mood: vd.mood, act: vd.act };
+}
+
+async function _wrZeugnisCard(d, p, zg) {
+    let W = 1080, H = 1620, cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    let ctx = cv.getContext("2d");
+    let FF = "Nunito, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+    let SF = "Georgia, 'Times New Roman', Times, serif";
+    try { if (document.fonts && document.fonts.load) { await Promise.all([document.fonts.load("900 40px Nunito"), document.fonts.load("800 30px Nunito"), document.fonts.load("700 30px Nunito")]); } } catch (e) {}
+    let tones = { good: "#3f7a48", warn: "#b0701a", bad: "#b34b4b" }, tone = tones[zg.verdict.tone] || tones.warn;
+    // Hintergrund wie die Typ-Karte
+    let g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#5b8789"); g.addColorStop(1, "#3d6567");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    let blob = (x, y, r, c, a) => { let rg = ctx.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, c); rg.addColorStop(1, "rgba(255,255,255,0)"); ctx.globalAlpha = a; ctx.fillStyle = rg; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.globalAlpha = 1; };
+    blob(160, 200, 640, p.c, 0.30); blob(980, 1450, 700, "#ffd983", 0.18); blob(540, 900, 520, "#ffffff", 0.06);
+    ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.font = "800 34px " + FF; ctx.globalAlpha = 0.9;
+    ctx.fillText("NOWA  ·  WRAPPED " + d.year, W / 2, 96); ctx.globalAlpha = 1;
+
+    // Papier
+    let px = 54, py = 150, pw = W - 108, ph = 1330, X0 = 112, X1 = W - 112;
+    ctx.save();
+    ctx.shadowColor = "rgba(6,26,28,.42)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 22;
+    _wrRR(ctx, px, py, pw, ph, 30);
+    let pg = ctx.createLinearGradient(0, py, 0, py + ph); pg.addColorStop(0, "#fffaf0"); pg.addColorStop(1, "#f6efd8");
+    ctx.fillStyle = pg; ctx.fill();
+    ctx.restore();
+    _wrRR(ctx, px + 16, py + 16, pw - 32, ph - 32, 20); ctx.strokeStyle = "rgba(120,108,70,.28)"; ctx.lineWidth = 3; ctx.stroke();
+
+    // Kopf
+    ctx.textAlign = "left"; ctx.fillStyle = "#2b2d22"; ctx.font = "700 104px " + SF;
+    try { ctx.letterSpacing = "5px"; } catch (e) {}
+    ctx.fillText("ZEUGNIS", X0, 276);
+    try { ctx.letterSpacing = "0px"; } catch (e) {}
+    ctx.fillStyle = "#7a755c"; ctx.font = "800 30px " + FF;
+    ctx.fillText(_wrFit(ctx, "Küchenjahr " + d.year + "  ·  Klasse Kühlschrank", 600), X0, 326);
+    ctx.fillStyle = "#2b2d22"; ctx.font = "900 34px " + FF;
+    ctx.fillText(_wrFit(ctx, "Schüler: " + p.name, 600), X0, 372);
+    ctx.strokeStyle = "#cfc7a8"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(X0, 408); ctx.lineTo(X1, 408); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X0, 415); ctx.lineTo(X1, 415); ctx.stroke();
+
+    // Noten
+    let n = zg.rows.length, area = 600, rh = Math.min(150, area / n), y0 = 432 + (area - n * rh) / 2;
+    zg.rows.forEach((r, i) => {
+        let cy = y0 + rh * i + rh / 2;
+        if (i > 0) {
+            ctx.save(); ctx.setLineDash([2, 11]); ctx.lineCap = "round"; ctx.strokeStyle = "rgba(120,108,70,.4)"; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.moveTo(X0, y0 + rh * i); ctx.lineTo(X1, y0 + rh * i); ctx.stroke(); ctx.restore();
+        }
+        ctx.textAlign = "left"; ctx.fillStyle = "#2b2d22"; ctx.font = "900 38px " + FF;
+        ctx.fillText(_wrFit(ctx, r.s, 690), X0, cy - 2);
+        ctx.fillStyle = "#6f6a52"; ctx.font = "italic 700 25px " + FF;
+        ctx.fillText(_wrFit(ctx, r.note, 690), X0, cy + 32);
+        let gx = X1 - 52;
+        ctx.beginPath(); ctx.arc(gx, cy, 42, 0, Math.PI * 2); ctx.fillStyle = "#fffdf4"; ctx.fill();
+        ctx.strokeStyle = r.c; ctx.lineWidth = 7; ctx.stroke();
+        ctx.textAlign = "center"; ctx.fillStyle = r.c; ctx.font = "900 46px " + FF;
+        ctx.fillText(r.l, gx, cy + 16);
+    });
+    ctx.strokeStyle = "#cfc7a8"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(X0, 1040); ctx.lineTo(X1, 1040); ctx.stroke();
+
+    // Gesamtnote + Stempel
+    ctx.textAlign = "left"; ctx.fillStyle = "#7a755c"; ctx.font = "800 26px " + FF; ctx.fillText("GESAMTNOTE", X0, 1090);
+    ctx.fillStyle = tone; ctx.font = "700 100px " + SF; ctx.fillText("Ø " + _wrDe(zg.avg, 1), X0, 1180);
+    let lines = zg.verdict.lines, fs = lines.length === 1 ? 62 : 40, sw;
+    for (;;) {
+        ctx.font = "900 " + fs + "px " + FF;
+        sw = Math.max.apply(null, lines.map(t => ctx.measureText(t).width));
+        if (sw <= (lines.length === 1 ? 420 : 390) || fs <= 26) break;
+        fs -= 2;
+    }
+    let bw = sw + 60, bh = lines.length * (fs + 10) + 36, sx = 745, sy = 1140;
+    ctx.save(); ctx.translate(sx, sy); ctx.rotate(-0.13); ctx.globalAlpha = 0.92;
+    ctx.strokeStyle = tone; ctx.lineWidth = 8; _wrRR(ctx, -bw / 2, -bh / 2, bw, bh, 16); ctx.stroke();
+    ctx.lineWidth = 3; _wrRR(ctx, -bw / 2 + 12, -bh / 2 + 12, bw - 24, bh - 24, 9); ctx.stroke();
+    ctx.fillStyle = tone; ctx.textAlign = "center";
+    lines.forEach((t, i) => ctx.fillText(t, 0, -bh / 2 + 18 + (fs + 10) * (i + 1) - 4));
+    ctx.restore(); ctx.globalAlpha = 1;
+
+    // Bemerkung
+    ctx.textAlign = "left"; ctx.fillStyle = "#7a755c"; ctx.font = "800 24px " + FF; ctx.fillText("BEMERKUNG DES KLASSENLEHRERS", X0, 1252);
+    ctx.fillStyle = "#2b2d22"; ctx.font = "italic 700 34px " + SF;
+    _wrWrapLines(ctx, zg.remark, X1 - X0, 3).forEach((ln, i) => ctx.fillText(ln, X0, 1304 + i * 46));
+
+    // Unterschrift
+    ctx.save(); ctx.strokeStyle = "#2a4f8a"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath(); ctx.moveTo(700, 1428); ctx.bezierCurveTo(730, 1380, 745, 1450, 775, 1405); ctx.bezierCurveTo(800, 1370, 815, 1440, 850, 1410); ctx.bezierCurveTo(880, 1385, 900, 1425, 955, 1395); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = "#7a755c"; ctx.font = "italic 700 24px " + FF;
+    ctx.textAlign = "left"; ctx.fillText("Bitte vom Kühlschrank gegenzeichnen.", X0, 1448);
+    ctx.textAlign = "right"; ctx.fillText("Blinky, Klassenlehrer", X1, 1448);
+
+    // Maskottchen als Aufkleber an der Papierkante
+    try {
+        let img = new Image(); img.src = WR_MASCOT_SRC;
+        await new Promise((res, rej) => { img.onload = res; img.onerror = rej; setTimeout(rej, 2500); });
+        let s = 230, ratio = img.naturalWidth / (img.naturalHeight || 1), w = ratio >= 1 ? s : s * ratio, h = ratio >= 1 ? s / ratio : s;
+        ctx.save(); ctx.translate(880, 215); ctx.rotate(0.12);
+        ctx.shadowColor = "rgba(6,26,28,.4)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12;
+        ctx.drawImage(img, -w / 2, -h / 2, w, h);
+        ctx.restore();
+    } catch (e) {}
+
+    ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.globalAlpha = 0.85; ctx.font = "800 32px " + FF;
+    ctx.fillText("Wie sieht dein Zeugnis aus?  ·  NoWa", W / 2, 1566); ctx.globalAlpha = 1;
+    return await new Promise(res => { try { cv.toBlob(b => res(b), "image/png"); } catch (e) { res(null); } });
+}
+
+// Rendert das Zeugnis einmal pro Wrapped-Sitzung (Vorschau und Teilen nutzen dasselbe Bild)
+function _wrPrepareZeugnis(st) {
+    if (st.zPromise) return st.zPromise;
+    let zg = st.zg || (st.zg = _wrGrades(st.d));
+    if (!zg) return Promise.reject(new Error("kein Zeugnis"));
+    st.zPromise = _wrZeugnisCard(st.d, _wrPersona(st.d), zg).then(blob => {
+        if (!blob) throw new Error("kein Bild");
+        st.zBlob = blob;
+        try { st.zFile = new File([blob], "nowa-zeugnis-" + st.d.year + ".png", { type: "image/png" }); } catch (e) {}
+        st.zUrl = URL.createObjectURL(blob);
+        return st;
+    });
+    st.zPromise.catch(() => { st.zPromise = null; });
+    return st.zPromise;
+}
+function _wrZeugnisShow(stage, st, zg) {
+    st.zg = zg;
+    let img = stage.querySelector("#wrZImg"), ph = stage.querySelector("#wrZPh");
+    let apply = () => {
+        if (!img || !st.zUrl) return;
+        img.onload = () => { img.classList.add("on"); if (ph) ph.style.visibility = "hidden"; };
+        img.src = st.zUrl;
+    };
+    if (st.zUrl) { apply(); return; }
+    _wrPrepareZeugnis(st).then(apply).catch(() => { if (ph) ph.textContent = "Das Zeugnis konnte nicht erstellt werden."; });
+}
+function shareWrappedZeugnis() {
+    let st = window._wr; if (!st) return;
+    let d = st.d, zg = st.zg || (st.zg = _wrGrades(d)); if (!zg) return;
+    let txt = "Mein NoWa-Zeugnis " + d.year + ": Ø " + _wrDe(zg.avg, 1) + " – " + zg.verdict.txt + ". Beste Note: " + zg.best.s + " (" + zg.best.l + ").";
+    let textShare = () => {
+        if (navigator.share) navigator.share({ text: txt }).catch(() => {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast("Text kopiert"));
+    };
+    let sendFile = file => {
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], text: txt }).catch(() => {}); return; }
+        // Kein Datei-Teilen (z.B. Desktop): Bild speichern
+        let url = URL.createObjectURL(file), a = document.createElement("a");
+        a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast("Bild gespeichert");
+    };
+    if (st.zFile) { sendFile(st.zFile); return; }
+    showToast("Zeugnis wird erstellt …");
+    _wrPrepareZeugnis(st).then(() => { if (st.zFile) sendFile(st.zFile); else textShare(); }).catch(textShare);
+}
+
 // ===================== Ziel: "Dein Ziel" (Onboarding) =====================
 // userGoal = { type: "waste" | "money" | "cook", target: Zahl, since: Zeitstempel }
 //   waste: Wegwurf-Quote ueber das ganze Jahr unter X %
@@ -15448,6 +15977,7 @@ function _wrSocialStats(year) {
         ratingN: ratings.length, ratingAvg: ratings.length ? rSum / ratings.length : null, bestRecipe: bestRecipe,
         likes: likes, medals: medals, bestPost: bestPost,
         buddy: list.slice().sort((a, b) => b.score - a.score)[0] || null,
+        people: list.slice().sort((a, b) => b.score - a.score),
         topReactor: top("reacts"), topCommenter: top("comments")
     };
     out.any = !!(out.swapTotal || out.ratingN || out.likes || out.buddy || out.posts);
@@ -16268,6 +16798,19 @@ function _wrSlides(d) {
             ${_wrIn("wr-in", 2.1, _wrSay(vSay, 76, won ? "heart>joy" : (close ? "happy>content" : "sad>content"), won ? "cheer" : ""), "margin-top:16px;")}` });
     }
 
+    // Zeugnis: Blinky benotet das Jahr, die Karte ist die Share-Karte (Teilen-Button direkt hier)
+    let zg = null;
+    try { zg = _wrGrades(d); } catch (e) { console.warn("Zeugnis:", e); }
+    if (zg) {
+        S.push({ key: "zeugnis", dur: 0, confetti: zg.avg <= 1.8, theme: zg.verdict.tone === "good" ? WR_T_GOOD : zg.verdict.tone === "warn" ? WR_T_WARM : WR_T_BAD,
+            enter: (stage, st) => { try { _wrZeugnisShow(stage, st, zg); } catch (e) {} },
+            html: () => `
+            ${_wrIn("wr-kicker", 0, "Zeugnistag")}
+            ${_wrIn("wr-pop wr-zwrap", 0.25, `<div class="wr-zph" id="wrZPh">Blinky korrigiert noch …</div><img class="wr-zimg" id="wrZImg" alt="Dein Zeugnis">`)}
+            ${_wrIn("wr-in", 1.0, _wrSay(zg.say, 64, zg.mood, zg.act), "margin-top:12px;")}
+            ${_wrIn("wr-btns", 1.3, `<button class="wr-btn" onclick="shareWrappedZeugnis()">Zeugnis teilen</button><button class="wr-btn ghost" onclick="wrGo(window._wr.idx + 1)">Weiter</button>`)}` });
+    }
+
     let fav = d.topEaten[0] || null;
     S.push({ key: "finale", dur: 0, confetti: true, enter: (stage, st) => { try { _wrPrepareShare(st); } catch (e) {} }, theme: { tint: "rgba(0,0,0,0)", c1: persona.c, c2: WR_SUN, c3: WR_MINT }, html: () => `
         ${_wrIn("wr-pop wr-bl-halo", 0, _wrBlinky(118, persona.mood, persona.act, "center"))}
@@ -16281,7 +16824,7 @@ function _wrSlides(d) {
             <div>${fav ? _wrBub(fav.displayName, 34, WR_MINT) : ""}<b style="font-size:${fav ? _wrNameSize(fav.displayName, 16, 13) : 16}px;">${fav ? _wrEsc(fav.displayName) : "–"}</b><span>Lieblingsprodukt</span></div>
         </div>
         ${_wrIn("wr-in", 1.3, `<div class="wr-say notail" style="max-width:none; margin-left:0; margin-top:14px; text-align:left;">${d.trashed === 0 ? "<b>Gertrud:</b> Keine Tipps. Du bist perfekt, so wie du bist." : "<b>Tipp fürs nächste Jahr:</b> " + _wrPickSeed(WR_TIPS, d.year * 31 + d.eaten * 7 + d.trashed)}</div>`)}
-        ${_wrIn("wr-btns", 1.6, `<button class="wr-btn" onclick="shareWrapped()">Teilen</button><button class="wr-btn ghost" onclick="closeWrapped()">Fertig</button>`)}` });
+        ${_wrIn("wr-btns", 1.6, `<button class="wr-btn" onclick="shareWrapped()">${zg ? "Typ teilen" : "Teilen"}</button><button class="wr-btn ghost" onclick="closeWrapped()">Fertig</button>`)}` });
     return S;
 }
 
@@ -16400,7 +16943,7 @@ function wrActivate(i) {
 function closeWrapped() {
     try { closeWrapped2(); } catch (e) {}
     let st = window._wr;
-    if (st) { st.alive = false; cancelAnimationFrame(st.raf); if (st.io) st.io.disconnect(); if (st.onKey) document.removeEventListener("keydown", st.onKey); }
+    if (st) { if (st.zUrl) { try { URL.revokeObjectURL(st.zUrl); } catch (e) {} } st.alive = false; cancelAnimationFrame(st.raf); if (st.io) st.io.disconnect(); if (st.onKey) document.removeEventListener("keydown", st.onKey); }
     window._wr = null;
     let ov = document.getElementById("wrappedOverlay");
     if (ov) ov.remove();
@@ -16489,7 +17032,7 @@ function _w2Data(year) {
     try { inPantry = pantry.filter(p => p && p.storedAt && new Date(p.storedAt).getFullYear() === year).length; } catch (e) {}
     d.added = d.total + inPantry;
     // Lieblingsprodukte: "gekauft" wird nicht gezaehlt, daher Verbrauch = gegessen + weggeworfen, pro Produkt zusammengefuehrt
-    d.fav = []; d.trash = []; d.eatSpent = 0;
+    d.fav = []; d.trash = []; d.eatSpent = 0; d.wG = 0; d.wMl = 0; d.wTop = null; d.streak = null; d.rec = null; d.ct = null; d.rfav = null; d.pop = null; d.cats = null; d.nut = null;
     try {
         let m = {};
         [["eaten", getTopProductsForYear(year, "eaten", 9999)], ["trashed", getTopProductsForYear(year, "trashed", 9999)]].forEach(pair => {
@@ -16502,6 +17045,14 @@ function _w2Data(year) {
         });
         d.fav = Object.values(m).map(x => { x.count = x.eaten + x.trashed; return x; }).sort((a, b) => b.count - a.count).slice(0, W2_FAV_MAX);
         d.eatSpent = Object.values(m).reduce((t, x) => t + (x.spentE || 0), 0);   // Warenwert der gegessenen Produkte (nur mit Preis)
+        try { let w = _w2WeightData(year); d.wG = w.g; d.wMl = w.ml; d.wTop = w.top; } catch (e) {}
+        try { d.streak = _w2StreakData(year); } catch (e) { d.streak = null; }
+        try { d.cats = _w2CatData(year); } catch (e) { d.cats = null; }
+        try { d.nut = _w2NutData(year); } catch (e) { d.nut = null; }
+        try { d.rec = _w2RecipeData(year); } catch (e) { d.rec = null; }
+        try { d.ct = _w2CookTimeData(year); } catch (e) { d.ct = null; }
+        try { d.rfav = _w2RecipeFavs(year); } catch (e) { d.rfav = null; }
+        d.pop = (window._w2PopC && window._w2PopC.code === myPersonCode) ? window._w2PopC.d : null;
         // Wegwerf-Hitliste: meiste Wuerfe zuerst, bei Gleichstand der hoehere Euro-Betrag
         d.trash = Object.values(m).filter(x => x.trashed > 0).sort((a, b) => (b.trashed - a.trashed) || (b.spentT - a.spentT)).slice(0, W2_FAV_MAX);
     } catch (e) {}
@@ -16607,7 +17158,7 @@ function _w2Slide(o) {
 }
 
 // ---------- Schritt-fuer-Schritt-Aufbau: bis welcher Screen ist das neue Wrapped fertig? ----------
-const W2_BUILD_STEP = 5;
+const W2_BUILD_STEP = 14;
 
 function _w2Stop() { let st = window._w2; if (st) { st.tok = (st.tok || 0) + 1; } }
 // Zaehler, der hochlaeuft. Bricht ab, sobald der Screen verlassen oder neu gestartet wird.
@@ -16861,7 +17412,8 @@ function _w2WasteSlide(d) {
     }
     let whole = Math.abs(pct - Math.round(pct)) < 0.05;
     let fmtP = v => (pct === 0 || whole || pct >= 10) ? String(Math.round(v)) : _wrDe(v, 1);
-    let head = d.trashed === 0 ? "Nichts landete im Müll" : pct <= 5 ? "Fast alles hast du gerettet" : pct <= 15 ? "Ein kleiner Teil ging verloren" : pct <= 30 ? "Da geht noch was" : "Hier liegt dein größtes Potenzial";
+    // Titel in drei Stufen: bis 10 % = Super, bis 25 % = geht besser, darueber = Luft nach oben
+    let head = pct <= 10 ? "Maschine!! Greta wäre stolz!" : pct <= 25 ? "Da ist noch Luft nach oben" : "Nächstes Jahr könntest du mal versuchen, das Essen zu essen";
     let say = d.trashed === 0 ? "Kein einziges Produkt im Müll. Das schaffen die wenigsten."
         : pct <= 5 ? "Fast nichts geht verloren. Respekt."
         : pct <= 50 ? "Etwa jedes " + Math.max(2, Math.round(100 / pct)) + ". Produkt landet bei dir im Müll."
@@ -16876,10 +17428,16 @@ function _w2WasteSlide(d) {
             ${share !== null ? `<div class="w2-mbar"><i data-w2m="${Math.max(3, share).toFixed(1)}"></i></div>` : ""}
             <div class="w2-pf tight"><div><span>Ø pro Monat</span><b>${_w2EurD(perMonth)}</b></div>${share !== null ? `<div><span>vom Warenwert</span><b>${_w2Pct(share)}</b></div>` : ""}</div></div>`
         : `<div class="w2-panel w2-wpan" id="w2Wm"><div class="w2-pl">Geld im Müll</div><div class="w2-pn">Trage beim Hinzufügen den Preis ein. Dann siehst du hier, wie viel Geld im Müll gelandet ist.</div></div>`;
-    let foot = "";
-    if (d.prev) { let pp = 100 - d.prev.saved; foot = `Vorjahr ${year - 1}: ${_w2Pct(pp)} ${_w2Delta(pct, pp, " Prozentpunkte", true)}`; }
-    else foot = "Noch kein Vorjahr zum Vergleichen – nächstes Jahr siehst du hier deine Entwicklung.";
-    if (d.wasted > 0) { try { let a = _wrNatAvg(d); foot += `<br>Zum Vergleich: Ø Deutschland ${_w2Eur(a.waste)} pro ${a.who}${a.partial ? " (anteilig bis heute)" : ""}.`; } catch (e) {} }
+    // Vorjahresvergleich: zwei schmale Balken + farbige Differenz (statt Text und Pille)
+    let pf = v => (Math.abs(v - Math.round(v)) < 0.05 || v >= 10) ? Math.round(v) + " %" : _wrDe(v, 1) + " %";
+    let foot = "Nächstes Jahr siehst du hier deine Entwicklung.";
+    if (d.prev) {
+        let pp = 100 - d.prev.saved, mx = Math.max(pct, pp, 15) / 0.85, diff = pct - pp, good = diff < 0;
+        let delta = Math.abs(diff) < 0.05 ? "<span></span>" : `<span class="w2-vj-d ${good ? "g" : "b"}">${good ? "▼" : "▲"} ${_wrDe(Math.abs(diff), 1)} Pkt.</span>`;
+        foot = `<div class="w2-vj">
+            <span class="y">${year - 1}</span><span class="tr"><i class="p" data-w2m="${(pp / mx * 100).toFixed(1)}"></i></span><span class="v">${pf(pp)}</span><span></span>
+            <span class="y">${year}</span><span class="tr"><i class="c" data-w2m="${(pct / mx * 100).toFixed(1)}"></i></span><span class="v">${pf(pct)}</span>${delta}</div>`;
+    }
     return _w2Slide({ key: "waste", tone: tone, noFace: true, kcls: "ln",
         kicker: "<span>Wegwurfquote</span><em></em>", head: head,
         body: `<div class="w2-wr">
@@ -16905,6 +17463,654 @@ function _w2WasteSlide(d) {
         } });
 }
 
+// ---------- Screen 6: Gewicht des Weggeworfenen (Vergleich mit Wasser) ----------
+// Nur Eintraege mit Mengenangabe (g, kg, ml, l oder Stueck mit bekanntem Stueckgewicht). 1 Liter zaehlt als 1 kg. Ergebnis ist ein Mindestwert.
+function _w2WeightData(year) {
+    let g = 0, ml = 0, top = null;
+    getTopProductsForYear(year, "trashed", 9999).forEach(x => {
+        let key = "", pw = null, isVol = false;
+        try { key = _pxKey(x.displayName); pw = _pxPieceWeight(key); isVol = _pxPieceType(key) === "volume"; } catch (e) {}
+        let pg = 0, pml = 0;
+        Object.keys(x.qty || {}).forEach(u => {
+            let q = x.qty[u], un = String(u).trim().toLowerCase();
+            if (un === "g") pg += q; else if (un === "kg") pg += q * 1000;
+            else if (un === "ml") pml += q; else if (un === "l") pml += q * 1000;
+            else if (pw) { if (isVol) pml += q * pw; else pg += q * pw; }
+        });
+        g += pg; ml += pml;
+        if (pg + pml > 0 && (!top || pg + pml > top.g)) top = { name: x.displayName, g: pg + pml };
+    });
+    return { g: g + ml, ml: ml, top: top };
+}
+let _w2VId = 0;
+const W2_VESSELS = {
+    bottle: { vb: "0 0 48 96", w: 36, wy: 6, wh: 90, body: "M17 6h14v14c0 5 14 9 14 22v44a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6V42c0-13 14-17 14-22z",
+              extra: '<rect x="16" y="1" width="16" height="6" rx="2" fill="rgba(255,255,255,.9)"/>' },
+    bucket: { vb: "0 0 64 76", w: 62, wy: 14, wh: 58, body: "M6 14h52l-5 54a5 5 0 0 1-5 4H16a5 5 0 0 1-5-4z",
+              extra: '<path d="M10 14C10 2 54 2 54 14" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.5" stroke-linecap="round"/>' },
+    tub:    { vb: "0 0 128 76", w: 100, wy: 20, wh: 46, body: "M6 20h116v14c0 20-11 32-30 32H36C17 66 6 54 6 34z",
+              extra: '<rect x="2" y="15" width="124" height="7" rx="3.5" fill="rgba(255,255,255,.9)"/><rect x="28" y="66" width="8" height="8" rx="2" fill="rgba(255,255,255,.75)"/><rect x="92" y="66" width="8" height="8" rx="2" fill="rgba(255,255,255,.75)"/>' }
+};
+function _w2Vessel(kind, frac, idx, cnt) {
+    let v = W2_VESSELS[kind], id = "w2cp" + (++_w2VId);
+    let w = kind === "tub" ? (cnt > 1 ? 150 : 200) : kind === "bucket" ? 104 : 54;
+    return `<svg class="w2-ves ${kind}" viewBox="${v.vb}" style="width:${w}px;--i:${idx};" aria-hidden="true"><defs><clipPath id="${id}"><path d="${v.body}"/></clipPath></defs>
+        <path d="${v.body}" fill="rgba(255,255,255,.1)"/>
+        <g clip-path="url(#${id})"><rect class="w2-wv" x="0" y="${v.wy}" width="128" height="${v.wh}" style="--f:${frac.toFixed(3)};"/></g>
+        <path d="${v.body}" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="2.5" stroke-linejoin="round"/>${v.extra}</svg>`;
+}
+function _w2WeightSlide(d) {
+    let kg = d.wG / 1000;
+    let kind = kg < 8 ? "bottle" : kg < 70 ? "bucket" : "tub", cap = kind === "bottle" ? 1 : kind === "bucket" ? 10 : 150;
+    let u = kg / cap, full = Math.floor(u + 1e-9), frac = u - full;
+    let fills = []; for (let i = 0; i < full; i++) fills.push(1);
+    if (frac >= 0.04) fills.push(frac);
+    let maxI = kind === "tub" ? 3 : 8, more = Math.max(0, Math.round(u) - maxI); fills = fills.slice(0, maxI);
+    let n2 = Math.max(2, Math.round(u));
+    let phrase = kind === "bottle" ? (kg < 0.85 ? "eine halbe 1-Liter-Flasche Wasser" : Math.round(kg) <= 1 ? "eine 1-Liter-Flasche Wasser" : Math.round(kg) + " Flaschen Wasser (je 1 Liter)")
+        : kind === "bucket" ? (u < 0.9 ? "fast ein voller Eimer Wasser (10 Liter)" : u < 1.15 ? "ein voller Eimer Wasser (10 Liter)" : "rund " + n2 + " volle Eimer Wasser (je 10 Liter)")
+        : (u < 0.35 ? "rund ein Drittel einer Badewanne voll Wasser" : u < 0.6 ? "eine halbe Badewanne voll Wasser" : u < 0.85 ? "rund drei Viertel einer Badewanne voll Wasser" : u < 1.15 ? "eine volle Badewanne Wasser (150 Liter)" : "rund " + n2 + " Badewannen voll Wasser");
+    let kgTxt = v => v < 10 ? _wrDe(v, 1) : String(Math.round(v));
+    let ves = fills.map((f, i) => _w2Vessel(kind, f, i, fills.length)).join("") + (more > 0 ? `<span class="w2-ves-more">+${more}</span>` : "");
+    let cells = "";
+    if (d.wMl >= 1000) cells += `<div><span>Flüssigkeit</span><b>${_wrDe(d.wMl / 1000, 1)} l</b></div>`;
+    return _w2Slide({ key: "weight", tone: _w2Tone("calm"), noFace: true, kcls: "ln", bg: "linear-gradient(172deg, #1d6f8c 0%, #175374 52%, #0e2f4f 100%)",
+        kicker: "<span>Auf der Waage</span><em></em>", head: "",
+        body: `<div class="w2-wn w2-wgn"><div class="w2-ct"><span id="w2Kg">0</span><small>kg</small></div><div class="w2-ct-u"><b>mindestens weggeworfen</b></div></div>
+            <div class="w2-ves-row" id="w2Ves">${ves}</div>
+            <div class="w2-ves-say">Das wiegt so viel wie ${phrase}.</div>
+            ${cells ? `<div class="w2-panel w2-wpan" id="w2Wp2"><div class="w2-pf tight">${cells}</div></div>` : ""}`,
+        foot: "Mindestwert aus deinen eingetragenen Mengen. 1 Liter zählt als 1 kg.",
+        enter: (sec) => {
+            _w2Stop();
+            let num = sec.querySelector("#w2Kg"), row = sec.querySelector("#w2Ves"), pan = sec.querySelector("#w2Wp2");
+            row.classList.remove("on"); if (pan) pan.classList.remove("show");
+            _w2Later(() => row.classList.add("on"), 350);
+            _w2Later(() => _w2Count(num, kg, 1500, 0, kgTxt, () => _w2Later(() => { if (pan) pan.classList.add("show"); }, 400)), 450);
+        } });
+}
+
+// ---------- Screen 7: Serie ohne Muell + muellfreie Monate ----------
+// Basis ist das Tagesprotokoll der Abzeichen (_bgLoad, ca. 430 Tage). Ein Lauf zaehlt von der ersten bis zur letzten aktiven Tag
+// (gegessen/gekocht), damit Tage ohne App-Nutzung keine Serie vortaeuschen. Aktiv: mind. 1 von 4 Tagen im Lauf.
+function _w2StreakData(year) {
+    let o = _bgLoad(); if (!o || !o.days) return null;
+    let now = new Date(); now.setHours(12, 0, 0, 0);
+    let start = new Date(year, 0, 1, 12), end = new Date(year, 11, 31, 12); if (end > now) end = now;
+    let since = new Date((o.since || "") + "T12:00:00"); if (!isNaN(since) && since > start) start = since;
+    if (start > end) return null;
+    let best = null, cur = null, mon = {};
+    let close = (trashDay) => {
+        if (cur && cur.first) {
+            let span = Math.round((cur.last - cur.first) / 86400000) + 1;
+            if (cur.act >= Math.max(3, Math.ceil(span / 4)) && (!best || span > best.len)) best = { len: span, from: cur.first, to: cur.last, endedOn: trashDay ? new Date(trashDay) : null };
+        }
+        cur = null;
+    };
+    for (let t = new Date(start); t <= end; t.setDate(t.getDate() + 1)) {
+        let r = o.days[_bgDayKey(t)] || {}, tr = (r.trashed || 0) > 0, act = (r.eaten || 0) > 0 || (r.cooked || 0) > 0, m = t.getMonth();
+        if (!mon[m]) mon[m] = { act: 0, trash: 0 };
+        if (act) mon[m].act++;
+        if (tr) mon[m].trash++;
+        if (tr) { close(t); continue; }
+        if (!cur) cur = { first: null, last: null, act: 0 };
+        if (act) { if (!cur.first) cur.first = new Date(t); cur.last = new Date(t); cur.act++; }
+    }
+    close(null);
+    // laeuft die Serie noch? (Lauf reicht bis heute bzw. letzten Tag und kein Wegwurf danach)
+    if (best && !best.endedOn) best.endedOn = null;
+    let runningMonth = (year === now.getFullYear()) ? now.getMonth() : -1;
+    let months = [];
+    for (let m = 0; m < 12; m++) {
+        let x = mon[m];
+        months.push(!x || x.act < 1 ? "off" : x.trash > 0 ? "trash" : m === runningMonth ? "run" : x.act >= 3 ? "free" : "off");
+    }
+    return { len: best ? best.len : 0, endedOn: best ? best.endedOn : null, unit: best ? Math.max(1, Math.ceil(best.len / 140)) : 1, months: months, free: months.filter(s => s === "free").length };
+}
+function _w2StreakSlide(d) {
+    let s = d.streak, N = Math.ceil(s.len / s.unit), cell = N <= 16 ? 36 : N <= 40 ? 28 : N <= 84 ? 22 : 17;
+    let head = s.len >= 60 ? "Eines Tages will ich auch so konsequent sein wie du.." : s.len >= 28 ? "Ein ganzer Monat ohne Müll" : s.len >= 14 ? "Zwei Wochen am Stück ohne Müll" : s.len >= 7 ? "Eine ganze Woche ohne Müll" : "Naja.. immerhin etwas";
+    let say = s.free > 0 ? (s.free === 1 ? "Und ein Monat blieb komplett müllfrei." : s.free + " Monate blieben komplett müllfrei.") : "Ein ganzer müllfreier Monat? Das ist dein Ziel fürs nächste Jahr.";
+    let tiles = ""; for (let i = 0; i < N; i++) tiles += "<i></i>";
+    if (s.endedOn) tiles += `<i class="x" aria-hidden="true">×</i>`;
+    let endTxt = s.endedOn ? `Am ${s.endedOn.getDate()}. ${WR_MONTHS[s.endedOn.getMonth()]} hat der Müll gewonnen.` : "Und die Serie läuft noch!";
+    let chips = s.months.map((st, m) => `<span class="w2-mc ${st}" style="--i:${m};">${WR_MONTHS_SHORT[m]}</span>`).join("");
+    return _w2Slide({ key: "streak", tone: _w2Tone("good"), noFace: true, kcls: "ln",
+        kicker: "<span>Deine Serie</span><em></em>", head: head,
+        body: `<div class="w2-wn w2-sgn"><div class="w2-ct"><span id="w2Sn">0</span><small>Tage</small></div><div class="w2-ct-u"><b>am Stück nichts weggeworfen</b>${s.unit > 1 ? `<br><span>1 Kachel = ${s.unit} Tage</span>` : ""}</div></div>
+            <div class="w2-sg" id="w2Sg" style="--cell:${cell}px;">${tiles}</div>
+            <div class="w2-sg-end w2-fv" id="w2Se">${endTxt}</div>
+            <div class="w2-mm w2-fv" id="w2Mm"><div class="w2-pl">Müllfreie Monate · <b>${s.free}</b></div><div class="w2-mrow">${chips}</div></div>`,
+        say: say, foot: "Müllfrei = mindestens 3 aktive Tage und nichts weggeworfen.",
+        enter: (sec) => {
+            _w2Stop();
+            let tl = Array.from(sec.querySelectorAll("#w2Sg i:not(.x)")), xt = sec.querySelector("#w2Sg i.x"), num = sec.querySelector("#w2Sn");
+            let endEl = sec.querySelector("#w2Se"), mm = sec.querySelector("#w2Mm");
+            tl.forEach(t => t.classList.remove("on")); if (xt) xt.classList.remove("on");
+            endEl.classList.remove("show"); mm.classList.remove("show"); num.textContent = "0";
+            let reduce = false; try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+            let finish = () => {
+                num.textContent = String(s.len);
+                _w2Later(() => { if (xt) xt.classList.add("on"); endEl.classList.add("show"); }, 350);
+                _w2Later(() => mm.classList.add("show"), 1300);
+            };
+            if (reduce) { tl.forEach(t => t.classList.add("on")); finish(); return; }
+            let D = Math.max(1700, Math.min(4300, 500 + N * 55));
+            _w2Later(() => {
+                let st = window._w2, tok = st.tok, t0 = null, shown = 0;
+                let step = ts => {
+                    if (!window._w2 || window._w2.tok !== tok) return;
+                    if (t0 === null) t0 = ts;
+                    let p = Math.min(1, (ts - t0) / D), k = p >= 1 ? N : Math.floor(Math.pow(p, 1.7) * N);
+                    for (; shown < k; shown++) tl[shown].classList.add("on");
+                    num.textContent = String(Math.min(s.len, Math.round(shown * s.unit)));
+                    if (p < 1) requestAnimationFrame(step); else finish();
+                };
+                requestAnimationFrame(step);
+            }, 500);
+        } });
+}
+
+
+// ---------- Screen 8: Rezepte - neu gespeichert, davon gekocht, wie oft ----------
+// Das Anlege-Datum steckt in der Rezept-ID (genRecipeId: "r" + Date.now() in Basis 36 + Zufall). Rezepte mit anderer ID-Form zaehlen nicht als "neu".
+// Gekocht = Kochmodus (wrLog.cooks) oder Tagebuch-Eintrag mit Rezept (nutritionLog), pro Rezept und Tag hoechstens einmal aus dem Tagebuch.
+function _w2RecCreated(id) {
+    let m = /^r([0-9a-z]{8})/.exec(String(id || "")); if (!m) return null;
+    let t = parseInt(m[1], 36);
+    return (t > 1.4e12 && t < 4e12) ? t : null;
+}
+function _w2CookCounts(year) {
+    let cnt = {}, seen = {}, all = 0, names = {};
+    ((wrLog && wrLog.cooks) || []).forEach(c => {
+        if (!c || new Date(c.t).getFullYear() !== year) return;
+        all++;
+        if (c.id) { cnt[c.id] = (cnt[c.id] || 0) + 1; names[c.id] = c.n; seen[c.id + "|" + _dateKey(new Date(c.t))] = true; }
+    });
+    try {
+        Object.keys(nutritionLog || {}).forEach(dk => {
+            if (dk.slice(0, 4) !== String(year)) return;
+            let k0 = _dateKey(new Date(dk + "T12:00:00"));
+            (nutritionLog[dk] || []).forEach(en => {
+                if (!en || !en.rid || seen[en.rid + "|" + k0]) return;
+                seen[en.rid + "|" + k0] = true; cnt[en.rid] = (cnt[en.rid] || 0) + 1; all++;
+                if (!names[en.rid] && en.name) names[en.rid] = String(en.name).replace(/ \([^)]*\)$/, "");
+            });
+        });
+    } catch (e) {}
+    return { cnt: cnt, all: all, names: names };
+}
+// Lieblingsrezepte: die fuenf am haeufigsten gekochten Rezepte des Jahres (alle Rezepte, nicht nur neue)
+function _w2RecipeFavs(year) {
+    let cc = _w2CookCounts(year), list = Array.isArray(recipes) ? recipes : [], byId = {};
+    list.forEach(r => { if (r && r.id) byId[r.id] = r; });
+    let out = Object.keys(cc.cnt).map(id => { let r = byId[id]; return { id: id, name: r ? r.name : cc.names[id], c: cc.cnt[id], img: r ? (r.image || "") : "" }; })
+        .filter(x => x.name).sort((a, b) => (b.c - a.c) || String(a.name).localeCompare(String(b.name), "de"));
+    return out.slice(0, 5);
+}
+function _w2RecipeData(year) {
+    let list = Array.isArray(recipes) ? recipes : [], cc = _w2CookCounts(year), cnt = cc.cnt, all = cc.all;
+    let added = list.filter(r => r && r.id).map(r => ({ name: r.name, id: r.id, t: _w2RecCreated(r.id), c: cnt[r.id] || 0 }))
+        .filter(x => x.t && new Date(x.t).getFullYear() === year).sort((a, b) => a.t - b.t);
+    if (!added.length) return null;
+    let lvOf = c => c <= 0 ? 0 : c === 1 ? 1 : c <= 3 ? 2 : 3;
+    let lv = [0, 0, 0, 0], cooked = 0, top = null;
+    added.forEach(x => { let l = lvOf(x.c); lv[l]++; if (l > 0) cooked++; if (x.c > 0 && (!top || x.c > top.c)) top = x; });
+    // Mehr als 84 Punkte passen nicht auf den Screen: dann steht ein Punkt fuer mehrere Rezepte (leuchtet nach dem am haeufigsten gekochten)
+    let unit = Math.max(1, Math.ceil(added.length / 84)), dots = [];
+    for (let i = 0; i < added.length; i += unit) dots.push(Math.max.apply(null, added.slice(i, i + unit).map(x => lvOf(x.c))));
+    return { added: added.length, cooked: cooked, share: cooked / added.length * 100, lv: lv, dots: dots, unit: unit, all: all, top: top };
+}
+function _w2RecipeSlide(d) {
+    let r = d.rec, N = r.dots.length, cell = N <= 24 ? 30 : N <= 48 ? 24 : 19, sh = r.share;
+    let say = r.cooked === 0 ? "Noch nichts davon gekocht. Eines dieser Rezepte wartet garantiert schon auf dich."
+        : sh < 25 ? "Sammeln ist leichter als Kochen. Das nächste Rezept könnte deins sein."
+        : sh < 50 ? "Ein ordentlicher Teil kam schon auf den Herd. Der Rest wartet geduldig."
+        : sh < 75 ? "Mehr als die Hälfte schon gekocht. Dein Kochbuch lebt."
+        : "Fast alles gekocht, was du speicherst. Das schaffen die wenigsten.";
+    let dots = r.dots.map(l => `<i class="l${l}"></i>`).join("");
+    let L = r.lv, pct = Math.round(sh);
+    let leg = `<span><i class="l0"></i>nie <b>${L[0]}</b></span><span><i class="l1"></i>1× <b>${L[1]}</b></span><span><i class="l2"></i>2–3× <b>${L[2]}</b></span><span><i class="l3"></i>4×+ <b>${L[3]}</b></span>`;
+    let cells = "";
+    if (r.top) cells += `<div><span>Neuer Liebling</span><b style="display:block;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${_wrEsc(r.top.name)} · ${r.top.c}×</b></div>`;
+    cells += `<div><span>Kochvorgänge ${d.year}</span><b>${r.all}×</b></div>`;
+    return _w2Slide({ key: "recipes", tone: _w2Tone("warn"), noFace: true, kcls: "ln", bg: "linear-gradient(172deg, #c4622d 0%, #9b3f2a 50%, #5a2335 100%)",
+        kicker: "<span>Deine Rezepte</span><em></em>", head: "",
+        body: `<div class="w2-wn w2-sgn"><div class="w2-ct"><span id="w2Rn">0</span></div><div class="w2-ct-u"><b>neue Rezepte gespeichert</b><br><span>in ${d.year}${r.unit > 1 ? " · 1 Punkt = " + r.unit + " Rezepte" : ""}</span></div></div>
+            <div class="w2-rg" id="w2Rg" style="--cell:${cell}px;">${dots}</div>
+            <div class="w2-panel w2-wpan" id="w2Rp"><div class="w2-pl">Davon schon gekocht</div>
+                <div class="w2-pv"><span id="w2Rc">0</span> <small>von ${r.added} · ${pct} %</small></div>
+                <div class="w2-mbar"><i data-w2m="${Math.max(3, sh).toFixed(1)}"></i></div>
+                <div class="w2-rleg">${leg}</div>
+                <div class="w2-pf tight">${cells}</div></div>`,
+        say: say,
+        enter: (sec) => {
+            _w2Stop();
+            let tl = Array.from(sec.querySelectorAll("#w2Rg i")), num = sec.querySelector("#w2Rn"), pan = sec.querySelector("#w2Rp"), cEl = sec.querySelector("#w2Rc");
+            tl.forEach(t => t.classList.remove("on", "lit")); pan.classList.remove("show"); num.textContent = "0"; cEl.textContent = "0";
+            sec.querySelectorAll("[data-w2m]").forEach(el => { el.style.width = "0"; });
+            let reduce = false; try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+            let lit = tl.map((t, i) => i).filter(i => r.dots[i] > 0);
+            let showPanel = () => {
+                num.textContent = String(r.added);
+                pan.classList.add("show");
+                _w2Count(cEl, r.cooked, 1300, 350, v => String(Math.round(v)));
+                _w2Later(() => sec.querySelectorAll("[data-w2m]").forEach(el => { el.style.width = el.dataset.w2m + "%"; }), 350);
+                let gap = Math.max(25, Math.min(110, 1500 / Math.max(1, lit.length)));
+                lit.forEach((ix, k) => _w2Later(() => { tl[ix].className = "on lit l" + r.dots[ix]; }, 500 + k * gap));
+            };
+            if (reduce) { tl.forEach((t, i) => { t.classList.add("on"); if (r.dots[i] > 0) t.classList.add("lit"); }); num.textContent = String(r.added); cEl.textContent = String(r.cooked); pan.classList.add("show"); sec.querySelectorAll("[data-w2m]").forEach(el => { el.style.width = el.dataset.w2m + "%"; }); return; }
+            let D = Math.max(1100, Math.min(2800, 500 + N * 45));
+            _w2Later(() => {
+                let st = window._w2, tok = st.tok, t0 = null, shown = 0;
+                let step = ts => {
+                    if (!window._w2 || window._w2.tok !== tok) return;
+                    if (t0 === null) t0 = ts;
+                    let p = Math.min(1, (ts - t0) / D), k = p >= 1 ? N : Math.floor(Math.pow(p, 1.4) * N);
+                    for (; shown < k; shown++) tl[shown].classList.add("on");
+                    num.textContent = String(Math.min(r.added, Math.round(shown * r.unit)));
+                    if (p < 1) requestAnimationFrame(step); else _w2Later(showPanel, 350);
+                };
+                requestAnimationFrame(step);
+            }, 400);
+        } });
+}
+
+// ---------- Screen 9: Kochzeit - durchschnittliche Uhrzeit, Stundenverlauf, Wochentag ----------
+// Nur Kochvorgaenge aus dem Kochmodus (wrLog.cooks) haben eine Uhrzeit. Durchschnitt = Kreismittel ueber die 24 Stunden,
+// damit Kochen um 23:30 und um 00:30 nicht als "Mittag" gemittelt wird.
+function _w2CookTimeData(year) {
+    let hrs = new Array(24).fill(0), wd = new Array(7).fill(0), n = 0, sx = 0, sy = 0, ms = [];
+    ((wrLog && wrLog.cooks) || []).forEach(c => {
+        if (!c) return;
+        let t = new Date(c.t); if (t.getFullYear() !== year) return;
+        let m = t.getHours() * 60 + t.getMinutes(), a = m / 1440 * 2 * Math.PI;
+        hrs[t.getHours()]++; wd[(t.getDay() + 6) % 7]++; n++; sx += Math.cos(a); sy += Math.sin(a); ms.push(m);
+    });
+    if (!n) return null;
+    let R = Math.sqrt(sx * sx + sy * sy) / n, ang = Math.atan2(sy, sx); if (ang < 0) ang += 2 * Math.PI;
+    let avg = Math.round(ang / (2 * Math.PI) * 1440) % 1440;
+    // frueh/spaet: der Tag beginnt hier um 04:00, damit 01:30 als "spaet" gilt und nicht als "frueh"
+    let sh = ms.map(m => (m - 240 + 1440) % 1440), early = (Math.min.apply(null, sh) + 240) % 1440, late = (Math.max.apply(null, sh) + 240) % 1440;
+    return { n: n, hrs: hrs, wd: wd, avg: avg, R: R, early: early, late: late, pkH: hrs.indexOf(Math.max.apply(null, hrs)), pkD: wd.indexOf(Math.max.apply(null, wd)), weekend: (wd[5] + wd[6]) / n };
+}
+function _w2Hm(m) { m = Math.round(m) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }
+function _w2CookType(h) {
+    if (h < 5) return { name: "Nachteule", say: "Der Herd glüht, wenn alle anderen schlafen.", bg: "#26306b 0%, #1a2150 52%, #0c1030 100%" };
+    if (h < 11) return { name: "Der frühe Vogel fängt den Wurm", say: "Du bist am Herd, bevor andere den Wecker verflucht haben.", bg: "#d98a4a 0%, #b5604a 52%, #5d3556 100%" };
+    if (h < 14) return { name: "Mittags-Koch", say: "Wenn die Sonne am höchsten steht, duftet es bei dir.", bg: "#b9832a 0%, #8f5a26 52%, #54301f 100%" };
+    if (h < 17) return { name: "Nachmittags-Koch", say: "Für dich ist Kaffeezeit auch Kochzeit.", bg: "#c98a2e 0%, #a2562f 52%, #5b2d3a 100%" };
+    if (h < 21) return { name: "Feierabend-Chef", say: "Kaum ist die Tür zu, steht schon der Topf auf dem Herd.", bg: "#c0523a 0%, #8a3a55 52%, #3f2552 100%" };
+    if (h < 23) return { name: "Nachteule", say: "Andere bestellen um diese Zeit. Du kochst.", bg: "#4a3a8a 0%, #2f2a6a 52%, #151a45 100%" };
+    return { name: "Nachteule", say: "Der Herd glüht, wenn alle anderen schlafen.", bg: "#26306b 0%, #1a2150 52%, #0c1030 100%" };
+}
+function _w2CookTimeSlide(d) {
+    let c = d.ct, typ = _w2CookType(c.avg / 60), spread = c.R < 0.3;
+    let DAYS_ON = ["montags", "dienstags", "mittwochs", "donnerstags", "freitags", "samstags", "sonntags"];
+    let head = spread ? "Bei dir gibt es keine feste Kochzeit" : typ.name;
+    let say = spread ? "Mal früh, mal spät: Dein Herd hat keinen Feierabend."
+        : c.weekend >= 0.55 ? "Der Herd gehört bei dir dem Wochenende. " + typ.say
+        : c.weekend <= 0.2 ? "Kochen ist bei dir Alltag, kein Event. " + typ.say : typ.say;
+    let maxH = Math.max.apply(null, c.hrs), maxD = Math.max.apply(null, c.wd);
+    let bars = c.hrs.map((v, h) => `<i${h === c.pkH ? ' class="pk"' : ""} style="--n:${h};" data-q="${v > 0 ? Math.max(6, Math.round(v / maxH * 100)) : 0}"></i>`).join("");
+    let x = c.avg / 1440 * 100, side = x < 16 ? " l" : x > 84 ? " r" : "";
+    let wdc = WR_DAYS_SHORT.map((nm, i) => `<div class="w2-wdc${i === c.pkD ? " hi" : ""}"><div class="t"><i data-q="${c.wd[i] > 0 ? Math.max(8, Math.round(c.wd[i] / maxD * 100)) : 0}"></i></div><small>${nm}</small></div>`).join("");
+    let dayTxt = c.wd[c.pkD] + "× " + DAYS_ON[c.pkD];
+    return _w2Slide({ key: "cooktime", tone: _w2Tone("warn"), noFace: true, kcls: "ln", bg: "linear-gradient(172deg, " + typ.bg + ")",
+        kicker: "<span>Deine Kochzeit</span><em></em>", head: head,
+        body: `<div class="w2-wn w2-sgn"><div class="w2-ct"><span id="w2Tm">00:00</span><small>Uhr</small></div><div class="w2-ct-u"><b>kochst du im Schnitt</b><br><span>aus ${c.n} Kochvorgängen</span></div></div>
+            <div class="w2-panel w2-wpan" id="w2Tp"><div class="w2-pl">Wann es bei dir zischt</div>
+                <div class="w2-hr"><div class="w2-hrb">${bars}</div>
+                    <div class="w2-hrpin${side}" id="w2Pin" style="--x:${x.toFixed(2)}%;"><span>Ø ${_w2Hm(c.avg)}</span></div>
+                    <div class="w2-hrax"><span>0</span><span>6</span><span>12</span><span>18</span><span>24 Uhr</span></div></div>
+                <div class="w2-pl" style="margin-top:16px;">Dein Kochtag · <b style="opacity:1;">${WR_DAYS[c.pkD]}</b> <span style="opacity:.8;text-transform:none;letter-spacing:0;">(${dayTxt})</span></div>
+                <div class="w2-wdr">${wdc}</div>
+                <div class="w2-pf tight"><div><span>Frühester Kochstart</span><b>${_w2Hm(c.early)} Uhr</b></div><div><span>Spätester Kochstart</span><b>${_w2Hm(c.late)} Uhr</b></div></div></div>`,
+        say: say,
+        enter: (sec) => {
+            _w2Stop();
+            let tm = sec.querySelector("#w2Tm"), pan = sec.querySelector("#w2Tp"), pin = sec.querySelector("#w2Pin");
+            pan.classList.remove("show"); pin.classList.remove("on");
+            sec.querySelectorAll("[data-q]").forEach(el => { el.style.height = "0"; });
+            let grow = () => sec.querySelectorAll("[data-q]").forEach(el => { el.style.height = el.dataset.q + "%"; });
+            let reduce = false; try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+            if (reduce) { tm.textContent = _w2Hm(c.avg); pan.classList.add("show"); pin.classList.add("on"); grow(); return; }
+            // die Uhr laeuft von 00:00 bis zur Durchschnittszeit; danach wachsen die Stundenbalken und der Pin faellt ein
+            _w2Count(tm, c.avg, 2000, 350, v => _w2Hm(v), () => _w2Later(() => { pan.classList.add("show"); _w2Later(grow, 250); _w2Later(() => pin.classList.add("on"), 1100); }, 250));
+        } });
+}
+
+// ---------- Screen 10: Lieblingsrezepte (Top 3 als Foto-Karten, kaum Text) ----------
+const W2_FLAME = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.2 4.2-3.4 5.6-3.4 10a3.4 3.4 0 0 0 6.8 0c0-1.1-.4-2-1-2.9 3.2 1.2 5.2 4.1 5.2 7.4a7.6 7.6 0 0 1-15.2 0C4.4 8.1 12 7.2 12 2z" fill="currentColor"/></svg>`;
+function _w2RecPic(f) {
+    let ini = _wrEsc(String(f.name || "?").trim().charAt(0).toUpperCase()).replace(/'/g, "");
+    let ok = false; try { ok = !!f.img && hasRealImage(f.img); } catch (e) {}
+    if (!ok) return `<span class="w2-rfi">${ini}</span>`;
+    let src = "", pid = ""; try { src = imgSrcFor(f.img); pid = photoRefId(f.img); } catch (e) {}
+    return `<img src="${src}" data-photo-id="${pid}" alt="" draggable="false" onerror="this.outerHTML='<span class=&quot;w2-rfi&quot;>${ini}</span>'">`;
+}
+function _w2RecipeFavSlide(d) {
+    let f = d.rfav.filter((x, i) => i === 0 || x.c >= 2), more = f.slice(3, 5);
+    let card = (x, i) => `<div class="w2-rfc p${i + 1}" data-rank="${i + 1}">
+        <div class="w2-rfp">${_w2RecPic(x)}</div>
+        ${i === 0 ? `<span class="w2-rfcr">${W2_CROWN}</span>` : `<span class="w2-rfno">${i + 1}</span>`}
+        <div class="w2-rfm"><span class="w2-rfn">${_wrEsc(x.name)}</span><span class="w2-rfx">${W2_FLAME}<b data-cnt="${x.c}">0</b>×</span></div></div>`;
+    let rest = f.slice(1, 3);
+    let list = more.map((x, j) => `<div class="w2-rfl"><span class="w2-rfl-n">${j + 4}</span><span class="w2-rfl-p">${_w2RecPic(x)}</span><span class="w2-rfl-t">${_wrEsc(x.name)}</span><span class="w2-rfl-c">${x.c}×</span></div>`).join("");
+    let body = `<div class="w2-rf">${card(f[0], 0)}${rest.length ? `<div class="w2-rfr${rest.length === 1 ? " one" : ""}">${rest.map((x, j) => card(x, j + 1)).join("")}</div>` : ""}${list ? `<div class="w2-rfs" id="w2Rfs">${list}</div>` : ""}</div>`;
+    return _w2Slide({ key: "recfav", tone: _w2Tone("warn"), noFace: true, kcls: "ln", bg: "linear-gradient(172deg, #a63a5a 0%, #7a2a52 52%, #3f1a3f 100%)",
+        kicker: "<span>Deine Lieblingsrezepte</span><em></em>", head: "", body: body,
+        enter: (sec) => {
+            _w2Stop();
+            let cards = Array.from(sec.querySelectorAll(".w2-rfc")), lst = sec.querySelector("#w2Rfs");
+            if (lst) lst.classList.remove("show");
+            cards.forEach(c => { c.classList.remove("show"); let b = c.querySelector("b[data-cnt]"); if (b) b.textContent = "0"; });
+            let seq = cards.slice().sort((a, b) => b.dataset.rank - a.dataset.rank), t = 450;
+            seq.forEach(c => {
+                let win = c.dataset.rank === "1", at = t + (win ? 200 : 0);
+                _w2Later(() => {
+                    c.classList.add("show");
+                    let b = c.querySelector("b[data-cnt]"), n = +b.dataset.cnt;
+                    _w2Count(b, n, n > 30 ? 1500 : 1000, 250, v => String(Math.round(v)));
+                }, at);
+                t += 650;
+            });
+            if (lst) _w2Later(() => lst.classList.add("show"), t + 250);
+        } });
+}
+
+// ---------- Screens 11-13: Beliebtheit der veroeffentlichten Rezepte ----------
+// Quelle: Firestore (recipeSaves = Speicherungen, recipeRatings = Sterne). Beides sind Gesamtwerte seit Beginn, nicht nur 2026.
+// Eigene Bewertungen der eigenen Rezepte zaehlen nicht. Geladen wird vorab (openWrapped2), die Slides lesen nur den Cache.
+const W2_POP_TTL = 10 * 60 * 1000;
+const W2_BOOKMARK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4.2L6 21V4.5a1 1 0 0 1 1-1z" fill="currentColor"/></svg>`;
+const W2_STAR = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4L2.8 9.5l6.4-.9z" fill="currentColor"/></svg>`;
+function _w2PopLoad() {
+    let c = window._w2PopC;
+    if (c && c.code === myPersonCode && Date.now() - c.at < W2_POP_TTL) return Promise.resolve(c.d);
+    if (window._w2PopP) return window._w2PopP;
+    let own = []; try { own = recipes.filter(_recipePublishedByMe); } catch (e) {}
+    if (!own.length || !syncCode || !initFirebase()) return Promise.resolve(null);
+    let me = String(myPersonCode || "").replace(/[.$#\[\]\/]/g, "_"), seen = {}, jobs = [];
+    own.forEach(r => {
+        let docId = communityRatingDocId({ code: _recipePubCode(r), id: _normalizedRecipeKey(r.name) });
+        if (seen[docId]) return; seen[docId] = true;
+        let sv = withTimeout(syncDb.collection("recipeSaves").doc(docId).get(), 6000).then(d => (d.exists && d.data().count) || 0).catch(() => 0);
+        let rt = withTimeout(syncDb.collection("recipeRatings").doc(docId).get(), 6000).then(d => (d.exists && d.data()) || {}).catch(() => ({}));
+        jobs.push(Promise.all([sv, rt]).then(([saves, data]) => {
+            let dist = [0, 0, 0, 0, 0], likes = 0;
+            Object.keys(data.ratings || {}).forEach(k => { let v = data.ratings[k]; if (k === me || typeof v !== "number" || v < 1) return; dist[Math.min(5, Math.round(v)) - 1]++; });
+            Object.keys(data.reviews || {}).forEach(k => { let rv = data.reviews[k]; if (k !== me && rv && rv.likes) likes += Object.keys(rv.likes).length; });
+            let n = dist.reduce((a, b) => a + b, 0), sum = dist.reduce((a, b, i) => a + b * (i + 1), 0);
+            return { name: r.name, image: r.image || "", saves: saves, dist: dist, n: n, avg: n ? sum / n : 0, likes: likes };
+        }));
+    });
+    let tot = withTimeout(syncDb.collection("users").doc(myPersonCode).get(), 6000).then(d => (d.exists && d.data().totalSaves) || 0).catch(() => 0);
+    window._w2PopP = Promise.all([Promise.all(jobs), tot]).then(([list, totalSaves]) => {
+        window._w2PopP = null;
+        let dist = [0, 0, 0, 0, 0], likes = 0, sumSaves = 0;
+        list.forEach(x => { x.dist.forEach((v, i) => { dist[i] += v; }); likes += x.likes; sumSaves += x.saves; });
+        let n = dist.reduce((a, b) => a + b, 0), avg = n ? dist.reduce((a, b, i) => a + b * (i + 1), 0) / n : 0;
+        let saves = Math.max(totalSaves | 0, sumSaves);
+        list.sort((a, b) => (b.saves + b.n * 2) - (a.saves + a.n * 2) || b.avg - a.avg);
+        let d = { own: list.length, saves: saves, n: n, avg: avg, dist: dist, likes: likes, points: saves + n, list: list };
+        window._w2PopC = { at: Date.now(), code: myPersonCode, d: d };
+        return d;
+    }).catch(e => { window._w2PopP = null; return null; });
+    return window._w2PopP;
+}
+
+// Titel-Leiter: Stimmen = Speicherungen + Bewertungen
+const W2_POP_LADDER = [
+    { min: 0,    name: "Geheimtipp",    say: "Noch weiß es keiner. Gut so?" },
+    { min: 1,    name: "Hobbykoch",     say: "Die ersten Fans sind da." },
+    { min: 10,   name: "Küchenheld",    say: "Dein Name macht die Runde." },
+    { min: 30,   name: "Food-Blogger",  say: "Fehlt nur noch das Ringlicht." },
+    { min: 100,  name: "Chefkoch",      say: "Bei dir schreibt die Community mit." },
+    { min: 300,  name: "Sternekoch",    say: "Tisch reservieren? Nur noch Monate im Voraus." },
+    { min: 1000, name: "Küchenlegende", say: "Die Community kocht nach deiner Pfeife." }
+];
+function _w2PopRank(points) { let r = 0; W2_POP_LADDER.forEach((t, i) => { if (points >= t.min) r = i; }); return r; }
+
+// Screen 11: Speicherungen + Bewertungen zaehlen hoch, danach faellt der Titel, darunter die Leiter
+function _w2PopSlide(d) {
+    let p = d.pop, L = W2_POP_LADDER.length, rk = _w2PopRank(p.points), tier = W2_POP_LADDER[rk], nxt = W2_POP_LADDER[rk + 1];
+    let big = Math.max(String(p.saves).length, String(p.n).length) >= 4, tl = tier.name.length, tsz = tl <= 9 ? 50 : tl <= 12 ? 42 : 34;
+    let dots = W2_POP_LADDER.map((t, i) => `<i class="${i < rk ? "pass" : i === rk ? "cur" : ""}" data-i="${i}" style="--x:${(i / (L - 1) * 100).toFixed(2)}%;"></i>`).join("");
+    let hint = nxt ? `Noch <b>${nxt.min - p.points}</b> ${nxt.min - p.points === 1 ? "Stimme" : "Stimmen"} bis <b>${nxt.name}</b>` : "Höchste Stufe erreicht";
+    return _w2Slide({ key: "pop", tone: _w2Tone("good"), noFace: true, kcls: "ln", bg: "linear-gradient(172deg, #3b4fc4 0%, #2d3a99 52%, #1a1f5a 100%)",
+        kicker: "<span>Deine Community</span><em></em>", head: "",
+        body: `<div class="w2-pc"><div class="w2-pcn"><span class="ic">${W2_BOOKMARK}</span><b id="w2PSv" class="${big ? "sm" : ""}">0</b><em>Speicherungen</em></div>
+                <div class="w2-pcn"><span class="ic">${W2_STAR}</span><b id="w2PRt" class="${big ? "sm" : ""}">0</b><em>Bewertungen</em></div></div>
+            <div class="w2-ptt" id="w2PTt"><b style="font-size:${tsz}px;">${_wrEsc(tier.name)}</b><span>${_wrEsc(tier.say)}</span></div>
+            <div class="w2-trk" id="w2Trk"><div class="w2-trk-l"><i id="w2TrkF"></i></div>${dots}</div>
+            <div class="w2-hint" id="w2Hint">${hint}</div>`,
+        enter: (sec) => {
+            _w2Stop();
+            let sv = sec.querySelector("#w2PSv"), rt = sec.querySelector("#w2PRt"), tt = sec.querySelector("#w2PTt"), trk = sec.querySelector("#w2Trk"), fill = sec.querySelector("#w2TrkF"), hn = sec.querySelector("#w2Hint");
+            let dd = Array.from(sec.querySelectorAll(".w2-trk > i[data-i]"));
+            tt.classList.remove("show"); trk.classList.remove("show"); hn.classList.remove("show"); fill.style.width = "0";
+            dd.forEach(x => x.classList.remove("lit"));
+            let fillTo = (rk / (L - 1) * 100) + "%", reduce = false; try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+            let ix = v => String(Math.round(v));
+            if (reduce) { sv.textContent = ix(p.saves); rt.textContent = ix(p.n); tt.classList.add("show"); trk.classList.add("show"); hn.classList.add("show"); fill.style.width = fillTo; dd.forEach((x, i) => { if (i <= rk) x.classList.add("lit"); }); return; }
+            _w2Count(sv, p.saves, 1500, 350, ix);
+            _w2Count(rt, p.n, 1500, 350, ix);
+            _w2Later(() => tt.classList.add("show"), 2150);
+            _w2Later(() => { trk.classList.add("show"); fill.style.width = fillTo; }, 2900);
+            dd.forEach((x, i) => { if (i <= rk) _w2Later(() => x.classList.add("lit"), 3000 + (rk ? i / rk : 1) * 900); });
+            _w2Later(() => hn.classList.add("show"), 4100);
+        } });
+}
+
+// Screen 12: Sterne-Verteilung + Urteil (mit Humor, auch wenn es schlecht laeuft)
+function _w2StarVerdict(p) {
+    let n = p.n, sh = i => p.dist[i] / n, avg = p.avg, mood = "ok";
+    if (n < 3) return { head: "Die ersten Stimmen", say: "Für ein Urteil braucht es noch ein paar mehr.", mood: "ok" };
+    if (n >= 4 && sh(0) >= .3 && sh(4) >= .3) return { head: "Liebe oder Hass", say: "Dazwischen gibt es bei dir nichts.", mood: "ok" };
+    if (sh(0) >= .5 || avg < 2.2) return { head: "Experimentierfreudig", say: "Hauptsache, du hattest Spaß dabei.", mood: "bad" };
+    if (avg < 2.8) return { head: "Gewöhnungsbedürftig", say: "Wird bestimmt besser. Bestimmt.", mood: "bad" };
+    if (avg < 3.5) return { head: "Geschmackssache", say: "Die einen lieben es, die anderen kochen woanders.", mood: "ok" };
+    if (avg < 4.2) return { head: "Solide Hausmannskost", say: "Satt macht es auf jeden Fall.", mood: "ok" };
+    if (avg < 4.7) return { head: "Publikumsliebling", say: "Fast nur Daumen hoch.", mood: "ok" };
+    return { head: "Fünf-Sterne-Küche", say: "Kaum zu toppen.", mood: "ok" };
+}
+function _w2StarSlide(d) {
+    let p = d.pop, v = _w2StarVerdict(p), mx = Math.max.apply(null, p.dist), top = p.dist.indexOf(mx);
+    let SW = 34, GAP = 6, full = Math.floor(p.avg), px = full * (SW + GAP) + (p.avg - full) * SW;
+    let stars = k => Array.from({ length: 5 }, () => W2_STAR).join("").replace(/<svg /g, '<svg class="' + k + '" ');
+    let rows = [4, 3, 2, 1, 0].map(i => `<div class="w2-hrow${i === top ? " top" : ""}${i === 0 ? " one" : ""}"><span>${i + 1}<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4L2.8 9.5l6.4-.9z" fill="currentColor"/></svg></span><div class="w2-htr"><i data-q="${p.dist[i] ? Math.max(5, Math.round(p.dist[i] / mx * 100)) : 0}"></i></div><b>${p.dist[i]}</b></div>`).join("");
+    let bg = v.mood === "bad" ? "linear-gradient(172deg, #66778a 0%, #46566a 52%, #272f3d 100%)" : "linear-gradient(172deg, #cf9115 0%, #a45f16 52%, #55291a 100%)";
+    return _w2Slide({ key: "stars", tone: _w2Tone(v.mood === "bad" ? "bad" : "warn"), noFace: true, kcls: "ln", bg: bg,
+        kicker: "<span>Deine Bewertungen</span><em></em>", head: "",
+        body: `<div class="w2-sa"><div class="w2-sa-n"><span id="w2SAv">0,0</span></div>
+                <div class="w2-sa-s" style="width:${5 * SW + 4 * GAP}px;"><div class="w2-sa-b">${stars("b")}</div><div class="w2-sa-f" id="w2SAf" style="--px:${px.toFixed(1)}px;"><div>${stars("f")}</div></div></div>
+                <div class="w2-sa-c">aus <b>${p.n}</b> ${p.n === 1 ? "Bewertung" : "Bewertungen"}</div></div>
+            <div class="w2-hist" id="w2Hist">${rows}</div>
+            <div class="w2-vd" id="w2Vd"><b style="font-size:${v.head.length > 16 ? 25 : v.head.length > 12 ? 30 : 36}px;">${_wrEsc(v.head)}</b><span>${_wrEsc(v.say)}</span></div>`,
+        enter: (sec) => {
+            _w2Stop();
+            let num = sec.querySelector("#w2SAv"), fl = sec.querySelector("#w2SAf"), vd = sec.querySelector("#w2Vd"), bars = Array.from(sec.querySelectorAll(".w2-htr i")), rowsEl = Array.from(sec.querySelectorAll(".w2-hrow"));
+            vd.classList.remove("show"); fl.classList.remove("go"); bars.forEach(b => { b.style.width = "0"; }); rowsEl.forEach(r => r.classList.remove("show"));
+            let reduce = false; try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+            let fmt = x => _wrDe(x, 1);
+            if (reduce) { num.textContent = fmt(p.avg); fl.classList.add("go"); bars.forEach(b => { b.style.width = b.dataset.q + "%"; }); rowsEl.forEach(r => r.classList.add("show")); vd.classList.add("show"); return; }
+            _w2Count(num, p.avg, 1600, 350, fmt);
+            _w2Later(() => fl.classList.add("go"), 350);
+            rowsEl.forEach((r, i) => _w2Later(() => { r.classList.add("show"); bars[i].style.width = bars[i].dataset.q + "%"; }, 2100 + i * 220));
+            _w2Later(() => vd.classList.add("show"), 2100 + 5 * 220 + 500);
+        } });
+}
+
+// Screen 13: Dein Hit (meist gespeichert/bewertet) mit Foto und Medaille, dahinter Platz 2 und 3
+function _w2PopHitSlide(d) {
+    let p = d.pop, list = p.list.filter(x => x.saves + x.n > 0).slice(0, 3), best = list[0];
+    let tier = null; try { tier = recipeMedalFor(best.n, best.avg); } catch (e) {}
+    let medal = tier ? `<div class="w2-rfmd" title="${_wrEsc(tier.name)}">${recipeMedalSvg(tier, 62, false)}<em>${_wrEsc(tier.short)}</em></div>` : "";
+    let chips = x => `<span class="w2-hc">${W2_BOOKMARK}<b data-cnt="${x.saves}" data-f="i">0</b></span>${x.n ? `<span class="w2-hc st">${W2_STAR}<b data-cnt="${x.avg.toFixed(2)}" data-f="d">0,0</b><i>(${x.n})</i></span>` : ""}`;
+    let hero = `<div class="w2-rfc p1" data-rank="1"><div class="w2-rfp">${_w2RecPic({ name: best.name, img: best.image })}</div><span class="w2-rfcr">${W2_CROWN}</span>${medal}
+        <div class="w2-rfm"><span class="w2-rfn">${_wrEsc(best.name)}</span></div><div class="w2-hcs">${chips(best)}</div></div>`;
+    let rows = list.slice(1).map((x, j) => `<div class="w2-rfl w2-rfc2" data-rank="${j + 2}"><span class="w2-rfl-n">${j + 2}</span><span class="w2-rfl-p">${_w2RecPic({ name: x.name, img: x.image })}</span><span class="w2-rfl-t">${_wrEsc(x.name)}</span><span class="w2-hcs r">${chips(x)}</span></div>`).join("");
+    return _w2Slide({ key: "pophit", tone: _w2Tone("good"), noFace: true, kcls: "ln", bg: "linear-gradient(172deg, #1f8a7a 0%, #176a6a 52%, #0d3a4a 100%)",
+        kicker: "<span>Dein größter Hit</span><em></em>", head: "",
+        body: `<div class="w2-rf">${hero}${rows ? `<div class="w2-rfs" id="w2Hr">${rows}</div>` : ""}</div>`,
+        enter: (sec) => {
+            _w2Stop();
+            let h = sec.querySelector(".w2-rfc.p1"), lst = sec.querySelector("#w2Hr");
+            h.classList.remove("show"); if (lst) lst.classList.remove("show");
+            let nums = Array.from(sec.querySelectorAll("b[data-cnt]")), reduce = false; try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+            let put = (b, f) => { let n = +b.dataset.cnt; b.textContent = b.dataset.f === "d" ? _wrDe(n * f, 1) : String(Math.round(n * f)); };
+            nums.forEach(b => put(b, 0));
+            if (reduce) { h.classList.add("show"); if (lst) lst.classList.add("show"); nums.forEach(b => put(b, 1)); return; }
+            _w2Later(() => { h.classList.add("show"); nums.filter(b => h.contains(b)).forEach(b => _w2Count(b, +b.dataset.cnt, 1300, 250, v => b.dataset.f === "d" ? _wrDe(v, 1) : String(Math.round(v)))); }, 450);
+            if (lst) _w2Later(() => { lst.classList.add("show"); nums.filter(b => lst.contains(b)).forEach(b => _w2Count(b, +b.dataset.cnt, 1000, 200, v => b.dataset.f === "d" ? _wrDe(v, 1) : String(Math.round(v)))); }, 1700);
+        } });
+}
+
+// ---------- Kategorien: was du verbraucht hast (gegessen + weggeworfen), nach Supermarkt-Kategorie ----------
+// Zuordnung ueber getShoppingItemCategory (Katalog-Treffer, sonst "Sonstiges"). Mehr als 7 Kategorien: der Rest wird zu "Weitere" zusammengefasst.
+function _w2CatData(year) {
+    let acc = {};
+    ["eaten", "trashed"].forEach(reason => getTopProductsForYear(year, reason, 9999).forEach(x => {
+        let c = "_other"; try { c = getShoppingItemCategory(x.displayName) || "_other"; } catch (e) {}
+        let o = acc[c] || (acc[c] = { cat: c, eaten: 0, trashed: 0 });
+        o[reason] += x.count;
+    }));
+    let all = Object.values(acc).map(o => { o.total = o.eaten + o.trashed; return o; }).filter(o => o.total > 0).sort((a, b) => b.total - a.total);
+    let total = all.reduce((t, o) => t + o.total, 0);
+    if (total < 8 || all.length < 3) return null;
+    let rows = all.slice(0, 7), rest = all.slice(7);
+    if (rest.length) rows.push({ cat: "_rest", n: rest.length, eaten: rest.reduce((t, o) => t + o.eaten, 0), trashed: rest.reduce((t, o) => t + o.trashed, 0), total: rest.reduce((t, o) => t + o.total, 0) });
+    return { total: total, rows: rows, n: all.length };
+}
+function _w2CatSlide(d) {
+    let c = d.cats, rows = c.rows, mx = rows[0].total, C = 2 * Math.PI * 60;
+    let info = k => k === "_rest" ? { label: "Weitere" + (rows[rows.length - 1].n ? " (" + rows[rows.length - 1].n + ")" : ""), icon: "" } : (SHOPPING_CATEGORY_INFO[k] || { label: k, icon: "" });
+    let col = k => k === "_rest" ? "#8a93a6" : getCategoryColor(k);
+    let ico = (k, cls) => { let i = info(k); return i.icon ? `<img class="${cls}" src="${i.icon}" alt="" draggable="false">` : `<span class="${cls} ph"></span>`; };
+    let top = rows[0], topPct = Math.round(top.total / c.total * 100), acc = 0;
+    let segs = rows.map((r, i) => { let len = r.total / c.total * C, st = acc; acc += len; return `<circle class="w2-dn-s" data-len="${Math.max(0, len - 2.5).toFixed(2)}" data-off="${st.toFixed(2)}" cx="70" cy="70" r="60" stroke="${col(r.cat)}"/>`; }).join("");
+    let list = rows.map((r, i) => `<div class="w2-ctr" style="--cc:${col(r.cat)};">${ico(r.cat, "w2-cti")}<span class="w2-ctl">${_wrEsc(info(r.cat).label)}</span>
+        <div class="w2-ctb"><i data-q="${Math.max(4, Math.round(r.total / mx * 100))}"><u style="width:${Math.round(r.trashed / r.total * 100)}%;"></u></i></div><b>${r.total}</b></div>`).join("");
+    return _w2Slide({ key: "cats", tone: _w2Tone("calm"), noFace: true, kcls: "ln", bg: "linear-gradient(172deg, #2e3a5c 0%, #232d4a 52%, #141a30 100%)",
+        kicker: "<span>Deine Kategorien</span><em></em>", head: "",
+        body: `<div class="w2-cth"><div class="w2-dn"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="60" class="w2-dn-b"/>${segs}</svg>
+                    <div class="w2-dn-c"><b id="w2CTot">0</b><span>verbraucht</span></div></div>
+                <div class="w2-ctt" id="w2CTop">${ico(top.cat, "w2-ctti")}<b>${_wrEsc(info(top.cat).label)}</b><span>${topPct} %</span></div></div>
+            <div class="w2-ctl-w" id="w2CList">${list}</div>
+            <div class="w2-ctlg"><span><i></i>gegessen</span><span><i class="t"></i>weggeworfen</span></div>`,
+        enter: (sec) => {
+            _w2Stop();
+            let segsEl = Array.from(sec.querySelectorAll(".w2-dn-s")), tot = sec.querySelector("#w2CTot"), topEl = sec.querySelector("#w2CTop"), rowsEl = Array.from(sec.querySelectorAll(".w2-ctr")), bars = rowsEl.map(r => r.querySelector(".w2-ctb i")), lg = sec.querySelector(".w2-ctlg");
+            let setSeg = (el, on) => { let len = +el.dataset.len; el.style.strokeDasharray = on ? len + " " + (C - len) : "0 " + C; el.style.strokeDashoffset = -(+el.dataset.off); };
+            segsEl.forEach(el => setSeg(el, false)); topEl.classList.remove("show"); lg.classList.remove("show");
+            rowsEl.forEach((r, i) => { r.classList.remove("show"); bars[i].style.width = "0"; });
+            let reduce = false; try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+            if (reduce) { segsEl.forEach(el => setSeg(el, true)); tot.textContent = String(c.total); topEl.classList.add("show"); lg.classList.add("show"); rowsEl.forEach((r, i) => { r.classList.add("show"); bars[i].style.width = bars[i].dataset.q + "%"; }); return; }
+            _w2Count(tot, c.total, 1500, 300, v => String(Math.round(v)));
+            segsEl.forEach((el, i) => _w2Later(() => setSeg(el, true), 350 + i * 170));
+            _w2Later(() => topEl.classList.add("show"), 350 + segsEl.length * 170 + 150);
+            let t0 = 700;
+            rowsEl.forEach((r, i) => _w2Later(() => { r.classList.add("show"); bars[i].style.width = bars[i].dataset.q + "%"; }, t0 + i * 170));
+            _w2Later(() => lg.classList.add("show"), t0 + rowsEl.length * 170 + 300);
+        } });
+}
+
+// ---------- Naehrwerte: Durchschnitt, Verteilung, Ziel-Serie ----------
+// Quelle: nutritionLog (Tagebuch). Es zaehlen nur Tage mit Kalorien > 0; mindestens 7 solcher Tage, sonst kein Screen.
+// Die Zielerfuellung nutzt die AKTUELLEN Ziele (nutritionGoals) fuer alle Tage des Jahres.
+function _w2NutData(year) {
+    let keys = Object.keys(nutritionLog || {}).filter(k => k.slice(0, 4) === String(year) && (nutritionLog[k] || []).length).sort();
+    let tot = { calories: 0, protein: 0, carbs: 0, fat: 0 }, n = 0, peak = null;
+    keys.forEach(k => {
+        let t = sumNutritionLogDay(k); if (!(t.calories > 0)) return;
+        n++; ["calories", "protein", "carbs", "fat"].forEach(f => { tot[f] += t[f] || 0; });
+        if (!peak || t.calories > peak.kcal) peak = { key: k, kcal: t.calories };
+    });
+    if (n < 7) return null;
+    let kP = tot.protein * 4, kC = tot.carbs * 4, kF = tot.fat * 9, kS = kP + kC + kF;
+    let split = kS > 0 ? [kP / kS * 100, kC / kS * 100, kF / kS * 100] : null;
+    let hasGoal = NUTRITION_FIELD_DEFS.some(f => _nutritionGoalBounds(f.key).hasGoal), met = 0, best = 0, cur = 0, now = new Date();
+    if (hasGoal) {
+        for (let dt = new Date(year, 0, 1); dt.getFullYear() === year && dt <= now; dt.setDate(dt.getDate() + 1)) {
+            if (_nutritionDayGoalsMet(_dateKey(dt)) === true) { met++; cur++; if (cur > best) best = cur; } else cur = 0;
+        }
+    }
+    let pd = peak ? new Date(peak.key + "T12:00:00") : null;
+    return { n: n, tracked: keys.length, kcal: tot.calories / n, avg: { protein: tot.protein / n, carbs: tot.carbs / n, fat: tot.fat / n }, split: split,
+             hasGoal: hasGoal, met: met, best: best, peak: peak ? { kcal: peak.kcal, date: pd.getDate() + ". " + WR_MONTHS[pd.getMonth()] } : null };
+}
+function _w2NutSlide(d) {
+    let u = d.nut, sp = u.split, de = x => Math.round(x).toLocaleString("de-DE");
+    let M = [["Protein", "#6fb7ff", u.avg.protein, sp && sp[0]], ["Kohlenhydrate", "#ffd25a", u.avg.carbs, sp && sp[1]], ["Fett", "#c4a3ff", u.avg.fat, sp && sp[2]]];
+    let seg = M.map(m => `<i style="background:${m[1]};" data-q="${(m[3] || 0).toFixed(1)}"></i>`).join("");
+    let leg = M.map(m => `<div><span class="d" style="background:${m[1]};"></span><b>${Math.round(m[3] || 0)} %</b><em>${m[0]}</em><small>Ø ${Math.round(m[2])} g</small></div>`).join("");
+    let cells = "";
+    if (u.hasGoal) cells += `<div><span>Längste Serie</span><b>${u.best} ${u.best === 1 ? "Tag" : "Tage"}</b></div>`;
+    if (u.peak) cells += `<div><span>Höchster Tag</span><b>${de(u.peak.kcal)} kcal · ${u.peak.date}</b></div>`;
+    let rate = u.tracked ? u.met / u.tracked * 100 : 0;
+    let panel = (u.hasGoal || cells) ? `<div class="w2-panel w2-wpan" id="w2NP">${u.hasGoal ? `<div class="w2-pl">Ziele erreicht</div><div class="w2-pv"><span id="w2NG">0</span> <small>von ${u.tracked} Tagen · ${Math.round(rate)} %</small></div><div class="w2-mbar"><i data-w2m="${Math.max(3, rate).toFixed(1)}"></i></div>` : ""}${cells ? `<div class="w2-pf tight">${cells}</div>` : ""}</div>` : "";
+    return _w2Slide({ key: "nut", tone: _w2Tone("good"), noFace: true, kcls: "ln", bg: "linear-gradient(172deg, #2f8a62 0%, #1f6a52 52%, #0f3a3a 100%)",
+        kicker: "<span>Deine Nährwerte</span><em></em>", head: "",
+        body: `<div class="w2-wn w2-sgn"><div class="w2-ct"><span id="w2NK">0</span><small>kcal</small></div><div class="w2-ct-u"><b>im Schnitt pro Tag</b><br><span>an ${u.n} erfassten Tagen</span></div></div>
+            ${sp ? `<div class="w2-mac" id="w2Mac"><div class="w2-mac-b">${seg}</div><div class="w2-mac-l">${leg}</div></div>` : ""}${panel}`,
+        enter: (sec) => {
+            _w2Stop();
+            let k = sec.querySelector("#w2NK"), mac = sec.querySelector("#w2Mac"), pan = sec.querySelector("#w2NP"), g = sec.querySelector("#w2NG");
+            let segs = Array.from(sec.querySelectorAll(".w2-mac-b i")), legs = Array.from(sec.querySelectorAll(".w2-mac-l > div"));
+            segs.forEach(x => { x.style.width = "0"; }); legs.forEach(x => x.classList.remove("show")); if (mac) mac.classList.remove("show");
+            if (pan) { pan.classList.remove("show"); sec.querySelectorAll("[data-w2m]").forEach(el => { el.style.width = "0"; }); }
+            if (g) g.textContent = "0";
+            let reduce = false; try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+            let fillPan = () => { if (!pan) return; pan.classList.add("show"); if (g) _w2Count(g, u.met, 1100, 300, v => String(Math.round(v))); _w2Later(() => sec.querySelectorAll("[data-w2m]").forEach(el => { el.style.width = el.dataset.w2m + "%"; }), 300); };
+            let fillMac = () => { if (!mac) return; mac.classList.add("show"); segs.forEach(x => { x.style.width = x.dataset.q + "%"; }); legs.forEach((x, i) => _w2Later(() => x.classList.add("show"), 300 + i * 200)); };
+            if (reduce) { k.textContent = de(u.kcal); fillMac(); legs.forEach(x => x.classList.add("show")); if (pan) { pan.classList.add("show"); if (g) g.textContent = String(u.met); sec.querySelectorAll("[data-w2m]").forEach(el => { el.style.width = el.dataset.w2m + "%"; }); } return; }
+            _w2Count(k, u.kcal, 1700, 350, v => de(v));
+            _w2Later(fillMac, 2050);
+            _w2Later(fillPan, 3300);
+        } });
+}
+
+// ---------- Kitchen Homies: die Menschen, mit denen du am meisten tauschst, applaudierst und kommentierst ----------
+// Quelle: lokales Social-Log + BeMeal-Beitraege (_wrSocialStats.people). Rangfolge nach Score: Tausch x3, Bewertungen x2, Kommentare x2, Reaktionen x1.
+const W2_HOMIE_ROLES = { swaps: "Rezept-Dealer", reacts: "Applaus-Maschine", comments: "Kommentar-König", rated: "Sterne-Verteiler" };
+const W2_HOMIE_COLORS = ["#ffb347", "#6fd3c2", "#9d8cff", "#ff8fa3", "#7ec8ff", "#c5e86c"];
+function _w2HomieName(p) { return p.name || "Kitchen-Homie"; }
+function _w2HomieAva(p, cls) {
+    let nm = _w2HomieName(p).replace(/^@/, ""), ini = _wrEsc(nm.charAt(0).toUpperCase() || "?"), h = 0;
+    String(p.code || nm).split("").forEach(ch => { h = (h * 31 + ch.charCodeAt(0)) >>> 0; });
+    let c = W2_HOMIE_COLORS[h % W2_HOMIE_COLORS.length];
+    return `<span class="${cls}" style="background:linear-gradient(145deg, ${c}, rgba(0,0,0,.35) 160%);">${ini}</span>`;
+}
+function _w2HomieRoles(list) {
+    let taken = {};
+    return list.map(p => {
+        let c = [["swaps", p.swaps * 3], ["rated", p.rated * 2], ["comments", p.comments * 2], ["reacts", p.reacts]].filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+        let pick = c.find(x => !taken[x[0]]) || c[0] || ["swaps", 0];
+        taken[pick[0]] = true; return W2_HOMIE_ROLES[pick[0]];
+    });
+}
+function _w2HomiesSlide(d) {
+    let list = d.social.people.filter(p => p.score > 0).slice(0, 3), roles = _w2HomieRoles(list), one = list.length === 1;
+    let stats = p => [[p.swaps, "getauscht"], [p.reacts, p.reacts === 1 ? "Reaktion" : "Reaktionen"], [p.comments, p.comments === 1 ? "Kommentar" : "Kommentare"], [p.rated, p.rated === 1 ? "Bewertung" : "Bewertungen"]].filter(x => x[0] > 0);
+    let h = list[0], chips = stats(h).slice(0, 3).map(x => `<span class="w2-hmc"><b data-cnt="${x[0]}">0</b><em>${x[1]}</em></span>`).join("");
+    let hero = `<div class="w2-hm1" data-rank="1"><span class="w2-hm-cr">${W2_CROWN}</span>${_w2HomieAva(h, "w2-hma")}<b class="w2-hmn">${_wrEsc(_w2HomieName(h))}</b><span class="w2-hmr">${roles[0]}</span><div class="w2-hmcs">${chips}</div></div>`;
+    let rows = list.slice(1).map((p, i) => `<div class="w2-hm2" data-rank="${i + 2}"><span class="w2-hm2-n">${i + 2}</span>${_w2HomieAva(p, "w2-hma s")}<div class="w2-hm2-t"><b>${_wrEsc(_w2HomieName(p))}</b><em>${roles[i + 1]}</em></div><span class="w2-hm2-c"><b data-cnt="${p.swaps + p.reacts + p.comments + p.rated}">0</b><b>×</b></span></div>`).join("");
+    return _w2Slide({ key: "homies", tone: _w2Tone("good"), noFace: true, kcls: "ln", bg: "linear-gradient(172deg, #d9564a 0%, #a53c63 52%, #4b2160 100%)",
+        kicker: `<span>${one ? "Dein Kitchen Homie" : "Deine Kitchen Homies"}</span><em></em>`, head: "",
+        body: `<div class="w2-hm">${hero}${rows ? `<div class="w2-hml" id="w2Hml">${rows}</div>` : ""}</div>`,
+        enter: (sec) => {
+            _w2Stop();
+            let hm = sec.querySelector(".w2-hm1"), lst = sec.querySelector("#w2Hml");
+            hm.classList.remove("show"); if (lst) lst.classList.remove("show");
+            let nums = Array.from(sec.querySelectorAll("b[data-cnt]")), reduce = false; try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+            nums.forEach(b => { b.textContent = "0"; });
+            if (reduce) { hm.classList.add("show"); if (lst) lst.classList.add("show"); nums.forEach(b => { b.textContent = b.dataset.cnt; }); return; }
+            _w2Later(() => { hm.classList.add("show"); nums.filter(b => hm.contains(b)).forEach((b, i) => _w2Count(b, +b.dataset.cnt, 1200, 500 + i * 150, v => String(Math.round(v)))); }, 450);
+            if (lst) _w2Later(() => { lst.classList.add("show"); nums.filter(b => lst.contains(b)).forEach(b => _w2Count(b, +b.dataset.cnt, 1000, 200, v => String(Math.round(v)))); }, 2100);
+        } });
+}
+
 // ---------- Folien ----------
 function _w2Slides(d) {
     let S = [], year = d.year, persona = _wrPersona(d), saved = d.saved;
@@ -16924,6 +18130,8 @@ function _w2Slides(d) {
     if (W2_BUILD_STEP <= 2) return S;
     // 3) Lieblingsprodukt
     if (d.fav && d.fav.length && d.fav[0].count >= 3) S.push(_w2FavSlide(d));
+    // 3b) Kategorien: was du verbraucht hast, nach Supermarkt-Kategorie
+    if (d.cats) S.push(_w2CatSlide(d));
     if (W2_BUILD_STEP <= 3) return S;
     // 4) Wegwerf-Hitliste
     if (d.trash && d.trash.length && d.trash[0].trashed >= 2) S.push(_w2TrashSlide(d));
@@ -16931,6 +18139,33 @@ function _w2Slides(d) {
     // 5) Wegwurfquote (Prozent, Geld, Vorjahr)
     if (d.total >= 5 && d.pct !== null) S.push(_w2WasteSlide(d));
     if (W2_BUILD_STEP <= 5) return S;
+    // 6) Gewicht des Weggeworfenen (Vergleich mit Wasser)
+    if (d.wG >= 500 && d.trashed > 0) S.push(_w2WeightSlide(d));
+    if (W2_BUILD_STEP <= 6) return S;
+    // 7) Serie ohne Muell + muellfreie Monate
+    if (d.streak && d.streak.len >= 3) S.push(_w2StreakSlide(d));
+    if (W2_BUILD_STEP <= 7) return S;
+    // 8) Rezepte: neu gespeichert, davon gekocht, wie oft
+    if (d.rec && d.rec.added >= 3) S.push(_w2RecipeSlide(d));
+    if (W2_BUILD_STEP <= 8) return S;
+    // 9) Kochzeit: durchschnittliche Uhrzeit + Wochentag
+    if (d.ct && d.ct.n >= 5) S.push(_w2CookTimeSlide(d));
+    if (W2_BUILD_STEP <= 9) return S;
+    // 10) Lieblingsrezepte: Top 3 als Foto-Karten
+    if (d.rfav && d.rfav.length && d.rfav[0].c >= 2) S.push(_w2RecipeFavSlide(d));
+    // 10b) Naehrwerte (nur mit genug Tagebuch-Tagen)
+    if (d.nut) S.push(_w2NutSlide(d));
+    if (W2_BUILD_STEP <= 10) return S;
+    // 11-13) Beliebtheit: Rang + Speicherungen, Sterne-Verteilung, groesster Hit (nur mit veroeffentlichten Rezepten)
+    if (d.pop && d.pop.own >= 1) S.push(_w2PopSlide(d));
+    if (W2_BUILD_STEP <= 11) return S;
+    if (d.pop && d.pop.n >= 1) S.push(_w2StarSlide(d));
+    if (W2_BUILD_STEP <= 12) return S;
+    if (d.pop && d.pop.list.some(x => x.saves + x.n > 0)) S.push(_w2PopHitSlide(d));
+    if (W2_BUILD_STEP <= 13) return S;
+    // 14) Kitchen Homies: deine wichtigsten Menschen in der Kueche (nur mit Social-Daten)
+    if (d.social && d.social.people && d.social.people.some(p => p.score > 0)) S.push(_w2HomiesSlide(d));
+    if (W2_BUILD_STEP <= 14) return S;
 
     // 2) Rettungsquote (mit Vorjahr)
     {
@@ -17191,7 +18426,19 @@ function _w2Slides(d) {
 }
 
 // ---------- Anzeige ----------
+// Die Beliebtheits-Screens brauchen Daten aus der Cloud (Speicherungen, Bewertungen). Beim Oeffnen kurz warten (max. 4 s);
+// kommt nichts, oeffnet Wrapped ohne diese Screens. Das Ergebnis wird gemerkt, beim naechsten Mal geht es sofort.
 function openWrapped2(year) {
+    if (window._w2Opening) return;
+    let fresh = window._w2PopC && window._w2PopC.code === myPersonCode && Date.now() - window._w2PopC.at < W2_POP_TTL;
+    let own = []; try { own = recipes.filter(_recipePublishedByMe); } catch (e) {}
+    if (fresh || !own.length || !syncCode) { _openWrapped2Now(year); return; }
+    window._w2Opening = true;
+    try { showToast("Wrapped wird vorbereitet …"); } catch (e) {}
+    let go = () => { if (!window._w2Opening) return; window._w2Opening = false; _openWrapped2Now(year); };
+    Promise.race([_w2PopLoad(), new Promise(r => setTimeout(r, 4000))]).then(go, go);
+}
+function _openWrapped2Now(year) {
     closeWrapped();
     let d = _w2Data(year), slides = _w2Slides(d);
     let st = window._w2 = { year: year, d: d, slides: slides, idx: -1, alive: true, down: null };
