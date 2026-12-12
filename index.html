@@ -3737,6 +3737,8 @@ input[type="number"]::-webkit-inner-spin-button {
 .wr-zimg { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 12px; box-shadow: 0 18px 40px -14px rgba(6,26,28,.6); opacity: 0; transform: rotate(-2.5deg) scale(.94); transition: opacity .45s ease, transform .8s cubic-bezier(.2,1.3,.3,1); }
 .wr-zimg.on { opacity: 1; transform: rotate(-1.2deg) scale(1); }
 @media (prefers-reduced-motion: reduce) { .wr-zimg { transition: none; transform: none; } .wr-zimg.on { transform: none; } }
+/* Neuer Stil: Vorschau etwas kleiner, passt in den scrollbaren Hauptbereich */
+.wr-zwrap.w2-zwrap { width: clamp(120px, 21cqh, 210px); margin-top: 4px; }
 /* ===================== Ende Wrapped v2 ===================== */
 
 /* ===================== Wrapped (Neu): Karten im Stil der Hinweis-Karte =====================
@@ -15418,7 +15420,7 @@ function _wrPrepareShare(st) {
 
 // ===================== Zeugnis: Share-Karte am Ende =====================
 // Blinky benotet das Kuechenjahr wie ein Klassenlehrer. Alle Noten kommen aus den vorhandenen Wrapped-Daten (d),
-// es wird nichts Neues erhoben. Faecher ohne Datenbasis fallen weg (mindestens 3, hoechstens 6 Zeilen).
+// es wird nichts Neues erhoben. Faecher ohne Datenbasis fallen einfach weg (1 bis 6 Zeilen).
 // Die Karte wird einmal als Bild gerendert: Vorschau in der Zeugnis-Folie und Teilen-Datei sind dasselbe PNG.
 function _wrYearFrac(year) {
     let now = new Date();
@@ -15432,62 +15434,68 @@ function _wrGradeInfo(x) {
     return { v: v, l: l, c: v <= 2.34 ? WR_MINT : v <= 3.67 ? WR_SUN : WR_CORAL };
 }
 function _wrGrades(d) {
-    if (!d || d.total < 8 || d.pct === null) return null;
-    let fr = _wrYearFrac(d.year), rows = {};
+    // Kaum Huerden: ab 3 gegessenen/weggeworfenen Produkten gibt es ein Zeugnis. Jedes Fach ist einzeln abgesichert:
+    // fehlen die Daten oder wirft die Berechnung einen Fehler, wird nur dieses Fach ausgelassen.
+    if (!d || !(d.total >= 3) || d.pct === null || d.pct === undefined) return null;
+    let fr = 1, rows = {};
+    try { fr = _wrYearFrac(d.year); } catch (e) {}
     // notes = [gut, mittel, schlecht]; tip steht in der Bemerkung ("Nachholbedarf: ... - tip")
     let add = (key, name, raw, notes, tip) => {
         if (raw === null || raw === undefined || isNaN(raw)) return;
         let gi = _wrGradeInfo(raw);
         rows[key] = { key: key, s: name, v: gi.v, l: gi.l, c: gi.c, note: notes[gi.v <= 2.34 ? 0 : gi.v <= 3.67 ? 1 : 2], tip: tip };
     };
+    let sub = (key, fn) => { try { fn(); } catch (e) { try { console.warn("Zeugnis: Fach '" + key + "' ausgelassen:", e); } catch (e2) {} } };
     // 1) Resteverwertung: Wegwurfquote, 8 % = eine Notenstufe (passt zu den Typ-Grenzen)
-    add("rest", "Resteverwertung", 1 + d.pct / 8,
-        ["Kaum etwas landet in der Tonne", "Das MHD schlägt ab und zu zu", "Die Tonne sagt danke"], "mehr Rotes zuerst essen");
-    // 2) Sparsamkeit: Anteil Müll am Einkauf, sonst Vergleich mit dem Durchschnitt (nur mit Preisen, sonst kein Fach)
-    if (!(d.trashed > 0 && d.wasted === 0)) {
+    sub("rest", () => add("rest", "Resteverwertung", 1 + d.pct / 8,
+        ["Kaum etwas landet in der Tonne", "Das MHD schlägt ab und zu zu", "Die Tonne sagt danke"], "mehr Rotes zuerst essen"));
+    // 2) Sparsamkeit: Anteil Muell am Einkauf, sonst Vergleich mit dem Durchschnitt (nur mit Preisen, sonst kein Fach)
+    sub("spar", () => {
+        if (d.trashed > 0 && !(d.wasted > 0)) return;
         let sp = null;
         if (d.spent > 0) sp = 1 + (d.wasted / d.spent * 100) / 6;
-        else if (d.wasted > 0) { try { let a = _wrNatAvg(d); if (a.waste > 0) sp = 1 + d.wasted / a.waste * 2.5; } catch (e) {} }
+        else if (d.wasted > 0) { let a = _wrNatAvg(d); if (a && a.waste > 0) sp = 1 + d.wasted / a.waste * 2.5; }
         else if (d.trashed === 0) sp = 1;
         add("spar", "Sparsamkeit", sp, ["Dein Geldbeutel applaudiert", "Da ging mancher Euro baden", "Der Müll war teurer als nötig"], "kleinere Mengen kaufen");
-    }
+    });
     // 3) Vielfalt: verschiedene Produkte gegessen (Ziel 40 pro Jahr, anteilig im laufenden Jahr)
-    if (d.variety && d.eaten > 0) add("viel", "Vielfalt", 1 + Math.max(0, 40 * fr - d.variety.kinds) / (8 * fr),
-        ["Ein buntes Sortiment", "Die Stammgäste dominieren", "Jeden Tag das Gleiche"], "öfter etwas Neues probieren");
+    sub("viel", () => { if (d.variety && d.eaten > 0) add("viel", "Vielfalt", 1 + Math.max(0, 40 * fr - d.variety.kinds) / (8 * fr),
+        ["Ein buntes Sortiment", "Die Stammgäste dominieren", "Jeden Tag das Gleiche"], "öfter etwas Neues probieren"); });
     // 4) Kochen: verschiedene Rezepte (Ziel 25 pro Jahr). Ohne Kochprotokoll gibt es kein Fach.
-    if (d.cooks && d.cooks.total > 0) add("koch", "Kochen", 1 + Math.max(0, 25 * fr - d.cooks.distinct) / (5 * fr),
-        ["Der Herd glüht", "Solide Hausmannskost", "Der Herd blieb oft kalt"], "mehr verschiedene Rezepte");
+    sub("koch", () => { if (d.cooks && d.cooks.total > 0) add("koch", "Kochen", 1 + Math.max(0, 25 * fr - d.cooks.distinct) / (5 * fr),
+        ["Der Herd glüht", "Solide Hausmannskost", "Der Herd blieb oft kalt"], "mehr verschiedene Rezepte"); });
     // 5) Vorsaetze: Ergebnis aus "Dein Ziel"
-    if (d.goal && d.goal.status && d.goal.status !== "none") add("ziel", "Vorsätze",
+    sub("ziel", () => { if (d.goal && d.goal.status && d.goal.status !== "none") add("ziel", "Vorsätze",
         d.goal.status === "won" ? 1 : d.goal.status === "close" ? 2.7 : 4.5,
-        ["Vorsatz erreicht, Sternchen!", "Fast geschafft", "Gute Absicht, knapp daneben"], "den Vorsatz öfter im Blick behalten");
+        ["Vorsatz erreicht, Sternchen!", "Fast geschafft", "Gute Absicht, knapp daneben"], "den Vorsatz öfter im Blick behalten"); });
     // 6) Durchhaltevermoegen: laengste Serie ohne Wegwurf
-    let rh = d.rhythm;
-    if (rh && rh.n >= 12) add("konst", "Durchhaltevermögen", 1 + Math.max(0, 30 - rh.bestStreak) / 6,
-        ["Lange Serien ohne Fehlgriff", "Ab und zu eine schöne Serie", "Die Serien rissen schnell ab"], "längere Serien ohne Wegwurf");
+    sub("konst", () => { let rh = d.rhythm; if (rh && rh.n >= 6) add("konst", "Durchhaltevermögen", 1 + Math.max(0, 30 - rh.bestStreak) / 6,
+        ["Lange Serien ohne Fehlgriff", "Ab und zu eine schöne Serie", "Die Serien rissen schnell ab"], "längere Serien ohne Wegwurf"); });
     // 7) Betragen: Sorgenkind-Produkt (Wegwurfquote)
-    if (d.rates) {
-        let w = d.rates.worst, nm = w ? String(w.name || "Ein Produkt") : "";
+    sub("betr", () => {
+        if (!d.rates) return;
+        let w = d.rates.worst, nm = w ? String(w.name || w.displayName || "Ein Produkt") : "";
         add("betr", "Betragen", w ? 1 + w.tr * 8 : 1.3,
             ["Keine Beschwerden", "Ein paar Auffälligkeiten", nm + " stört den Unterricht"], "dem Sorgenkind früher eine Chance geben");
-    }
+    });
     // 8) Nachtruhe: Anteil der Kuechen-Aktionen zwischen 22 und 5 Uhr
-    if (d.hours && d.hours.length === 24) {
+    sub("nacht", () => {
+        if (!d.hours || d.hours.length !== 24) return;
         let tot = d.hours.reduce((a, b) => a + b, 0), night = 0;
         d.hours.forEach((n, h) => { if (h >= 22 || h < 5) night += n; });
-        if (tot >= 20) add("nacht", "Nachtruhe", 1 + night / tot * 20,
+        if (tot >= 12) add("nacht", "Nachtruhe", 1 + night / tot * 20,
             ["Brav um 22 Uhr im Bett", "Gelegentlich Mitternachtssnack", "Der Kühlschrank hat Nachtdienst"], "früher zu Abend essen");
-    }
+    });
     // 9) Teamarbeit: Rezepte getauscht und bewertet (nur mit Freunden)
-    if (d.social && d.social.friends > 0) add("team", "Teamarbeit", 1 + Math.max(0, 10 - (d.social.swapTotal + d.social.ratingN)) / 2.5,
-        ["Rezepte geteilt, Freunde froh", "Mitgemacht, aber leise", "Eher Einzelgänger"], "Rezepte mit Freunden tauschen");
+    sub("team", () => { if (d.social && d.social.friends > 0) add("team", "Teamarbeit", 1 + Math.max(0, 10 - (d.social.swapTotal + d.social.ratingN)) / 2.5,
+        ["Rezepte geteilt, Freunde froh", "Mitgemacht, aber leise", "Eher Einzelgänger"], "Rezepte mit Freunden tauschen"); });
 
     // Hoechstens 6 Zeilen: Auswahl nach Prioritaet (die lustigen zuerst), angezeigt in fester Reihenfolge
     let canon = ["rest", "spar", "viel", "koch", "ziel", "konst", "betr", "nacht", "team"];
     let prio = ["rest", "spar", "viel", "koch", "ziel", "nacht", "betr", "konst", "team"];
     let pick = prio.filter(k => rows[k]).slice(0, 6);
     let list = canon.filter(k => pick.indexOf(k) >= 0).map(k => rows[k]);
-    if (list.length < 3) return null;
+    if (list.length < 1) return null;
 
     let avg = list.reduce((s, r) => s + r.v, 0) / list.length;
     let best = list.reduce((a, b) => b.v < a.v ? b : a), worst = list.reduce((a, b) => b.v > a.v ? b : a);
@@ -15498,7 +15506,10 @@ function _wrGrades(d) {
     else if (avg <= 4.5) vd = { lines: ["VERSETZUNG", "GEFÄHRDET"], txt: "Versetzung gefährdet", tone: "bad", mood: "serious>content", act: "idea", say: "Hm. Das üben wir nächstes Jahr zusammen." };
     else vd = { lines: ["NACHPRÜFUNG", "IM SOMMER"], txt: "Nachprüfung im Sommer", tone: "bad", mood: "sad>content", act: "", say: "Keine Panik, ich gebe Nachhilfe. Rotes zuerst essen!" };
     let remark;
-    if (worst.v <= 2.34) remark = "Ein Schüler, wie man ihn sich wünscht. " + best.s + " ist vorbildlich. Bitte genau so weitermachen!";
+    if (d.total < 8) {   // zu wenig Daten fuer ein hartes Urteil: freundliches Schnupperzeugnis
+        vd = { lines: ["SCHNUPPER-", "ZEUGNIS"], txt: "Schnupperzeugnis", tone: "warn", mood: "curious", act: "idea", say: "Noch wenig Daten – das ist erst ein Schnupperzeugnis. Je mehr du trackst, desto genauer wird es!" };
+        remark = "Erst " + d.total + " Einträge, da benote ich vorsichtig. Mit jedem Eintrag wird dein Zeugnis aussagekräftiger.";
+    } else if (worst.v <= 2.34) remark = "Ein Schüler, wie man ihn sich wünscht. " + best.s + " ist vorbildlich. Bitte genau so weitermachen!";
     else if (best.v === worst.v) remark = "Gleichmäßige Leistung auf ganzer Linie. Tipp fürs neue Schuljahr: " + worst.tip + ".";
     else if (best.v > 3.67) remark = "Noch glänzt kein Fach – aber alles lässt sich üben. Fang bei " + worst.s + " an: " + worst.tip + ".";
     else remark = "Stärke: " + best.s + ". Nachholbedarf: " + worst.s + " – " + worst.tip + ".";
@@ -15626,7 +15637,7 @@ function _wrZeugnisShow(stage, st, zg) {
     _wrPrepareZeugnis(st).then(apply).catch(() => { if (ph) ph.textContent = "Das Zeugnis konnte nicht erstellt werden."; });
 }
 function shareWrappedZeugnis() {
-    let st = window._wr; if (!st) return;
+    let st = window._w2 || window._wr; if (!st) return;   // geschlossene Wrapped setzen ihren Zustand auf null
     let d = st.d, zg = st.zg || (st.zg = _wrGrades(d)); if (!zg) return;
     let txt = "Mein NoWa-Zeugnis " + d.year + ": Ø " + _wrDe(zg.avg, 1) + " – " + zg.verdict.txt + ". Beste Note: " + zg.best.s + " (" + zg.best.l + ").";
     let textShare = () => {
@@ -18400,6 +18411,19 @@ function _w2Slides(d) {
             lead: potential || "Drei Schritte, mit denen du dein Niveau hältst.", body: list, say: persona.tip, foot: "" }));
     }
 
+    // Zeugnis (Stil "Neu"): Karte als Share-Bild, Teilen-Button direkt auf der Folie
+    let zgw2 = null;
+    try { zgw2 = _wrGrades(d); } catch (e) { console.warn("Zeugnis:", e); }
+    if (zgw2) {
+        S.push(_w2Slide({ key: "zeugnis", tone: zgw2.verdict.tone === "good" ? _w2Tone("good") : zgw2.verdict.tone === "warn" ? _w2Tone("warn") : _w2Tone("bad", 3),
+            kicker: "Zeugnistag", head: "Dein Zeugnis " + year,
+            body: `<div class="wr-zwrap w2-zwrap"><div class="wr-zph" id="wrZPh">Blinky korrigiert noch …</div><img class="wr-zimg" id="wrZImg" alt="Dein Zeugnis"></div>`,
+            say: zgw2.say,
+            enter: (sec, st) => { try { _wrZeugnisShow(sec, st, zgw2); } catch (e) {} },
+            btns: `<div class="w2-btns"><button class="w2-btn" onclick="shareWrappedZeugnis()">Zeugnis teilen</button><button class="w2-btn ghost" onclick="w2Go(window._w2.idx + 1)">Weiter</button></div>`,
+            foot: "" }));
+    }
+
     // 16) Finale
     {
         let fav = d.topEaten[0] || null;
@@ -18407,7 +18431,7 @@ function _w2Slides(d) {
         S.push(_w2Slide({ key: "finale", tone: qTone, kicker: "Dein Typ " + year, head: _wrEsc(persona.name),
             lead: _wrEsc(persona.line), body: _w2Tiles(tiles),
             enter: (sec, st) => { try { _w2PrepareShare(st); } catch (e) {} },
-            btns: `<div class="w2-btns"><button class="w2-btn" onclick="shareWrapped2()">Teilen</button><button class="w2-btn ghost" onclick="closeWrapped()">Fertig</button></div>`,
+            btns: `<div class="w2-btns"><button class="w2-btn" onclick="shareWrapped2()">${zgw2 ? "Typ teilen" : "Teilen"}</button><button class="w2-btn ghost" onclick="closeWrapped()">Fertig</button></div>`,
             foot: fav ? "Lieblingsprodukt: " + _wrEsc(fav.displayName) : "" }));
     }
     return S;
@@ -18489,7 +18513,7 @@ function w2Go(i) {
 function closeWrapped2() {
     _w2Stop();
     let st = window._w2;
-    if (st) { st.alive = false; if (st.onKey) document.removeEventListener("keydown", st.onKey); }
+    if (st) { if (st.zUrl) { try { URL.revokeObjectURL(st.zUrl); } catch (e) {} } st.alive = false; if (st.onKey) document.removeEventListener("keydown", st.onKey); }
     window._w2 = null;
 }
 
