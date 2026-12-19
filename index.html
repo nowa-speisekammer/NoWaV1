@@ -17181,7 +17181,7 @@ function _w2Rgb(h, s, v) {
 function _w2Css(h, s, v) { let c = _w2Rgb(h, s, v); return "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")"; }
 
 // Farbe + Gesicht wie in der Hinweis-Karte: good = frisch, calm = neutral, warn = Achtung, bad(n) = Orange bis Rot, n 1..6
-function _mascotKey() { try { let k = localStorage.getItem("nowa_mascot"); return (k === "blue" || k === "eyes" || k === "app" || k === "wut" || k === "wutl") ? k : "classic"; } catch (e) { return "classic"; } }
+function _mascotKey() { try { let k = localStorage.getItem("nowa_mascot"); return (k === "classic" || k === "mix" || k === "blue" || k === "eyes" || k === "app" || k === "wut" || k === "wutl") ? k : "mix"; } catch (e) { return "mix"; } }
 function _mascotRot(r) { let k = _mascotKey(); return (k === "blue" || k === "app" || k === "wut" || k === "wutl") ? 0 : r; }
 function _w2Tone(kind, n) {
     if (kind === "bad") {
@@ -18840,6 +18840,7 @@ function setWrapStyle(k) {
 
 // ===================== Maskottchen-Stil (Hinweis-Karten, Popups, Wrapped) =====================
 const MASCOT_STYLES = {
+    mix:     { label: "Mix", desc: "Neuer Standard: ruhig und klassisch, wenn alles frisch ist, blau bei mehreren Produkten, farbig und wütend ab morgen, heute und abgelaufen. Mit Vorrat-Icon oben links" },
     classic: { label: "Klassisch", desc: "Dunkler Anglerfisch, der mit jedem abgelaufenen Produkt saurer wird: grün, blau, dann Orange bis Rot" },
     blue:    { label: "Blau", desc: "Kopie des klassischen Designs, wird einzeln überarbeitet (bisher nur Freude in Blau)" },
     eyes:    { label: "Nur Augen", desc: "Kopie des klassischen Designs, wird einzeln überarbeitet" },
@@ -18849,9 +18850,9 @@ const MASCOT_STYLES = {
 };
 const _MASCOT_AMP = [["#4a9a80", "#35795f"], ["#c9892e", "#a06a1c"], ["#d0733a", "#a4502a"], ["#c8483f", "#9a312e"]];   // Ampel der Karten: gruen, bernstein, kupfer, rot
 function _mascotPrevHtml(k) {
-    let F = (window.NW_MASCOT_SETS || {})[k] || {};
+    let F = k === "mix" ? (window.NW_MIX_PREV || {}) : ((window.NW_MASCOT_SETS || {})[k] || {});
     let defs = [["joy", 165, .58, .40, 0], ["focus", 32, .85, .55, 0], ["sad2", 21, .8, .52, -19], ["sad4", 1, .8, .52, -39]];
-    return `<div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:5px;">` + defs.map((d, di) => `<div style="position:relative; height:56px; border-radius:10px; overflow:hidden; background:linear-gradient(to bottom right,${k === "app" ? "#f6ead0" : (k === "wut" || k === "wutl") ? _MASCOT_AMP[di][0] : _w2Css(d[1], d[2], d[3])},${k === "app" ? "#e8d5ae" : (k === "wut" || k === "wutl") ? _MASCOT_AMP[di][1] : _w2Css(d[1], d[2], d[3] * .82)});"><img src="${F[d[0]] || ""}" alt="" style="position:absolute; right:-9px; bottom:-14px; height:70px; width:auto;${d[4] && k !== "blue" && k !== "app" && k !== "wut" && k !== "wutl" ? " filter:hue-rotate(" + d[4] + "deg);" : ""}"></div>`).join("") + `</div>`;
+    return `<div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:5px;">` + defs.map((d, di) => `<div style="position:relative; height:56px; border-radius:10px; overflow:hidden; background:linear-gradient(to bottom right,${k === "app" ? "#f6ead0" : (k === "wut" || k === "wutl" || (k === "mix" && di > 0)) ? _MASCOT_AMP[di][0] : _w2Css(d[1], d[2], d[3])},${k === "app" ? "#e8d5ae" : (k === "wut" || k === "wutl" || (k === "mix" && di > 0)) ? _MASCOT_AMP[di][1] : _w2Css(d[1], d[2], d[3] * .82)});"><img src="${F[d[0]] || ""}" alt="" style="position:absolute; right:-9px; bottom:-14px; height:70px; width:auto;${d[4] && k !== "blue" && k !== "app" && k !== "wut" && k !== "wutl" && k !== "mix" ? " filter:hue-rotate(" + d[4] + "deg);" : ""}"></div>`).join("") + `</div>`;
 }
 function _mascotPickerHtml() {
     let cur = _mascotKey();
@@ -18874,7 +18875,7 @@ function openMascotPicker() {
 function setMascotStyle(k) {
     if (!MASCOT_STYLES[k]) return;
     try { localStorage.setItem("nowa_mascot", k); } catch (e) {}
-    try { if (window.NowaAndroid && window.NowaAndroid.setMascot) window.NowaAndroid.setMascot(k); } catch (e) {}   // falls die Android-Huelle den Stil fuer ihre Benachrichtigung uebernehmen soll
+    try { if (window.NowaAndroid && window.NowaAndroid.setMascot) window.NowaAndroid.setMascot(k === "mix" ? "classic" : k); } catch (e) {}   // falls die Android-Huelle den Stil fuer ihre Benachrichtigung uebernehmen soll
     let g = document.getElementById("mascotGrid"); if (g) g.innerHTML = _mascotPickerHtml();
 }
 
@@ -24697,7 +24698,7 @@ function openSettingsMenu() {
                 </button>
                 <button class="settings-row-btn" onclick="closeSettingsSheet(); openMascotPicker();" style="padding:8px 10px;">
                     ${badge("data:image/png;base64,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", 24, COL_DESIGN)}
-                    <span style="flex:1; font-size:12px;">Maskottchen<span class="settings-row-sub">${MASCOT_STYLES[_mascotKey()] ? MASCOT_STYLES[_mascotKey()].label : "Klassisch"}</span></span>
+                    <span style="flex:1; font-size:12px;">Maskottchen<span class="settings-row-sub">${MASCOT_STYLES[_mascotKey()] ? MASCOT_STYLES[_mascotKey()].label : "Mix"}</span></span>
                     <span style="opacity:0.3; font-size:14px;">&rsaquo;</span>
                 </button>
                 <button class="settings-row-btn" onclick="toggleCookPairStack()" style="padding:8px 10px;">
@@ -64002,64 +64003,255 @@ window.onload = async function() {
     function xpTile(n, label, c) {
         return '<div class="xp-tile' + (n ? '' : ' zero') + '" style="--c:' + c + ';"><div class="xp-tn">' + n + '</div><div class="xp-tl">' + label + '</div></div>';
     }
+    /* ---------- Detail-Popup nach Tippen auf die Karte ----------
+       Aufbau wie die Nachricht (Kopf im Look der Karte), darunter: Rezepte aus den gespeicherten Rezepten, die Ablaufendes verwenden,
+       KI-Rezeptidee, und die Produktliste mit direkten Aktionen (gegessen / entsorgt). Alles linksbuendig, im Stil der App. */
+    function xpIc(key, fb) { var u = ""; try { u = typeof pIcon === "function" ? pIcon(key) : ""; } catch (e) { u = ""; } return u || fb; }
+    function xpMask(u, px, col) { return '<span aria-hidden="true" style="display:inline-block;flex:none;width:' + px + 'px;height:' + px + 'px;background:' + col + ';-webkit-mask:url(\'' + u + '\') center/contain no-repeat;mask:url(\'' + u + '\') center/contain no-repeat"></span>'; }
+    function xpTone(d) { return d < 0 ? "#b34b4b" : d === 0 ? "#db9e36" : "#5e88a8"; }
+    function xpWhen(x) {
+        if (x.d < 0) return (x.d === -1 ? "Seit gestern" : "Seit " + (-x.d) + " Tagen") + " abgelaufen";
+        if (x.d === 0) return "Läuft heute ab";
+        return (x.d === 1 ? "Läuft morgen ab" : "Läuft in " + x.d + " Tagen ab") + " · " + dmy(x.t);
+    }
+    function xpItems(lead) {
+        var now = Date.now(), out = [], list = (typeof pantry !== "undefined" && pantry) ? pantry : [];
+        list.forEach(function (it, idx) {
+            if (!it || !it.name) return;
+            var r; try { r = getRemainingTime(it); } catch (e) { return; }
+            if (typeof r !== "number" || !isFinite(r)) return;
+            var d = dayDiff(Math.round(now + r), now);
+            if (d <= lead) out.push({ it: it, idx: idx, d: d });
+        });
+        return out;
+    }
+    function xpFind(x) {
+        var now = Date.now(), list = (typeof pantry !== "undefined" && pantry) ? pantry : [];
+        for (var i = 0; i < list.length; i++) {
+            var it = list[i]; if (!it || String(it.name) !== x.n) continue;
+            var r; try { r = getRemainingTime(it); } catch (e) { continue; }
+            if (typeof r === "number" && isFinite(r) && dayDiff(Math.round(now + r), now) === x.d) return i;
+        }
+        return -1;
+    }
+    // gespeicherte Rezepte, die Ablaufendes (heute / bald, nicht Abgelaufenes) verwenden
+    function xpRecipes(items) {
+        var res = [], list = (typeof recipes !== "undefined" && recipes) ? recipes : [];
+        if (!items.length) return res;
+        list.forEach(function (r, ri) {
+            if (!r || !r.name || !r.ingredients || !r.ingredients.length) return;
+            var used = {}, nUsed = 0, miss = 0;
+            r.ingredients.forEach(function (ing) {
+                if (!ing || !ing.name) return;
+                var stock = []; try { stock = getPantryStockForIngredient(ing.name) || []; } catch (e) { stock = []; }
+                items.forEach(function (x) {
+                    if (stock.indexOf(x.it) < 0) return;
+                    var k = String(x.it.name);
+                    if (used[k] === undefined) { used[k] = x.d; nUsed++; } else if (x.d < used[k]) used[k] = x.d;
+                });
+                if (!ing.optional) { var st = "red"; try { st = _recipeStockStatus(ing, stock); } catch (e) {} if (st === "red") miss++; }
+            });
+            if (!nUsed) return;
+            var minD = 99; for (var k2 in used) if (used[k2] < minD) minD = used[k2];
+            res.push({ i: ri, r: r, used: used, n: nUsed, minD: minD, miss: miss });
+        });
+        res.sort(function (a, b) { return b.n - a.n || a.minD - b.minD || a.miss - b.miss; });
+        return res.slice(0, 3);
+    }
+    function xpRecipeHtml(m) {
+        var r = m.r, img = "";
+        try { if (r.image && hasRealImage(r.image)) img = '<img src="' + imgSrcFor(r.image) + '" data-photo-id="' + photoRefId(r.image) + '" alt="" draggable="false">'; } catch (e) {}
+        if (!img) img = xpMask(xpIc("recipes", "%%RECIPESICON%%"), 26, "#2b2d22");
+        var names = Object.keys(m.used).sort(function (a, b) { return m.used[a] - m.used[b]; });
+        var chips = names.slice(0, 3).map(function (n) { return '<span class="xpn-chip" style="background:' + xpTone(m.used[n]) + '">' + esc(n) + '</span>'; }).join("") + (names.length > 3 ? '<span class="xpn-more">+' + (names.length - 3) + '</span>' : "");
+        var t = r.totalTime || r.prepTime, ts = "";
+        if (typeof t === "number" && t > 0) ts = t + " Min.";
+        else if (typeof t === "string" && t.trim() && t.length <= 12) ts = /^\d+$/.test(t.trim()) ? t.trim() + " Min." : esc(t.trim());
+        var st = m.miss === 0 ? '<span class="xpn-st ok">Alles da</span>' : '<span class="xpn-st">' + m.miss + ' fehlen</span>';
+        return '<button type="button" class="xpn-rec" data-ri="' + m.i + '"><span class="xpn-rph">' + img + '</span><span class="xpn-rtx"><span class="xpn-rname">' + esc(r.name) + '</span>'
+            + '<span class="xpn-chips">' + chips + '</span><span class="xpn-meta">' + st + (ts ? '<span class="xpn-ts">' + ts + '</span>' : '') + '</span></span></button>';
+    }
+    function xpAiCook(uids) {
+        try {
+            if (typeof hasAnyAiKey === "function" && !hasAnyAiKey()) { openAiRecipeIdeas("renderHome()"); return; }
+            if (!pantry.length) return;
+            aiRecipeBackTo = "renderHome()"; aiRecipeRequiredUids = uids; aiRecipeExcludedUids = []; aiRecipeInitialWish = "";
+            aiRecipeOnlyAvailable = false; aiRecipeIgnorePantry = false; aiRecipeIngredientQuery = ""; aiRecipeMode = "ai";
+            renderAiRecipeIngredientPicker();
+        } catch (e) { try { openAiRecipeIdeas("renderHome()"); } catch (e2) {} }
+    }
+    // Text fuer den Kopf (gleiche Logik wie die Mix-Karte, aber ohne Kuerzen)
+    function xpHeadInfo(g, c) {
+        var nE = xhCount(g.expired), nT = xhCount(g.today), nS = xhCount(g.soon), big, text, count = nE + nT + nS;
+        if (mascotKey() !== "mix") return { big: c.head, text: c.line, count: count };
+        if (nE) {
+            if (nE > 1) { big = nE + " Produkte"; text = "sind schon drüber."; }
+            else { var days = Math.max.apply(null, g.expired.map(function (x) { return Math.abs(x.d); })); big = days === 1 ? "1 Tag" : days + " Tage"; text = xhName(g.expired[0]) + " ist drüber."; }
+            count = nE;
+        } else if (nT) { big = "Heute"; text = nT === 1 ? "läuft " + xhName(g.today[0]) + " ab." : "laufen " + nT + " Produkte ab."; count = nT; }
+        else if (nS) {
+            var md = xhMinD(g.soon);
+            if (md <= 1) { var tm = g.soon.filter(function (x) { return x.d <= 1; }); count = xhCount(tm); big = "Morgen"; text = count === 1 ? "läuft " + xhName(tm[0]) + " ab." : "laufen " + count + " Produkte ab."; }
+            else if (nS >= 2) { big = nS + " Produkte"; text = g.soon.slice(0, 3).map(xhName).join(", ") + (g.soon.length > 3 ? " und " + (g.soon.length - 3) + " weitere" : "") + " laufen bald ab"; }
+            else { big = md + " Tage"; text = "bis " + xhName(g.soon[0]) + " abläuft"; }
+        } else { big = "Ok, weitermachen"; text = "Aktuell läuft nichts ab."; count = 0; }
+        return { big: big, text: text, count: count };
+    }
+    function xpHeadColors(L) {
+        if (!L || !L.v) { var h = L.hsv; return [xhCss(h[0], h[1], h[2]), xhCss(h[0], h[1], h[2] * 0.82)]; }
+        if (L.v === "classic") { var k = L.hsv; return [xhCss(k[0], k[1], k[2]), xhCss(k[0], k[1], k[2] * 0.82)]; }
+        if (L.v === "blue") return ["rgb(43,98,112)", "rgb(30,72,84)"];
+        if (L.img === "sad4" || L.img === "sad5") return ["#c8483f", "#9a312e"];
+        if (L.img === "sad2") return ["#d0733a", "#a4502a"];
+        if (L.img === "focus") return ["#c9892e", "#a06a1c"];
+        return ["#4a9a80", "#35795f"];
+    }
+    function xpEnsureCss() {
+        if (document.getElementById("xpnStyle")) return;
+        var s = document.createElement("style"); s.id = "xpnStyle";
+        s.textContent = [
+            ".xpn-box{max-width:370px;width:calc(100% - 28px);max-height:90vh;max-height:90dvh;display:flex;flex-direction:column;padding:0 !important;overflow:hidden;background:#dbdcc2 !important;border:2.5px solid #2b2d22 !important;border-bottom-width:6px !important;border-radius:24px;text-align:left;font-family:'Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#2b2d22;box-shadow:0 18px 50px rgba(0,0,0,.3)}",
+            ".xpn-box *{box-sizing:border-box}.xpn-box button{font-family:inherit}",
+            ".xpn-head{position:relative;flex:none;min-height:112px;padding:14px 112px 14px 16px;color:#fff;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}",
+            ".xpn-face{position:absolute;right:-10px;bottom:-26px;width:132px;height:132px;pointer-events:none;-webkit-user-drag:none;user-select:none}",
+            ".xpn-top{display:flex;align-items:center;gap:10px;margin-bottom:5px}",
+            ".xpn-ic{position:relative;width:22px;height:22px;flex:none}",
+            ".xpn-ic i{position:absolute;left:0;top:0;width:100%;height:100%;background:#fff}",
+            ".xpn-bd{position:absolute;right:-7px;bottom:-4px;width:13px;height:13px;border:1.5px solid #fff;border-radius:50%;background:#e0484a;color:#fff;font-size:8px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center}",
+            ".xpn-n{font-size:18px;font-weight:900;line-height:1}",
+            ".xpn-big{font-size:24px;font-weight:900;line-height:1.1;letter-spacing:-.01em}",
+            ".xpn-t{font-size:13px;font-weight:700;line-height:1.3;margin-top:3px;color:rgba(255,255,255,.92)}",
+            ".xpn-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 2px}",
+            ".xpn-sum{display:flex;flex-wrap:wrap;gap:6px}",
+            ".xpn-pill{display:inline-flex;align-items:center;gap:6px;border:2px solid #2b2d22;border-bottom-width:3px;border-radius:999px;padding:3px 10px;background:#fffff4;font-size:12px;font-weight:900}",
+            ".xpn-pill u{width:8px;height:8px;border-radius:50%;display:inline-block;text-decoration:none}",
+            ".xpn-sec{margin:16px 2px 8px;font-size:13.5px;font-weight:900;display:flex;align-items:center;gap:7px}",
+            ".xpn-sec u{width:9px;height:9px;border-radius:50%;text-decoration:none}",
+            ".xpn-sec em{font-style:normal;margin-left:auto;font-size:12px;opacity:.5}",
+            ".xpn-sub{margin:-4px 2px 8px;font-size:11.5px;font-weight:700;line-height:1.35;opacity:.62}",
+            ".xpn-rec{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 8px;padding:8px;text-align:left;cursor:pointer;background:#fffff4;border:2.5px solid #2b2d22;border-bottom-width:5px;border-radius:16px;color:#2b2d22;-webkit-tap-highlight-color:transparent}",
+            ".xpn-rec:active,.xpn-ai:active{transform:translateY(2px);border-bottom-width:3px}",
+            ".xpn-rph{width:56px;height:56px;flex:none;border-radius:12px;border:2px solid #2b2d22;background:#e9e8cf;overflow:hidden;display:flex;align-items:center;justify-content:center}",
+            ".xpn-rph img{width:100%;height:100%;object-fit:cover}",
+            ".xpn-rtx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}",
+            ".xpn-rname{max-width:100%;font-size:14px;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+            ".xpn-chips{display:flex;flex-wrap:wrap;gap:4px;align-items:center}",
+            ".xpn-chip{max-width:112px;color:#fff;border-radius:8px;padding:2px 7px;font-size:11px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+            ".xpn-more{font-size:11px;font-weight:800;opacity:.6}",
+            ".xpn-meta{display:flex;gap:8px;align-items:center;font-size:11.5px;font-weight:800}",
+            ".xpn-st{color:#a06a1c}.xpn-st.ok{color:#3f7a45}.xpn-ts{opacity:.6}",
+            ".xpn-tg{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:5px 13px 5px 6px;background:#fffff4;border:2px solid #2b2d22;border-bottom-width:3px;border-radius:999px;font-size:12px;font-weight:900;color:#2b2d22;cursor:pointer;-webkit-tap-highlight-color:transparent}",
+            ".xpn-sw{position:relative;flex:none;width:32px;height:20px;border-radius:10px;border:2px solid #2b2d22;background:#d6d6bd;transition:background .15s}",
+            ".xpn-sw i{position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#2b2d22;transition:transform .15s}",
+            ".xpn-tg.on .xpn-sw{background:#e3a59d}.xpn-tg.on .xpn-sw i{transform:translateX(12px)}",
+            ".xpn-ai{display:flex;align-items:center;gap:11px;width:100%;margin:0 0 8px;padding:11px 12px;text-align:left;cursor:pointer;color:#fff;border:2.5px solid #2b2d22;border-bottom-width:5px;border-radius:16px;background:linear-gradient(to bottom right,var(--xp-m),var(--xp-d));-webkit-tap-highlight-color:transparent}",
+            ".xpn-aitx{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;flex:1}",
+            ".xpn-aitx b{font-size:14px;font-weight:900}",
+            ".xpn-aitx span{max-width:100%;font-size:12px;font-weight:700;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+            ".xpn-row{display:flex;align-items:center;gap:10px;margin-bottom:7px;padding:7px 8px;background:#fffff4;border:2px solid rgba(43,45,34,.85);border-bottom-width:4px;border-radius:14px}",
+            ".xpn-ph{width:40px;height:40px;flex:none;border-radius:50%;overflow:hidden;border:2.5px solid var(--t);background:#e9e8cf}",
+            ".xpn-ph img{width:100%;height:100%;object-fit:cover}",
+            ".xpn-rt{flex:1;min-width:0;text-align:left}",
+            ".xpn-rn{font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xpn-rn i{font-style:normal;opacity:.5}",
+            ".xpn-rs{margin-top:1px;font-size:11.5px;font-weight:800;color:var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+            ".xpn-b{width:34px;height:34px;flex:none;border-radius:10px;border:2px solid #2b2d22;border-bottom-width:3px;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}",
+            ".xpn-b:active{transform:translateY(1px)}.xpn-b.eat{background:#cfe3c8}.xpn-b.del{background:#efd0cb}",
+            ".xpn-empty{margin-top:10px;padding:14px;background:#fffff4;border:2px solid rgba(43,45,34,.85);border-bottom-width:4px;border-radius:16px}",
+            ".xpn-empty b{display:block;font-size:15px;font-weight:900}.xpn-empty span{display:block;margin-top:4px;font-size:12.5px;font-weight:700;opacity:.65}",
+            ".xpn-foot{flex:none;display:flex;gap:8px;padding:10px 12px 14px}",
+            ".xpn-ok,.xpn-go{height:46px;border-radius:14px;border:2.5px solid #2b2d22;border-bottom-width:5px;font-size:14px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent}",
+            ".xpn-ok{flex:1.3;background:#2b2d22;color:#fffff4}.xpn-go{flex:1;background:#fffff4;color:#2b2d22}",
+            ".xpn-ok:active,.xpn-go:active{transform:translateY(2px);border-bottom-width:3px}"
+        ].join("");
+        document.head.appendChild(s);
+    }
     window.openExpiryPopup = function (force) {
         if (typeof createModal !== "function") return false;
-        var cfg = cfgGet(), g = expiryGroups(Math.max(cfg.lead, 2));
+        var cfg = cfgGet(), lead = Math.max(cfg.lead, 2), g = expiryGroups(lead);
         var nE = xhCount(g.expired), nT = xhCount(g.today), nS = xhCount(g.soon), total = nE + nT + nS;
         if (!force && !total) return false;
-        var c = xhContent(g, true), hs = c.look.hsv;
-        var m1 = xhCss(hs[0], hs[1], hs[2]), m2 = xhCss(hs[0], hs[1], hs[2] * 0.82);
-        var face = xhFaces()[c.look.img] || XH_IMG[c.look.img] || "";
-        var ff = "'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
-        var body = total
-            ? popSection("Abgelaufen", g.expired, XP_RED) + popSection("Läuft heute ab", g.today, XP_ORANGE) + popSection("Bald", g.soon, XP_BLUE)
-            : '<div class="xp-empty"><div class="xp-empty-t">Deine Speisekammer sieht gut aus.</div><div class="xp-empty-s">NoWa meldet sich, sobald etwas abläuft.</div></div>';
-        var css = '.xp-box{max-width:370px;width:calc(100% - 28px);max-height:90vh;max-height:90dvh;display:flex;flex-direction:column;padding:0 !important;border:none !important;border-radius:24px;background:#f6f4ee !important;overflow:hidden;font-family:' + ff + ';box-shadow:0 18px 50px rgba(0,0,0,0.3)}'
-            + '.xp-box>*{flex-shrink:0}'
-            + '.xp-head{position:relative;min-height:128px;padding:20px 124px 18px 20px;color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(to bottom right,var(--xp-m),var(--xp-d))}'
-            + '.xp-face{position:absolute;right:-12px;bottom:-30px;width:150px;height:150px;pointer-events:none;-webkit-user-drag:none;user-select:none}'
-            + '.xp-h{position:relative;font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}'
-            + '.xp-l{position:relative;font-size:13.5px;font-weight:600;line-height:1.4;margin-top:5px;color:rgba(255,255,255,.92)}'
-            + '.xp-e{position:relative;font-size:12.5px;font-weight:700;line-height:1.3;margin-top:7px;color:rgba(255,255,255,.78)}'
-            + '.xp-tiles{display:flex;gap:8px;padding:14px 14px 4px}'
-            + '.xp-tile{flex:1;min-width:0;border-radius:14px;padding:10px 4px 9px;text-align:center;background:#fff;border:1px solid rgba(0,0,0,.07)}'
-            + '.xp-tile.zero{opacity:.55}'
-            + '.xp-tn{font-size:22px;font-weight:800;line-height:1.1;color:var(--c)}'
-            + '.xp-tl{font-size:11.5px;font-weight:700;color:#7a7f87;margin-top:2px}'
-            + '.xp-box>.xp-list{flex:1 1 auto;flex-shrink:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 14px 8px}'
-            + '.xp-sec{display:flex;align-items:center;gap:8px;margin:14px 2px 8px;font-size:12.5px;font-weight:800;letter-spacing:.01em}'
-            + '.xp-sec-dot{width:9px;height:9px;border-radius:50%}'
-            + '.xp-sec-n{margin-left:auto;font-size:12px;font-weight:800;color:#9aa0a8}'
-            + '.xp-row{display:flex;align-items:center;gap:11px;padding:9px 11px 9px 9px;margin-bottom:8px;border-radius:16px;background:#fff;border:1px solid rgba(0,0,0,.06)}'
-            + '.xp-photo{width:42px;height:42px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid #ddd;box-sizing:border-box;background:#f2f2f2}'
-            + '.xp-rtxt{flex:1;min-width:0}'
-            + '.xp-rname{font-size:14px;font-weight:800;line-height:1.2;color:#1f2530;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
-            + '.xp-rx{opacity:.5;font-weight:700}'
-            + '.xp-rsub{font-size:11.5px;font-weight:600;color:#8a9099;margin-top:2px}'
-            + '.xp-pill{flex-shrink:0;white-space:nowrap;color:#fff;border-radius:10px;padding:5px 10px;font-size:11.5px;font-weight:800}'
-            + '.xp-empty{margin:16px 0 8px;padding:22px 14px;text-align:center;border-radius:16px;background:#fff;border:1px solid rgba(0,0,0,.06)}'
-            + '.xp-empty-t{font-size:15px;font-weight:800;color:#1f2530}'
-            + '.xp-empty-s{font-size:12.5px;font-weight:600;color:#8a9099;margin-top:4px}'
-            + '.xp-foot{padding:10px 14px 16px}'
-            + '.xp-ok{display:block;width:100%;border:none;border-radius:14px;height:48px;padding:0 14px;background:var(--xp-m);color:#fff;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}'
-            + '.xp-ok:active{transform:scale(.98)}';
+        xpEnsureCss();
+        var c = xhContent(g, true), L = c.look, col = xpHeadColors(L), info = xpHeadInfo(g, c);
+        var face = xhFaceFor(L);
+        var inclX = false; try { inclX = localStorage.getItem("nowa_xp_expired") === "1"; } catch (e) {} inclX = inclX && nE > 0;   // Schalter: Abgelaufenes fuer Rezeptvorschlaege mitnehmen
+        var items = xpItems(lead), live = items.filter(function (x) { return inclX || x.d >= 0; }).sort(function (a, b) { return a.d - b.d; });
+        var fb = false;
+        if (!live.length) {   // nichts laeuft bald ab (z.B. nur Abgelaufenes): naechste ablaufende Produkte der naechsten 30 Tage als Basis nehmen
+            live = xpItems(30).filter(function (x) { return x.d >= 0; }).sort(function (a, b) { return a.d - b.d; });
+            fb = live.length > 0;
+        }
+        var recs = xpRecipes(live);
+        var flat = [];
+        function rowHtml(x) {
+            var k = flat.push(x) - 1, tone = xpTone(x.d), photo = "";
+            try { if (x.img && hasRealImage(x.img)) photo = '<img src="' + imgSrcFor(x.img) + '" data-photo-id="' + photoRefId(x.img) + '" alt="" draggable="false">'; } catch (e) {}
+            return '<div class="xpn-row" style="--t:' + tone + '"><div class="xpn-ph">' + photo + '</div>'
+                + '<div class="xpn-rt"><div class="xpn-rn">' + esc(x.n) + (x.c > 1 ? ' <i>&times;' + x.c + '</i>' : '') + '</div><div class="xpn-rs">' + xpWhen(x) + '</div></div>'
+                + '<button type="button" class="xpn-b eat" data-act="eat" data-k="' + k + '" aria-label="Gegessen">' + xpMask(xpIc("eat", "%%EATICON%%"), 18, "#2b2d22") + '</button>'
+                + '<button type="button" class="xpn-b del" data-act="del" data-k="' + k + '" aria-label="Entsorgt">' + xpMask(xpIc("trash", "%%TRASHICON%%"), 18, "#2b2d22") + '</button></div>';
+        }
+        function sec(title, list, tone, sub) {
+            if (!list.length) return "";
+            return '<div class="xpn-sec"><u style="background:' + tone + '"></u>' + title + '<em>' + xhCount(list) + '</em></div>' + (sub ? '<div class="xpn-sub">' + sub + '</div>' : "") + list.map(rowHtml).join("");
+        }
+        var pill = function (n, label, tone) { return n ? '<span class="xpn-pill"><u style="background:' + tone + '"></u>' + n + ' ' + label + '</span>' : ""; };
+        var euro = total ? xhEuro(g.euro, nE > 0) : "";
+        var sum = total ? '<div class="xpn-sum">' + pill(nE, "abgelaufen", "#b34b4b") + pill(nT, "heute", "#db9e36") + pill(nS, "bald", "#5e88a8") + (euro ? '<span class="xpn-pill">' + euro + '</span>' : "") + '</div>' : "";
+        var body = sum;
+        if (live.length || nE) {
+            var aiNames = [], aiUids = [];
+            live.forEach(function (x) { var n = String(x.it.name); if (aiNames.indexOf(n) < 0 && aiNames.length < 3) { aiNames.push(n); } if (aiUids.length < 3 && x.it.uid) aiUids.push(x.it.uid); });
+            var subTxt = recs.length ? (fb ? "Nichts läuft akut ab. Diese gespeicherten Rezepte verbrauchen als Nächstes Ablaufendes." : inclX ? "Aus deinen gespeicherten Rezepten, auch mit Abgelaufenem." : "Aus deinen gespeicherten Rezepten, mit dem, was bald abläuft.")
+                : live.length ? "Dazu passt gerade kein gespeichertes Rezept." : "Nichts Frisches mehr da. Mit dem Schalter kannst du Abgelaufenes einbeziehen.";
+            body += '<div class="xpn-sec">' + (fb ? "Als Nächstes dran" : "Zum Retten") + '</div><div class="xpn-sub">' + subTxt + '</div>';
+            if (nE) body += '<button type="button" class="xpn-tg' + (inclX ? ' on' : '') + '" data-tg="1"><span class="xpn-sw"><i></i></span><span>Abgelaufenes einbeziehen</span></button>' + (inclX ? '<div class="xpn-sub" style="margin-top:0">Bitte vorher prüfen, ob es noch gut ist.</div>' : '');
+            body += recs.map(xpRecipeHtml).join("");
+            if (live.length) {
+                body += '<button type="button" class="xpn-ai" data-ai="1">' + xpMask("%%AIICON%%", 26, "#fff") + '<span class="xpn-aitx"><b>Rezeptidee mit KI</b><span>mit ' + aiNames.map(esc).join(", ") + '</span></span></button>';
+                body += '<span id="xpnUids" data-u="' + esc(JSON.stringify(aiUids)) + '" style="display:none"></span>';
+            }
+        }
+        body += sec("Abgelaufen", g.expired, "#b34b4b", "Bitte prüfen und gegebenenfalls aussortieren.");
+        body += sec("Läuft heute ab", g.today, "#db9e36", "");
+        body += sec("Bald", g.soon, "#5e88a8", "");
+        if (!total) {
+            var nxt = xpItems(36500).sort(function (a, b) { return a.d - b.d; })[0];
+            body += '<div class="xpn-empty"><b>Deine Speisekammer sieht gut aus.</b><span>' + (nxt ? "Als Nächstes läuft " + esc(nxt.it.name) + " " + (nxt.d === 1 ? "morgen" : "in " + nxt.d + " Tagen") + " ab." : "NoWa meldet sich, sobald etwas abläuft.") + '</span></div>';
+        }
+        var icon = '<div class="xpn-top"><div class="xpn-ic"><i style="-webkit-mask:url(\'' + xpIc("pantry", "%%PANTRYICON%%") + '\') center/contain no-repeat;mask:url(\'' + xpIc("pantry", "%%PANTRYICON%%") + '\') center/contain no-repeat"></i>' + (info.count ? '<b class="xpn-bd">!</b>' : '') + '</div>' + (info.count ? '<span class="xpn-n">' + info.count + '</span>' : '') + '</div>';
         var overlay = createModal(
-            '<style>' + css + '</style>'
-            + '<div class="custom-modal-box xp-box" style="--xp-m:' + m1 + ';--xp-d:' + m2 + ';">'
-            + '<div class="xp-head">'
-            + (face ? '<img class="xp-face" src="' + face + '" alt=""' + (c.look.rot ? ' style="filter:hue-rotate(' + c.look.rot.toFixed(1) + 'deg);"' : '') + '>' : '')
-            + '<div class="xp-h">' + c.head + '</div>'
-            + (c.line ? '<div class="xp-l">' + c.line + '</div>' : '')
-            + (c.euro ? '<div class="xp-e">' + c.euro + '</div>' : '')
-            + '</div>'
-            + '<div class="xp-tiles">' + xpTile(nE, "abgelaufen", XP_RED) + xpTile(nT, "heute", XP_ORANGE) + xpTile(nS, "bald", XP_BLUE) + '</div>'
-            + '<div class="xp-list">' + body + '</div>'
-            + '<div class="xp-foot"><button type="button" class="xp-ok">Alles klar</button></div>'
-            + '</div>',
+            '<div class="custom-modal-box xpn-box" style="--xp-m:' + col[0] + ';--xp-d:' + col[1] + ';">'
+            + '<div class="xpn-head" style="background:linear-gradient(to bottom right,' + col[0] + ',' + col[1] + ')">'
+            + (face ? '<img class="xpn-face" src="' + face + '" alt=""' + (L.rot ? ' style="filter:hue-rotate(' + L.rot.toFixed(1) + 'deg);"' : '') + '>' : '')
+            + icon + '<div class="xpn-big">' + info.big + '</div>' + (info.text ? '<div class="xpn-t">' + info.text + '</div>' : '') + '</div>'
+            + '<div class="xpn-body">' + body + '</div>'
+            + '<div class="xpn-foot"><button type="button" class="xpn-go">Zum Vorrat</button><button type="button" class="xpn-ok">Alles klar</button></div></div>',
             { id: "expiryPopupOverlay", closeOnBackdrop: true }
         );
-        var okBtn = overlay.querySelector(".xp-ok");
-        if (okBtn) okBtn.onclick = function () { overlay.remove(); };
+        if (!overlay) return true;
+        function reopen() {
+            var b = overlay.querySelector(".xpn-body"), top = b ? b.scrollTop : 0;
+            overlay.remove();
+            window.openExpiryPopup(true);
+            var o2 = document.getElementById("expiryPopupOverlay"), b2 = o2 && o2.querySelector(".xpn-body");
+            if (b2) b2.scrollTop = top;
+        }
+        overlay.addEventListener("click", function (ev) {
+            var t = ev.target && ev.target.closest ? ev.target.closest("[data-ri],[data-ai],[data-act],[data-tg],.xpn-ok,.xpn-go") : null;
+            if (!t) return;
+            if (t.hasAttribute("data-tg")) { try { localStorage.setItem("nowa_xp_expired", inclX ? "0" : "1"); } catch (e) {} reopen(); return; }
+            if (t.classList.contains("xpn-ok")) { overlay.remove(); return; }
+            if (t.classList.contains("xpn-go")) { overlay.remove(); try { renderHome(); } catch (e) {} return; }
+            if (t.hasAttribute("data-ri")) { var ri = parseInt(t.getAttribute("data-ri"), 10); overlay.remove(); try { openRecipeDetail(ri, "renderHome()"); } catch (e) {} return; }
+            if (t.hasAttribute("data-ai")) {
+                var u = []; try { u = JSON.parse((overlay.querySelector("#xpnUids") || {}).getAttribute("data-u") || "[]"); } catch (e) {}
+                overlay.remove(); xpAiCook(u); return;
+            }
+            var x = flat[parseInt(t.getAttribute("data-k"), 10)]; if (!x) return;
+            var idx = xpFind(x); if (idx < 0) return;
+            try { if (t.getAttribute("data-act") === "eat") eatPantryItem(idx); else removePantryItem(idx); } catch (e) { return; }
+            reopen();
+        });
         return true;
     };
     /* ---------- Hinweis-Karte beim Oeffnen der App ----------
@@ -64686,13 +64878,16 @@ window.onload = async function() {
         o.sad2 = xhLit(o.sad2, XH_LIGHT.kupfer); o.sad4 = xhLit(o.sad4, XH_LIGHT.rot); o.sad5 = xhLit(o.sad5, XH_LIGHT.rot);
         return o;
     })();
-    var XH_SETS = { classic: XH_IMG, blue: xhCopy(XH_BLUE), eyes: xhCopy(XH_EYES_NEW), app: xhCopy(XH_APP), wut: XH_WUT_SET, wutl: XH_WUT_LIT };
-    function mascotKey() { try { var k = localStorage.getItem("nowa_mascot"); return (k === "blue" || k === "eyes" || k === "app" || k === "wut" || k === "wutl") ? k : "classic"; } catch (e) { return "classic"; } }
+    var XH_SETS = { mix: XH_IMG, classic: XH_IMG, blue: xhCopy(XH_BLUE), eyes: xhCopy(XH_EYES_NEW), app: xhCopy(XH_APP), wut: XH_WUT_SET, wutl: XH_WUT_LIT };
+    function mascotKey() { try { var k = localStorage.getItem("nowa_mascot"); return (k === "classic" || k === "mix" || k === "blue" || k === "eyes" || k === "app" || k === "wut" || k === "wutl") ? k : "mix"; } catch (e) { return "mix"; } }
     function xhIsWut() { var k = mascotKey(); return k === "wut" || k === "wutl"; }
     function xhFaces() { return XH_SETS[mascotKey()] || XH_IMG; }
     function mrot(r) { var k = mascotKey(); return (k === "blue" || k === "app" || k === "wut" || k === "wutl") ? 0 : r; }
     try { Object.defineProperty(window, "NW_FACES", { get: xhFaces, configurable: true }); } catch (e) { window.NW_FACES = XH_IMG; }   // auch fuer Premium-Blatt, Paket- und Geschenk-Dialog, Wrapped
     window.NW_MASCOT_SETS = XH_SETS;
+    window.NW_MIX_PREV = { joy: XH_IMG.joy, focus: XH_WUT_LIT.focus, sad2: XH_WUT_LIT.sad2, sad4: XH_WUT_LIT.sad4 };   // Vorschau im Maskottchen-Picker
+    var XH_VAR = { classic: XH_IMG, blue: XH_SETS.blue, wut: XH_WUT_SET, wutl: XH_WUT_LIT };
+    function xhFaceFor(look) { var S = look && look.set ? XH_VAR[look.set] : null; return (S && S[look.img]) || xhFaces()[look.img] || XH_IMG[look.img] || ""; }
     function xhCount(list) { return list.reduce(function (n, x) { return n + x.c; }, 0); }
     function xhName(x) { return esc(x.n) + (x.c > 1 ? " ×" + x.c : ""); }
     function xhWhen(d) { return d === 0 ? "heute" : d === 1 ? "morgen" : "in " + d + " Tagen"; }
@@ -64707,7 +64902,25 @@ window.onload = async function() {
         return "rgb(" + Math.round((r + m) * 255) + "," + Math.round((g + m) * 255) + "," + Math.round((b + m) * 255) + ")";
     }
     // Farbe und Gesicht wie in der Android-Benachrichtigung (BlinkyNotification.kt)
-    function xhLook(nE, nT, total) {
+    function xhMinD(list) { var m = 99; for (var i = 0; i < list.length; i++) if (list[i].d < m) m = list[i].d; return m; }
+    // Stil "Mix": je Lage ein anderer Look (set = welches Gesichter-Set, v = Variante, hsv = Kartenfarbe fuer Popup/Fallback)
+    //  nichts / 1 Produkt in 2+ Tagen -> Klassisch | mehrere in 2+ Tagen -> Blau | ab morgen, heute -> Farbig wuetend
+    //  1 abgelaufen und ab 6 -> Blau wuetend | 2-5 abgelaufen -> Farbig wuetend
+    function xhMixLook(nE, nT, total, g) {
+        if (nE > 0) {
+            var blue = nE === 1 || nE >= 6;
+            return { v: blue ? "wut" : "wutl", set: blue ? "wut" : "wutl", img: nE >= 6 ? "sad5" : nE >= 3 ? "sad4" : "sad2", hsv: nE >= 3 ? [3, 0.60, 0.74] : [22, 0.72, 0.82], rot: 0 };
+        }
+        if (nT > 0) return { v: "wutl", set: "wutl", img: "focus", hsv: [37, 0.77, 0.79], rot: 0 };
+        if (total > 0) {
+            if (xhMinD(g.soon) <= 1) return { v: "wutl", set: "wutl", img: "think", hsv: [160, 0.55, 0.60], rot: 0 };
+            if (total >= 2) return { v: "blue", set: "blue", img: "think", hsv: [192, 0.62, 0.44], rot: 0 };
+            return { v: "classic", set: "classic", img: "think", hsv: [192, 0.62, 0.44], rot: 0 };
+        }
+        return { v: "classic", set: "classic", img: "joy", hsv: [165, 0.58, 0.40], rot: 0 };
+    }
+    function xhLook(nE, nT, total, g) {
+        if (g && mascotKey() === "mix") return xhMixLook(nE, nT, total, g);
         if (nE > 0) {
             var h = 34 - 39 * Math.min(nE, 6) / 6;
             if (h < 0) h += 360;
@@ -64741,7 +64954,7 @@ window.onload = async function() {
             head = total === 1 ? xhName(first) + " läuft " + xhWhen(first.d) + " ab" : nS + " Produkte laufen bald ab";
             line = total === 1 ? "Jetzt einplanen und verwerten." : "Als Nächstes: " + xhName(first) + " (" + xhWhen(first.d) + ")";
         }
-        return { head: head, line: line, euro: total ? xhEuro(g.euro, nE > 0) : "", look: xhLook(nE, nT, total) };
+        return { head: head, line: line, euro: total ? xhEuro(g.euro, nE > 0) : "", look: xhLook(nE, nT, total, g) };
     }
     // Setzt die Karte direkt auf die Oberkante der sichtbaren unteren Leiste (jedes Leisten-Design hat andere Hoehe); ohne Leiste greift der CSS-Wert
     function xhPlace(el) {
@@ -64829,6 +65042,72 @@ window.onload = async function() {
         box.innerHTML = icon + '<div class="xa-big' + (W && !count ? ' xa-ok' : '') + '">' + big + '</div><div class="xh-l">' + text + '</div>';
         for (var i = 0; i < keep.length; i++) box.appendChild(keep[i]);
     }
+    // Stil "Mix": Banner-Layout wie "Blau wuetend" (Icon oben links, grosse Zeile, Text), aber mit dem Vorrat-Icon der unteren Leiste
+    function xhMixCss() {
+        if (document.getElementById("xhMixStyle")) return;
+        var st = document.createElement("style"); st.id = "xhMixStyle";
+        var A = "#expiryHint .xh-card.xh-card.xh-mix";
+        st.textContent = [
+            A + "{container-type:inline-size;min-height:0;border-radius:18px;color:#fff}",
+            A + " .xh-face{left:63%;right:auto;top:auto;bottom:-9cqw;width:38%;height:auto}",
+            A + " .xh-txt{min-height:27cqw;padding:3.2cqw 34cqw 3.2cqw 5cqw;justify-content:center;justify-content:flex-start;align-items:flex-start;text-align:left}",
+            A + " .xm-top{display:flex;align-items:center;gap:2.4cqw;margin-bottom:.8cqw}",
+            A + " .xm-ic{position:relative;width:6cqw;height:6cqw;flex:none}",
+            A + " .xm-ic i{position:absolute;left:0;top:0;width:100%;height:100%;background:#fff}",
+            A + " .xm-bd{position:absolute;right:-2cqw;bottom:-1.2cqw;width:3.6cqw;height:3.6cqw;box-sizing:border-box;border:.5cqw solid #fff;border-radius:50%;background:#e0484a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:2.4cqw;font-weight:900;line-height:1}",
+            A + " .xm-n{font-size:5cqw;font-weight:900;line-height:1;margin-left:1cqw}",
+            A + " .xm-big{font-size:7cqw;font-weight:900;line-height:1.1;white-space:nowrap}",
+            A + " .xm-big.xm-ok{font-size:5.6cqw}",
+            A + " .xh-l{display:block;max-width:100%;font-size:max(11px,3.3cqw);font-weight:600;line-height:1.3;margin-top:.4cqw;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+            A + " .xm-r1{display:flex;max-width:100%}",
+            A + " .xm-pre,"+A+" .xm-post{white-space:pre;flex:none}",
+            A + " .xm-nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}",
+            A + " .xh-e{margin-top:.8cqw;font-size:max(10px,3cqw);white-space:nowrap;color:#fff;opacity:.85}",
+            A + " .xh-cook{margin:1.6cqw 0 0 0;padding:1.3cqw 3.6cqw;font-size:max(11px,3.3cqw);line-height:1.2;border-radius:2.4cqw;background:#fff;color:var(--xm-c,#2f5a5c)}",
+            A + " .xh-rot{margin:.2cqw 0 0 0;padding:.8cqw 0;font-size:max(10px,3cqw);line-height:1.2;white-space:nowrap;color:#fff}",
+            A + " .xh-x{color:#fff}",
+            A + ".xm-c{--xm-c:#1d5a55}",
+            A + ".xm-b{background:linear-gradient(135deg,rgb(43,98,112),rgb(30,72,84))!important;--xm-c:#1e4854}",
+            A + ".xm-g{background:linear-gradient(to bottom right,#4a9a80,#35795f)!important;--xm-c:#2d6a55}",
+            A + ".xm-h{background:linear-gradient(to bottom right,#c9892e,#a06a1c)!important;--xm-c:#8a5a12}",
+            A + ".xm-k{background:linear-gradient(to bottom right,#d0733a,#a4502a)!important;--xm-c:#94451f}",
+            A + ".xm-r{background:linear-gradient(to bottom right,#c8483f,#9a312e)!important;--xm-c:#9a312e}"
+        ].join("");
+        document.head.appendChild(st);
+    }
+    function xhMixCard(el, c, g) {
+        xhMixCss();
+        var nE = xhCount(g.expired), nT = xhCount(g.today), nS = xhCount(g.soon), big, text, count = 0, ok = false;
+        function R(pre, nm, post) { return '<span class="xm-r1"><span class="xm-pre">' + pre + '</span><span class="xm-nm">' + nm + '</span><span class="xm-post">' + post + '</span></span>'; }
+        function nm(list) { var a = list.slice(0, 3).map(xhName).join(", "); return list.length > 3 ? a + " und " + (list.length - 3) + " weitere" : a; }
+        if (nE) {
+            count = nE;
+            if (nE > 1) { big = nE + " Produkte"; text = "sind schon drüber."; }
+            else { var days = Math.max.apply(null, g.expired.map(function (x) { return Math.abs(x.d); })); big = days === 1 ? "1 Tag" : days + " Tage"; text = R("", xhName(g.expired[0]), " ist drüber."); }
+        } else if (nT) {
+            count = nT; big = "Heute";
+            text = (nT === 1 ? R("läuft ", xhName(g.today[0]), " ab.") : "laufen " + nT + " Produkte ab.") + "<br>Noch schnell verwerten!";
+        } else if (nS) {
+            var md = xhMinD(g.soon);
+            if (md <= 1) {
+                var tm = g.soon.filter(function (x) { return x.d <= 1; });
+                count = xhCount(tm); big = "Morgen";
+                text = count === 1 ? R("läuft ", xhName(tm[0]), " ab.") : "laufen " + count + " Produkte ab.";
+            } else if (nS >= 2) { count = nS; big = nS + " Produkte"; text = R("", nm(g.soon), " laufen bald ab"); }
+            else { count = 1; big = md + " Tage"; text = R("bis ", xhName(g.soon[0]), " abläuft"); }
+        } else { ok = true; big = "Ok, weitermachen"; text = "Aktuell läuft nichts ab."; }
+        var u = "";
+        try { u = typeof pIcon === "function" ? pIcon("pantry") : ""; } catch (e) { u = ""; }
+        if (!u) u = "%%PANTRYICON%%";
+        var icon = '<div class="xm-top"><div class="xm-ic"><i style="-webkit-mask-image:url(\'' + u + '\');mask-image:url(\'' + u + '\');-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center"></i>'
+            + (count ? '<b class="xm-bd">!</b>' : '') + '</div>' + (count ? '<span class="xm-n">' + count + '</span>' : '') + '</div>';
+        var L = c.look, col = L.v === "classic" ? "xm-c" : L.v === "blue" ? "xm-b" : (L.img === "sad4" || L.img === "sad5") ? "xm-r" : L.img === "sad2" ? "xm-k" : L.img === "focus" ? "xm-h" : "xm-g";
+        var card = el.querySelector(".xh-card");
+        card.className = "xh-card xh-mix " + col;
+        var box = el.querySelector(".xh-txt"), keep = box.querySelectorAll(".xh-cook,.xh-rot,.xh-e");
+        box.innerHTML = icon + '<div class="xm-big' + (ok ? ' xm-ok' : '') + '">' + big + '</div><div class="xh-l">' + text + '</div>';
+        for (var i = 0; i < keep.length; i++) box.appendChild(keep[i]);
+    }
     function xhEnsureCss() {
         if (document.getElementById("xhStyle")) return;
         var sty = document.createElement("style");
@@ -64876,6 +65155,7 @@ window.onload = async function() {
             "#expiryHint .xh-card.xh-eyes .xh-txt{padding-right:150px}",
             "#expiryHint .xh-card.xh-card .xh-face{right:28px}",
             "#expiryHint .xh-card.xh-card .xh-txt{padding-right:160px}",
+            "#expiryHint .xh-card .xh-txt{text-align:left;align-items:flex-start}",   // alle Stile: Text linksbuendig
             "#expiryHint .xh-card.xh-card.xh-eyes .xh-txt{padding-right:174px}",
             "@media (prefers-reduced-motion:reduce){#expiryHint,#expiryHint.out{animation-duration:.01s}}"
         ].join("");
@@ -64893,7 +65173,7 @@ window.onload = async function() {
         var blueJoy = mascotKey() === "blue" && c.look.img === "joy";   // eigener Look nur fuer die blaue SVG-Karte
         var hs = blueJoy ? [182, 0.48, 0.38] : c.look.hsv;
         var bg = "linear-gradient(to bottom right," + xhCss(hs[0], hs[1], hs[2]) + "," + xhCss(hs[0], hs[1], hs[2] * (blueJoy ? 0.72 : 0.82)) + ")";
-        var face = xhFaces()[c.look.img] || XH_IMG[c.look.img] || "";
+        var face = xhFaceFor(c.look);
         var eat = c.look.img === "think";   // bald ablaufend: zwei Optionen statt Text + Einsparpotenzial
         var price = eat && c.euro ? c.euro.replace(/^[^:]*:\s*/, "") + " " : "";
         var expired = /^sad/.test(c.look.img);   // abgelaufen
@@ -64909,6 +65189,7 @@ window.onload = async function() {
             + (eat ? '<button type="button" class="xh-cook">Jetzt kochen</button><button type="button" class="xh-rot">' + (price ? price + 'lieber' : 'Lieber') + ' vergammeln lassen</button>' : c.euro ? '<div class="xh-e">' + c.euro + '</div>' : '')
             + '</div><button type="button" class="xh-x" aria-label="Schließen">&times;</button></div>';
         if (mascotKey() === "app" || xhIsWut()) xhAppCard(el, c, g);
+        else if (mascotKey() === "mix") xhMixCard(el, c, g);
         document.body.appendChild(el);
         xhPlace(el);
         var card = el.querySelector(".xh-card"), xb = el.querySelector(".xh-x");
@@ -64940,7 +65221,15 @@ window.onload = async function() {
         function it(n, d, c) { return { n: n, d: d, t: now + d * DAY_, c: c || 1 }; }
         var POOL = ["Salat", "Brot", "Milch", "Käse", "Joghurt", "Tomaten", "Gurke", "Hack", "Butter", "Sahne", "Paprika", "Pilze", "Wurst"];
         function ex(n) { var a = []; for (var i = 0; i < n; i++) a.push(it(POOL[i % POOL.length], -1 - (i % 4))); return { expired: a, today: [], soon: [] }; }
-        var steps = [
+        var steps = (mascotKey() === "mix") ? [
+            { expired: [], today: [], soon: [] },
+            { expired: [], today: [], soon: [it("Joghurt", 2)] },
+            { expired: [], today: [], soon: [it("Honig", 2), it("Müsli", 3), it("Kaffee", 3)] },
+            { expired: [], today: [], soon: [it("Milch", 1)] },
+            { expired: [], today: [it("Hähnchen", 0)], soon: [] },
+            { expired: [], today: [it("Milch", 0), it("Brot", 0), it("Joghurt", 0, 2), it("Salat", 0)], soon: [] },
+            ex(1), ex(2), ex(3), ex(6)
+        ] : [
             { expired: [], today: [], soon: [] },
             { expired: [], today: [], soon: [it("Joghurt", 2)] },
             { expired: [], today: [], soon: [it("Milch", 1), it("Käse", 2), it("Tomaten", 3)] },
@@ -65015,7 +65304,7 @@ window.onload = async function() {
         if (which !== "last" && which !== "this") which = mrStats(prev.getFullYear(), prev.getMonth()).total ? "last" : "this";
         var d = which === "last" ? prev : cur, st = mrStats(d.getFullYear(), d.getMonth()), c = mrContent(st);
         var hs = c.look.hsv, m1 = xhCss(hs[0], hs[1], hs[2]), m2 = xhCss(hs[0], hs[1], hs[2] * 0.82);
-        var face = xhFaces()[c.look.img] || XH_IMG[c.look.img] || "";
+        var face = xhFaceFor(c.look);
         var ff = "'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
         var quote = st.total ? Math.round(st.eaten / st.total * 100) : 0;
         var title = MR_MONTHS[d.getMonth()] + " " + d.getFullYear();
